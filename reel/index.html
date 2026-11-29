@@ -6,88 +6,89 @@
 <meta name="robots" content="noindex">
 <title>Fabian Visuals – Profil Reel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root { --red: #E1272C; --bg: #070708; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; background: #000; overflow: hidden; }
-  body { display: flex; align-items: center; justify-content: center; font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; }
+  body { font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; }
   #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; transform-origin: 0 0; background: var(--bg); color: #fff; }
   .layer { position: absolute; inset: 0; }
-  #bg { background:
-      radial-gradient(1200px 1100px at 50% 45%, #1c1c20 0%, #0d0d0f 55%, #050506 100%); }
-  #glow { position: absolute; width: 1300px; height: 1300px; left: -110px; top: 300px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(225,39,44,.20) 0%, rgba(225,39,44,0) 62%); filter: blur(20px); }
-  #vignette { background: radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); pointer-events: none; }
+  #bg { background: radial-gradient(1200px 1100px at 50% 46%, #1d1c21 0%, #0d0d0f 55%, #040405 100%); }
+  #glow { position: absolute; width: 1400px; height: 1400px; left: -160px; top: 260px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(225,39,44,.22) 0%, rgba(225,39,44,0) 62%); }
+  #vignette { background: radial-gradient(ellipse at center, rgba(0,0,0,0) 50%, rgba(0,0,0,.65) 100%); pointer-events: none; }
 
-  /* ---------- LIST ---------- */
-  #list { will-change: filter, opacity; }
-  #listInner { position: absolute; left: 0; top: 0; width: 100%; will-change: transform; }
-  .row { position: absolute; left: 0; width: 100%; height: 160px; display: flex; align-items: center; padding-left: 150px; gap: 46px; }
-  .ico { width: 108px; height: 108px; border-radius: 30px; display: flex; align-items: center; justify-content: center; flex: none;
-    box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25); }
-  .ico svg { width: 58px; height: 58px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .ico.fv { background: #000; border: 2px solid #2a2a2e; }
-  .ico.fv img, .pinlogo img { width: 56%; height: auto; }
-  .row .lbl { font-size: 56px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
-  #hl { position: absolute; left: 90px; right: 90px; height: 150px; border-radius: 40px; background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.12); opacity: 0; }
+  /* depth particles (bokeh / dust) */
+  .pfield { pointer-events: none; }
+  .pt { position: absolute; left: 0; top: 0; border-radius: 50%; will-change: transform; }
+
+  /* ---------- LIST (3D wheel) ---------- */
+  #list { perspective: 1250px; perspective-origin: 540px 960px; will-change: filter, opacity; }
+  .row { position: absolute; left: 0; top: 860px; width: 100%; height: 200px; display: flex; align-items: center; padding-left: 120px; gap: 44px;
+    backface-visibility: hidden; will-change: transform, opacity; }
+  .th { position: relative; width: 144px; height: 144px; border-radius: 34px; overflow: hidden; flex: none; background: #000;
+    box-shadow: 0 18px 40px rgba(0,0,0,.55), 0 0 0 2px rgba(255,255,255,.12); }
+  .th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .th .pl { position: absolute; right: 8px; bottom: 8px; width: 38px; height: 38px; border-radius: 50%; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; }
+  .th .pl svg { width: 16px; height: 16px; fill: #fff; margin-left: 2px; }
+  .th.fv { display: flex; align-items: center; justify-content: center; border: 2px solid #2c2c30; box-shadow: 0 18px 40px rgba(0,0,0,.55), 0 0 40px rgba(225,39,44,.35); }
+  .th.fv img, .pinlogo img { width: 54%; height: auto; }
+  .row .lbl { font-size: 68px; font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; line-height: 1.05; }
+  .row .meta { margin-top: 10px; font-size: 31px; font-weight: 500; color: #8d8d95; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+  .row .meta i { width: 12px; height: 12px; border-radius: 50%; background: var(--red); display: inline-block; }
+  #hl { position: absolute; left: 80px; right: 80px; top: 855px; height: 210px; border-radius: 48px; background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.14); opacity: 0;
+    box-shadow: 0 30px 80px rgba(0,0,0,.4); }
 
   /* ---------- INTRO ---------- */
-  #intro { pointer-events: none; transform-origin: 540px 960px; }
-  #headline { position: absolute; left: 0; right: 0; top: 820px; text-align: center; }
-  #headline .l1 { font-size: 118px; font-weight: 900; letter-spacing: -0.045em; line-height: 1.05; white-space: nowrap; }
-  #headline .l2 { margin-top: 18px; display: inline-flex; align-items: center; gap: 34px; font-size: 92px; font-weight: 500; letter-spacing: -0.035em; color: #b9b9c0; white-space: nowrap; }
-  .pinlogo { width: 104px; height: 104px; border-radius: 30px; background: #000; border: 2px solid #2a2a2e; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  #intro { pointer-events: none; perspective: 1400px; perspective-origin: 540px 960px; }
+  #headline { position: absolute; left: 0; right: 0; top: 820px; text-align: center; transform-style: preserve-3d; transform-origin: 540px 120px; }
+  #headline .l1 { font-size: 120px; font-weight: 900; letter-spacing: -0.045em; line-height: 1.05; white-space: nowrap; text-shadow: 0 24px 60px rgba(0,0,0,.7); }
+  #headline .l2 { margin-top: 18px; display: inline-flex; align-items: center; gap: 34px; font-size: 92px; font-weight: 500; letter-spacing: -0.035em; color: #b9b9c0; white-space: nowrap; text-shadow: 0 24px 60px rgba(0,0,0,.7); }
+  .pinlogo { width: 110px; height: 110px; border-radius: 30px; background: #000; border: 2px solid #2c2c30; display: inline-flex; align-items: center; justify-content: center; flex: none;
+    box-shadow: 0 20px 50px rgba(0,0,0,.6), 0 0 40px rgba(225,39,44,.35); }
   .cur { display: inline-block; width: 7px; height: 0.95em; background: var(--red); vertical-align: -0.1em; margin-left: 6px; border-radius: 2px; }
-  #flyIcon { position: absolute; left: 0; top: 0; }
 
   #search { position: absolute; left: 540px; top: 960px; height: 128px; border-radius: 64px; background: #fff; color: #111;
     display: flex; align-items: center; gap: 26px; padding: 0 40px; overflow: hidden; white-space: nowrap;
-    box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.4); transform-origin: 0 0; }
+    box-shadow: 0 40px 100px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.4); transform-origin: 0 0; }
   #search .pin { width: 64px; height: 64px; border-radius: 18px; background: #000; display: flex; align-items: center; justify-content: center; flex: none; }
   #search .pin img { width: 58%; }
   #search .q { font-size: 54px; font-weight: 600; letter-spacing: -0.02em; }
   #search .q .cur { height: 54px; }
-  #search .hint { font-size: 54px; font-weight: 500; color: #aaa; letter-spacing: -0.02em; }
 
-  /* ---------- WORLD ---------- */
-  #world { transform-origin: 0 0; will-change: transform, filter; }
+  /* ---------- WORLD (3D) ---------- */
+  #worldWrap { perspective: 1700px; perspective-origin: 540px 960px; }
+  #world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; transform-style: preserve-3d; will-change: transform; }
   #paths { position: absolute; left: 0; top: 0; overflow: visible; }
+  .ghost { position: absolute; left: 0; top: 0; width: 520px; height: 640px; border-radius: 34px; overflow: hidden; background: #222; filter: blur(7px); opacity: .28; }
+  .ghost img { width: 100%; height: 100%; object-fit: cover; }
   .card { position: absolute; width: 640px; left: -320px; top: -380px; background: #fff; color: #111; border-radius: 34px; padding: 18px;
-    box-shadow: 0 50px 120px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.5); will-change: transform, opacity; transform-origin: 50% 50%; }
+    box-shadow: 0 60px 140px rgba(0,0,0,.7), 0 20px 40px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.5); will-change: transform, opacity, filter; transform-origin: 50% 50%; }
   .card .media { position: relative; width: 100%; height: 540px; border-radius: 22px; overflow: hidden; background: #222; }
   .card .media img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
-  .card .tag { position: absolute; left: 20px; top: 20px; padding: 10px 18px; border-radius: 30px; background: rgba(0,0,0,.6); color: #fff; font-size: 24px; font-weight: 800; letter-spacing: .12em; display: flex; align-items: center; gap: 10px; backdrop-filter: blur(6px); }
+  .card .sheen { position: absolute; top: -20%; left: 0; width: 45%; height: 140%; background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.35) 50%, rgba(255,255,255,0) 100%); transform: translateX(-150%) rotate(8deg); mix-blend-mode: soft-light; }
+  .card .tag { position: absolute; left: 20px; top: 20px; padding: 10px 18px; border-radius: 30px; background: rgba(0,0,0,.6); color: #fff; font-size: 24px; font-weight: 800; letter-spacing: .12em; display: flex; align-items: center; gap: 10px; }
   .card .tag i { width: 14px; height: 14px; border-radius: 50%; background: var(--red); display: inline-block; }
-  .card .play { position: absolute; left: 50%; top: 50%; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.9); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 40px rgba(0,0,0,.4); }
+  .card .play { position: absolute; left: 50%; top: 50%; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 40px rgba(0,0,0,.4); }
   .card .play svg { width: 54px; height: 54px; margin-left: 8px; fill: var(--red); }
-  .card .tc { position: absolute; right: 20px; bottom: 20px; padding: 8px 14px; border-radius: 12px; background: rgba(0,0,0,.6); color: #fff; font: 600 24px/1 'Inter', monospace; font-variant-numeric: tabular-nums; }
-  .card .bar { position: absolute; left: 20px; right: 20px; bottom: 6px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.3); overflow: hidden; }
+  .card .tc { position: absolute; right: 20px; bottom: 22px; padding: 8px 14px; border-radius: 12px; background: rgba(0,0,0,.6); color: #fff; font: 600 24px/1 'Inter', monospace; font-variant-numeric: tabular-nums; }
+  .card .bar { position: absolute; left: 20px; right: 20px; bottom: 8px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.3); overflow: hidden; }
   .card .bar b { display: block; height: 100%; background: var(--red); width: 0; }
   .card .info { display: flex; align-items: center; justify-content: space-between; padding: 26px 10px 10px; }
   .card h3 { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; }
-  .card .sub { margin-top: 6px; font-size: 25px; color: #777; font-weight: 500; display: flex; align-items: center; gap: 8px; }
-  .card .sub svg { width: 24px; height: 24px; fill: none; stroke: #999; stroke-width: 2.2; }
+  .card .sub { margin-top: 6px; font-size: 25px; color: #777; font-weight: 500; }
   .card .btn { padding: 18px 28px; border-radius: 40px; background: var(--red); color: #fff; font-size: 26px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
   .card .btn svg { width: 20px; height: 20px; fill: #fff; }
   #worldPin { position: absolute; width: 230px; height: 230px; left: -115px; top: -115px; border-radius: 66px; background: #000; border: 3px solid #2c2c30;
-    display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 18px rgba(225,39,44,.12), 0 0 120px rgba(225,39,44,.45), 0 30px 80px rgba(0,0,0,.6); }
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 18px rgba(225,39,44,.12), 0 0 140px rgba(225,39,44,.5), 0 40px 90px rgba(0,0,0,.7); }
   #worldPin img { width: 56%; }
 
   /* ---------- OUTRO ---------- */
-  #outro { pointer-events: none; }
-  #wm { position: absolute; left: 90px; width: 900px; top: 860px; height: auto; }
+  #outro { pointer-events: none; perspective: 1400px; perspective-origin: 540px 960px; }
+  #wm { position: absolute; left: 90px; width: 900px; top: 860px; height: auto; filter: drop-shadow(0 24px 50px rgba(0,0,0,.7)); }
   #tagline { position: absolute; left: 0; right: 0; top: 1040px; text-align: center; font-size: 50px; font-weight: 500; color: #b9b9c0; letter-spacing: -0.02em; white-space: nowrap; }
   #tagline .cur { height: 50px; }
-
-  /* ---------- END ---------- */
-  #end { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; background: rgba(0,0,0,.55); }
-  #end svg { width: 190px; height: 190px; }
-  #end .handle { font-size: 52px; font-weight: 800; letter-spacing: .14em; }
-  #end .sub2 { font-size: 34px; color: #bbb; font-weight: 500; letter-spacing: .02em; margin-top: -14px; }
-
-  #wmark { position: absolute; right: 54px; top: 64px; display: flex; align-items: center; gap: 14px; font-size: 22px; font-weight: 800; letter-spacing: .14em; color: rgba(255,255,255,.35); }
-  #wmark svg { width: 40px; height: 40px; }
 
   #ctrl { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10; font: 600 13px Inter, sans-serif; }
   #ctrl button { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.2); padding: 8px 14px; border-radius: 20px; cursor: pointer; font: inherit; }
@@ -97,18 +98,21 @@
 <body>
 <div id="stage">
   <div class="layer" id="bg"><div id="glow"></div></div>
+  <div class="layer pfield" id="pBack"></div>
 
-  <div class="layer" id="list"><div id="hl"></div><div id="listInner"></div></div>
+  <div class="layer" id="list"><div id="hl"></div></div>
 
-  <div class="layer" id="world">
-    <svg id="paths" width="10" height="10"></svg>
-    <div id="worldPin"><img src="img/icon.png" alt=""></div>
+  <div class="layer" id="worldWrap">
+    <div id="world">
+      <svg id="paths" width="10" height="10"></svg>
+      <div id="worldPin"><img src="img/icon.png" alt=""></div>
+    </div>
   </div>
 
   <div class="layer" id="intro">
     <div id="headline">
-      <div class="l1"><span id="t1"></span><span class="cur" id="c1"></span></div>
-      <div class="l2"><span class="pinlogo" id="hlIcon"><img src="img/icon.png" alt=""></span><span><span id="t2"></span><span class="cur" id="c2"></span></span></div>
+      <div class="l1" id="l1"><span id="t1"></span><span class="cur" id="c1"></span></div>
+      <div class="l2" id="l2"><span class="pinlogo" id="hlIcon"><img src="img/icon.png" alt=""></span><span><span id="t2"></span><span class="cur" id="c2"></span></span></div>
     </div>
     <div id="search"><span class="pin"><img src="img/icon.png" alt=""></span><span class="q"><span id="tq"></span><span class="cur" id="cq"></span></span></div>
   </div>
@@ -118,25 +122,14 @@
     <div id="tagline"><span id="tt"></span><span class="cur" id="ct"></span></div>
   </div>
 
+  <div class="layer pfield" id="pFront"></div>
   <div class="layer" id="vignette"></div>
-
-  <div id="wmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg>FABIAN.VISUALS</div>
-
-  <div class="layer" id="end">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
-      <defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFC107"/><stop offset=".45" stop-color="#E1272C"/><stop offset="1" stop-color="#9C27B0"/></linearGradient></defs>
-      <g id="igStroke" stroke="url(#igg)"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="#fff"/></g>
-    </svg>
-    <div class="handle">@FABIAN.VISUALS</div>
-    <div class="sub2">Foto &amp; Video · Anfragen per DM</div>
-  </div>
 </div>
 
 <div id="ctrl"><button id="bReplay">↺ Replay</button><button id="bPause">❚❚ Pause</button></div>
 
 <script>
 (() => {
-  const TOTAL = 20.5;
   const $ = id => document.getElementById(id);
   const stage = $('stage');
 
@@ -144,85 +137,133 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, p) => a + (b - a) * p;
   const seg = (t, a, b) => clamp((t - a) / (b - a));
-  const eIO = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;      // easeInOutCubic
+  const eIO = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
   const eO = p => 1 - Math.pow(1 - p, 3);
   const eO4 = p => 1 - Math.pow(1 - p, 4);
   const eI = p => p * p * p;
   const eBack = p => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
-  const eExpIO = p => p === 0 ? 0 : p === 1 ? 1 : p < .5 ? Math.pow(2, 20 * p - 10) / 2 : (2 - Math.pow(2, -20 * p + 10)) / 2;
+  const smooth = p => p * p * (3 - 2 * p);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-  // ---------- list ----------
-  const G = {
-    ring: '<circle cx="9" cy="13" r="5"/><circle cx="15" cy="13" r="5"/><path d="M10 4l2 2 2-2"/>',
-    spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',
-    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
-    cam: '<rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/>',
-    play: '<path d="M8 5l11 7-11 7z" fill="#fff"/>',
-    disc: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>',
-    box: '<path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/>',
-    phone: '<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',
-    drone: '<circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/>',
-    film: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
-    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
+  // ---------- timeline ----------
+  const T = {
+    listEnd: 2.4, selA: 2.1, morph: 2.7,
+    type1: [2.95, 3.75], type2: [3.85, 4.45],
+    toSearch: 4.85, typeQ: [5.3, 6.0], searchOut: 6.3,
+    card1In: 6.35,
+    legs: [[7.45, 8.6], [9.3, 10.45], [11.15, 12.3]],
+    zoomOut: [12.8, 14.0], pinIn: 13.2,
+    collapse: [14.7, 15.35],
+    wm: [15.45, 16.05], tag: [16.15, 17.15],
+    back: 17.7,
   };
-  const CATS = [
-    ['Hochzeiten', 'ring', '#ff6b9a', '#b5174f'],
-    ['Events', 'spark', '#ffb347', '#e65c00'],
-    ['Portraits', 'user', '#8a96ff', '#4343c9'],
-    ['Commercials', 'cam', '#4dd0e1', '#00757f'],
-    ['Musikvideos', 'play', '#b98bff', '#6a1b9a'],
-    ['DJ-Sets', 'disc', '#ff8a65', '#c43b10'],
-    ['Produktfotos', 'box', '#ffd54f', '#e09200'],
-    ['Social Reels', 'phone', '#f06292', '#8e24aa'],
-    ['Drohnenshots', 'drone', '#81c784', '#2a7a2e'],
-    ['Imagefilme', 'film', '#a0b3bd', '#40545e'],
-    ['Podcasts', 'mic', '#bc9a8c', '#5d4037'],
+  const TOTAL = 19.4;               // loop length: frame at TOTAL === frame at 0
+
+  // ---------- list content ----------
+  const PLAY = '<svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg>';
+  const ITEMS = [
+    ['Hochzeiten', 'wedding1', 'Foto · Reportage', 0],
+    ['Musikvideos', 'dj', 'Video · 4K', 1],
+    ['Brand Content', 'brand', 'Foto · Produkt', 0],
+    ['Commercials', 'bts', 'Video · Werbespot', 1],
+    ['Paarshootings', 'wedding6', 'Foto · Portrait', 0],
+    ['DJ-Sets', 'dj2', 'Video · Live', 1],
+    ['Events', 'wedding2', 'Foto · Event', 0],
+    null, // Fabian Visuals
+    ['Portraits', 'wedding3', 'Foto · People', 0],
+    ['Aftermovies', 'dj1', 'Video · Recap', 1],
+    ['Gruppenfotos', 'wedding5', 'Foto · Schwarzweiß', 0],
+    ['Social Reels', 'weddinghero', 'Video · 9:16', 1],
   ];
-  const ROW = 160, N = 34, SEL = 22;
+  const PERIOD = ITEMS.length, FV_IDX = 7;
+  const ROW = 200, R = 760;          // row spacing (arc length) and wheel radius
+  const SEL = FV_IDX + PERIOD * 6;   // the Fabian Visuals row we land on
+  const D = 2500;                    // flick distance
+  const sT = SEL * ROW;              // scroll value that centres SEL
+  const s0 = sT - D;
+  const v0 = 4 * D / T.listEnd;      // initial flick velocity (derivative of easeOutQuart)
+  const BACK_DUR = TOTAL - T.back;
+  const A = v0 * BACK_DUR / 2;       // re-acceleration distance so position AND velocity match at the loop point
+
+  function scrollAt(t) {
+    if (t >= T.back) { const u = seg(t, T.back, TOTAL); return { s: s0 - A * (1 - u * u), v: 2 * A * u / BACK_DUR }; }
+    const p = seg(t, 0, T.listEnd);
+    return { s: lerp(s0, sT, eO4(p)), v: D * 4 * Math.pow(1 - p, 3) / T.listEnd };
+  }
+
+  const list = $('list');
   const rows = [];
-  const inner = $('listInner');
-  for (let i = 0; i < N; i++) {
+  const iMin = Math.floor((s0 - A - 1400) / ROW), iMax = Math.ceil((sT + 1400) / ROW);
+  for (let i = iMin; i <= iMax; i++) {
+    const it = ITEMS[((i % PERIOD) + PERIOD) % PERIOD];
     const r = document.createElement('div');
     r.className = 'row';
-    r.style.top = (i * ROW) + 'px';
-    if (i === SEL) {
-      r.innerHTML = '<div class="ico fv"><img src="img/icon.png" alt=""></div><div class="lbl">Fabian Visuals</div>';
-    } else {
-      const c = CATS[(i * 7 + 3) % CATS.length];
-      r.innerHTML = `<div class="ico" style="background:linear-gradient(145deg,${c[2]},${c[3]})"><svg viewBox="0 0 24 24">${G[c[1]]}</svg></div><div class="lbl">${c[0]}</div>`;
-    }
-    inner.appendChild(r);
-    rows.push(r);
+    r.innerHTML = it
+      ? `<div class="th"><img src="img/t/${it[1]}.jpg" alt="">${it[3] ? `<span class="pl">${PLAY}</span>` : ''}</div>
+         <div><div class="lbl">${it[0]}</div><div class="meta">${it[3] ? '<i></i>' : ''}${it[2]}</div></div>`
+      : `<div class="th fv"><img src="img/icon.png" alt=""></div><div><div class="lbl">Fabian Visuals</div><div class="meta">Foto &amp; Video</div></div>`;
+    list.appendChild(r);
+    rows.push({ el: r, i });
   }
-  const selRow = rows[SEL];
-  const scrollTarget = SEL * ROW + ROW / 2 - 960;
-  const scrollStart = scrollTarget - 2900;
+  const selRow = rows.find(r => r.i === SEL).el;
+  const selLbl = selRow.lastElementChild, selIco = selRow.querySelector('.th');
+
+  // ---------- depth particles ----------
+  const particles = [];
+  function makeParticles(host, n, zMin, zMax) {
+    for (let k = 0; k < n; k++) {
+      const z = lerp(zMin, zMax, rnd());
+      const el = document.createElement('div');
+      el.className = 'pt';
+      const size = z < 1 ? lerp(4, 12, z) : lerp(60, 200, (z - 1) / 1.2);
+      const red = rnd() < 0.35;
+      const col = red ? '225,39,44' : '255,255,255';
+      const a = z < 1 ? lerp(.15, .45, z) : lerp(.10, .05, (z - 1) / 1.2);
+      el.style.width = el.style.height = size + 'px';
+      el.style.background = `radial-gradient(circle, rgba(${col},${a}) 0%, rgba(${col},${a * .6}) 35%, rgba(${col},0) 70%)`;
+      if (z < 0.5) el.style.filter = 'blur(1.5px)';
+      host.appendChild(el);
+      particles.push({ el, z, size, x: rnd() * 1300 - 110, y: rnd() * 2200 - 140, laps: z < 1 ? 1 : 2, sway: rnd() * Math.PI * 2 });
+    }
+  }
+  makeParticles($('pBack'), 46, 0.15, 0.95);
+  makeParticles($('pFront'), 9, 1.05, 2.2);
 
   // ---------- cards ----------
-  const PLAY = '<svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg>';
-  const PIN = '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0112 2.5a7 7 0 017 7C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
   const CARDS = [
-    { img: 'wedding.jpg', title: 'Hochzeit', sub: 'Foto · Reportage', video: false, x: -500, y: 1150, pos: '50% 35%' },
-    { img: 'dj.jpg', title: 'Musikvideo', sub: 'Video · 4K · 0:45', video: true, x: 500, y: 390, pos: '50% 50%', dur: 45 },
-    { img: 'brand.jpg', title: 'Brand Content', sub: 'Foto · Produkt', video: false, x: -500, y: -390, pos: '50% 50%' },
-    { img: 'bts.jpg', title: 'Commercial', sub: 'Video · Behind the Scenes', video: true, x: 500, y: -1150, pos: '50% 30%', dur: 30 },
+    { img: 'wedding.jpg', title: 'Hochzeit', sub: 'Foto · Reportage', video: false, x: -500, y: 1150, z: 0, pos: '50% 35%' },
+    { img: 'dj.jpg', title: 'Musikvideo', sub: 'Video · 4K · 0:45', video: true, x: 500, y: 390, z: -140, pos: '50% 50%', dur: 45 },
+    { img: 'brand.jpg', title: 'Brand Content', sub: 'Foto · Produkt', video: false, x: -500, y: -390, z: 90, pos: '50% 50%' },
+    { img: 'bts.jpg', title: 'Commercial', sub: 'Video · Behind the Scenes', video: true, x: 500, y: -1150, z: -70, pos: '50% 30%', dur: 30 },
   ];
   const world = $('world');
-  CARDS.forEach((c, i) => {
+  // far background frames for parallax depth
+  const GHOSTS = ['wedding3', 'dj1', 'wedding6', 'dj2', 'wedding5', 'weddinghero', 'wedding2', 'wedding4'].map((g, k) => {
+    const el = document.createElement('div');
+    el.className = 'ghost';
+    el.innerHTML = `<img src="img/t/${g}.jpg" alt="">`;
+    const gx = (k % 2 ? 1 : -1) * lerp(900, 1700, rnd()), gy = lerp(-2300, 2300, k / 7) + lerp(-200, 200, rnd()), gz = -lerp(1300, 2200, rnd());
+    el.style.transform = `translate3d(${gx - 260}px, ${gy - 320}px, ${gz}px) rotate(${lerp(-8, 8, rnd())}deg)`;
+    world.insertBefore(el, world.firstChild);
+    return el;
+  });
+  CARDS.forEach(c => {
     const el = document.createElement('div');
     el.className = 'card';
     el.innerHTML = `<div class="media"><img src="img/${c.img}" style="object-position:${c.pos}" alt="">
+        <div class="sheen"></div>
         <div class="tag">${c.video ? '<i></i>VIDEO' : 'FOTO'}</div>
         ${c.video ? `<div class="play">${PLAY}</div><div class="tc">00:00</div><div class="bar"><b></b></div>` : ''}
       </div>
-      <div class="info"><div><h3>${c.title}</h3><div class="sub">${PIN}${c.sub}</div></div>
-      <div class="btn">${c.video ? PLAY.replace('<svg', '<svg') + 'Play' : 'Galerie'}</div></div>`;
+      <div class="info"><div><h3>${c.title}</h3><div class="sub">${c.sub}</div></div>
+      <div class="btn">${c.video ? PLAY + 'Play' : 'Galerie'}</div></div>`;
     world.appendChild(el);
-    c.el = el; c.imgEl = el.querySelector('.media img');
+    c.el = el; c.imgEl = el.querySelector('.media img'); c.sheen = el.querySelector('.sheen');
     c.tc = el.querySelector('.tc'); c.bar = el.querySelector('.bar b'); c.playEl = el.querySelector('.play');
   });
+  world.appendChild($('worldPin'));
 
-  // paths between consecutive cards (S-curves), drawn in world coords
+  // dashed red route between consecutive cards
   const svg = $('paths');
   const NS = 'http://www.w3.org/2000/svg';
   svg.innerHTML = '<defs></defs>';
@@ -231,8 +272,7 @@
   for (let i = 0; i < CARDS.length - 1; i++) {
     const a = CARDS[i], b = CARDS[i + 1];
     const dir = Math.sign(b.x - a.x);
-    const x1 = a.x + dir * 330, y1 = a.y - 60;
-    const x2 = b.x - dir * 330, y2 = b.y + 60;
+    const x1 = a.x + dir * 330, y1 = a.y - 60, x2 = b.x - dir * 330, y2 = b.y + 60;
     const d = `M${x1} ${y1} C ${x1 + dir * 260} ${y1 - 40}, ${x2 - dir * 260} ${y2 + 40}, ${x2} ${y2}`;
     const m = document.createElementNS(NS, 'mask');
     m.setAttribute('id', 'm' + i); m.setAttribute('maskUnits', 'userSpaceOnUse');
@@ -250,34 +290,16 @@
     paths.push({ el: p, mask: mp, len });
   }
 
-  // ---------- timeline constants ----------
-  const T = {
-    listEnd: 2.3, selA: 2.0, morph: 2.6,
-    type1: [2.85, 3.65], type2: [3.75, 4.35],
-    toSearch: 4.75, typeQ: [5.2, 5.95], searchOut: 6.25,
-    card1In: 6.3,
-    legs: [[7.4, 8.5], [9.2, 10.3], [11.0, 12.1]],
-    zoomOut: [12.6, 13.8], pinIn: 13.0,
-    collapse: [14.5, 15.15],
-    wm: [15.25, 15.85], tag: [15.95, 17.0],
-    back: [17.5, 18.3], end: [18.25, 18.9],
-  };
-  const OVERVIEW_S = 0.55;
-
-  // headline / search text
   const S1 = 'Was drehen wir', S2 = 'als Nächstes?', SQ = 'Hochzeit', ST = 'Foto & Video, das hängen bleibt.';
   const typed = (s, p) => s.slice(0, Math.round(s.length * clamp(p)));
-  const blink = (t) => (Math.floor(t * 2.2) % 2 === 0) ? 1 : 0;
-
-  // positions inside stage (offset-based, transforms ignored)
+  const blink = t => (Math.floor(t * 2.2) % 2 === 0) ? 1 : 0;
   function posIn(el) { let x = 0, y = 0, e = el; while (e && e !== stage) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x, y }; }
 
-  // camera: path through card centres
+  const OVERVIEW_S = 0.55;
   function camAt(t) {
     const L = T.legs;
     let cx = CARDS[0].x, cy = CARDS[0].y, s = 1;
-    if (t < L[0][0]) { /* hold card 1 */ }
-    else {
+    if (t >= L[0][0]) {
       let k = 0;
       for (; k < L.length; k++) {
         const [a, b] = L[k];
@@ -286,89 +308,76 @@
           const p = eIO(seg(t, a, b));
           cx = lerp(CARDS[k].x, CARDS[k + 1].x, p);
           cy = lerp(CARDS[k].y, CARDS[k + 1].y, p);
-          s = 1 - 0.2 * Math.sin(Math.PI * p);
+          s = 1 - 0.22 * Math.sin(Math.PI * p);
           break;
         }
       }
       if (k === L.length) { cx = CARDS[3].x; cy = CARDS[3].y; }
     }
-    // zoom out to overview
     const z = eIO(seg(t, T.zoomOut[0], T.zoomOut[1]));
     if (z > 0) { cx = lerp(cx, 0, z); cy = lerp(cy, 0, z); s = lerp(s, OVERVIEW_S, z); }
-    // overview drift
-    const d = seg(t, T.zoomOut[1], T.collapse[1]);
-    if (t > T.zoomOut[0]) s *= 1 + 0.04 * d;
-    // collapse: zoom in on pin
+    if (t > T.zoomOut[0]) s *= 1 + 0.05 * seg(t, T.zoomOut[1], T.collapse[1]);
     const c = eIO(seg(t, T.collapse[0], T.collapse[1] + 0.1));
     if (c > 0) s = lerp(s, 1, c);
-    return { cx, cy, s };
+    return { cx, cy, s, ov: z * (1 - c) };
   }
 
   // ---------- render ----------
   function render(t) {
-    // ---- LIST ----
-    const sp = eO4(seg(t, 0, T.listEnd));
-    let scroll = lerp(scrollStart, scrollTarget, sp);
-    const vel = Math.abs(eO4(seg(t + 1 / 30, 0, T.listEnd)) - sp) * 2900 * 30; // px/s
-    // return scroll at the end
-    const bp = seg(t, T.back[0], T.back[1] + 0.6);
-    scroll += eI(bp) * 1400;
-    const bvel = bp > 0 && bp < 1 ? 3 * bp * bp * 1400 / (T.back[1] + 0.6 - T.back[0]) : 0;
-    inner.style.transform = `translateY(${-scroll}px)`;
+    // ===== LIST: 3D wheel =====
+    const { s: scroll, v: vel } = scrollAt(t);
     const selP = eO(seg(t, T.selA, T.selA + 0.45));
     const fadeOthers = eO(seg(t, T.morph - 0.25, T.morph + 0.25));
-    const backIn = eO(seg(t, T.back[0], T.back[0] + 0.35));
-    rows.forEach((r, i) => {
-      const yc = i * ROW + ROW / 2 - scroll;
-      const dist = Math.abs(yc - 960);
-      let o = clamp(1.15 - dist / 1100, 0.25, 1);
-      if (i !== SEL) o *= lerp(1, 0, fadeOthers) + backIn * (1 - lerp(1, 0, fadeOthers));
-      r.style.opacity = o.toFixed(3);
-    });
-    const listBlur = Math.min(16, (vel + bvel) / 260);
-    const listAlpha = t < T.morph + 0.6 ? 1 : (t < T.back[0] ? 0 : backIn);
-    const endP = seg(t, T.end[0], T.end[1]);
-    const lst = $('list');
-    lst.style.opacity = listAlpha;
-    lst.style.filter = `blur(${(listBlur + fadeOthers * 0 + endP * 14).toFixed(2)}px)`;
-    // selected row highlight / label morph
+    const inBack = t >= T.back - 0.05;
+    for (const r of rows) {
+      const y = r.i * ROW - scroll;           // arc-length offset from centre
+      const th = y / R;                        // angle on the wheel
+      if (Math.abs(th) > 1.5) { r.el.style.display = 'none'; continue; }
+      r.el.style.display = 'flex';
+      const ty = R * Math.sin(th), tz = R * (Math.cos(th) - 1);
+      const tx = -70 * (1 - Math.cos(th));     // slight horizontal bend
+      let o = clamp(Math.cos(th) * 1.25 - 0.1, 0, 1);
+      if (r.el !== selRow && !inBack) o *= 1 - fadeOthers;
+      let sc = 1;
+      if (r.el === selRow && !inBack) sc = lerp(1, 1.06, selP);
+      r.el.style.transform = `translate3d(${tx}px, ${ty}px, ${tz}px) rotateX(${-th}rad) scale(${sc})`;
+      r.el.style.opacity = o.toFixed(3);
+    }
+    const listBlur = Math.min(11, vel / 420);
+    const backIn = eO(seg(t, T.back - 0.05, T.back + 0.55));
+    const listAlpha = inBack ? backIn : (t < T.morph + 0.6 ? 1 : 0);
+    list.style.display = listAlpha > 0 ? 'block' : 'none';
+    list.style.opacity = listAlpha;
+    list.style.filter = listBlur > 0.05 ? `blur(${listBlur.toFixed(2)}px)` : 'none';
     const hl = $('hl');
-    hl.style.top = (960 - 75) + 'px';
-    hl.style.opacity = (selP * (1 - seg(t, T.morph, T.morph + 0.3))).toFixed(3);
-    hl.style.transform = `scale(${lerp(0.92, 1, selP)})`;
-    const selLbl = selRow.querySelector('.lbl'), selIco = selRow.querySelector('.ico');
+    hl.style.opacity = inBack ? 0 : (selP * (1 - seg(t, T.morph, T.morph + 0.3))).toFixed(3);
+    hl.style.transform = `scale(${lerp(0.9, 1, selP)})`;
     const m = seg(t, T.morph, T.morph + 0.3);
-    const inBack = t >= T.back[0];
-    selLbl.style.opacity = inBack ? 1 : (1 - m);
+    selLbl.style.opacity = inBack ? 1 : 1 - m;
     selLbl.style.transform = `translateX(${inBack ? 0 : m * 40}px)`;
-    selIco.style.opacity = inBack ? 1 : (t < T.morph ? 1 : 0);
-    selRow.style.transform = `scale(${inBack ? 1 : lerp(1, 1.06, selP)})`;
-    selRow.style.transformOrigin = '150px 80px';
+    selIco.style.opacity = inBack || t < T.morph ? 1 : 0;
 
-    // ---- INTRO ----
+    // ===== INTRO =====
     const intro = $('intro');
     const introVis = t >= T.morph && t < T.searchOut + 0.6;
     intro.style.display = introVis ? 'block' : 'none';
     if (introVis) {
       $('t1').textContent = typed(S1, seg(t, ...T.type1));
       $('t2').textContent = typed(S2, seg(t, ...T.type2));
-      $('c1').style.opacity = (t < T.type1[1] + 0.05) ? 1 : 0;
-      $('c2').style.opacity = (t >= T.type1[1] + 0.05) ? (t < T.type2[1] ? 1 : blink(t)) : 0;
-      // icon flies from list row into headline
+      $('c1').style.opacity = t < T.type1[1] + 0.05 ? 1 : 0;
+      $('c2').style.opacity = t >= T.type1[1] + 0.05 ? (t < T.type2[1] ? 1 : blink(t)) : 0;
       const ic = $('hlIcon');
       const from = posIn(selIco), to = posIn(ic);
-      from.y -= scrollTarget; // listInner is translated by the scroll offset
       const fp = eIO(seg(t, T.morph, T.morph + 0.55));
-      const sc = lerp(108 / 104, 1, fp);
-      ic.style.transform = `translate(${lerp(from.x - to.x, 0, fp)}px, ${lerp(from.y - to.y, 0, fp)}px) scale(${sc})`;
-      // slow push-in like a camera move
+      ic.style.transform = `translate3d(${lerp(from.x - to.x, 0, fp)}px, ${lerp(from.y - to.y, 0, fp)}px, ${Math.sin(fp * Math.PI) * 160}px) scale(${lerp(144 / 110, 1, fp)})`;
+      // push-in camera with a slight 3D tilt; the two lines sit on different depth planes
       const zin = eIO(seg(t, T.type1[0], T.toSearch + 0.1));
       const hp = eIO(seg(t, T.toSearch, T.toSearch + 0.4));
       const hd = $('headline');
-      hd.style.transform = `scale(${lerp(1, 1.14, zin) * lerp(1, 0.45, hp)})`;
-      hd.style.opacity = 1 - hp;
-      hd.style.filter = `blur(${hp * 10}px)`;
-      // search pill
+      hd.style.transform = `translateZ(${lerp(-120, 140, zin) - hp * 900}px) rotateX(${lerp(14, -4, zin)}deg) rotateY(${lerp(-10, 6, zin)}deg)`;
+      $('l1').style.transform = 'translateZ(70px)';
+      $('l2').style.transform = 'translateZ(-50px)';
+      $('l1').style.opacity = $('l2').style.opacity = 1 - hp;
       const se = $('search');
       const sIn = eBack(seg(t, T.toSearch + 0.15, T.toSearch + 0.6));
       const sOut = eIO(seg(t, T.searchOut, T.searchOut + 0.5));
@@ -376,47 +385,56 @@
       se.style.width = w + 'px';
       se.style.opacity = clamp(sIn * 1.5) * (1 - sOut);
       const sx = lerp(540 - w / 2, 120, sOut), sy = lerp(960 - 64, 330, sOut);
-      se.style.transform = `translate(${sx - 540}px, ${sy - 960}px) scale(${lerp(clamp(sIn, 0, 1.2), 0.62, sOut)})`;
+      se.style.transform = `translate3d(${sx - 540}px, ${sy - 960}px, ${-sOut * 600}px) scale(${lerp(clamp(sIn, 0, 1.2), 0.62, sOut)})`;
       $('tq').textContent = typed(SQ, seg(t, ...T.typeQ));
       $('cq').style.opacity = t < T.typeQ[1] ? 1 : blink(t);
     }
 
-    // ---- WORLD ----
+    // ===== WORLD =====
+    const ww = $('worldWrap');
     const worldVis = t >= T.card1In - 0.1 && t < T.collapse[1] + 0.3;
-    world.style.display = worldVis ? 'block' : 'none';
+    ww.style.display = worldVis ? 'block' : 'none';
+    let cam = { cx: CARDS[0].x, cy: CARDS[0].y, s: 1, ov: 0 };
     if (worldVis) {
-      const cam = camAt(t);
-      const cam2 = camAt(t + 1 / 30);
-      const speed = Math.hypot(cam2.cx - cam.cx, cam2.cy - cam.cy) * 30 * cam.s; // screen px/s
-      world.style.transform = `translate(540px, 960px) scale(${cam.s}) translate(${-cam.cx}px, ${-cam.cy}px)`;
-      world.style.filter = speed > 300 ? `blur(${Math.min(3, (speed - 300) / 600).toFixed(2)}px)` : 'none';
+      cam = camAt(t);
+      const c2 = camAt(t + 1 / 30);
+      const vx = (c2.cx - cam.cx) * 30 * cam.s, vy = (c2.cy - cam.cy) * 30 * cam.s;
+      const speed = Math.hypot(vx, vy);
+      // camera banks into the movement; overview tilts the whole board like a table in space
+      const ry = clamp(-vx / 3200 * 9, -9, 9), rx = clamp(vy / 3200 * 7, -7, 7);
+      const ov = cam.ov;
+      world.style.transform = `translate(540px, 960px) rotateX(${rx + ov * 22}deg) rotateY(${ry}deg) rotateZ(${-ov * 5}deg) scale(${cam.s}) translate(${-cam.cx}px, ${-cam.cy}px)`;
+      const mBlur = speed > 400 ? Math.min(3, (speed - 400) / 650) : 0;
       const col = eI(seg(t, T.collapse[0], T.collapse[1]));
       CARDS.forEach((c, i) => {
-        const appear = i === 0 ? T.card1In : lerp(T.legs[i - 1][0], T.legs[i - 1][1], 0.35);
-        const ap = seg(t, appear, appear + 0.6);
-        const sc = lerp(0.7, 1, eBack(ap));
-        const ty = lerp(i === 0 ? 260 : 120, 0, eO(ap));
-        // gentle 3D float while active
+        const appear = i === 0 ? T.card1In : lerp(T.legs[i - 1][0], T.legs[i - 1][1], 0.3);
+        const ap = seg(t, appear, appear + 0.7);
+        const zIn = lerp(-900, 0, eO(ap));
         const active = i === 0 ? [T.card1In, T.legs[0][0]] : (i < 3 ? [T.legs[i - 1][1], T.legs[i][0]] : [T.legs[2][1], T.zoomOut[0]]);
         const ac = seg(t, active[0] - 0.3, active[1] + 0.3);
-        const tilt = Math.sin(ac * Math.PI) * 6;
-        const x = lerp(c.x, 0, col), y = lerp(c.y, 0, col) + ty;
-        const s2 = sc * lerp(1, 0.05, col);
-        c.el.style.transform = `translate(${x}px, ${y}px) perspective(1600px) rotateY(${(i % 2 ? -1 : 1) * tilt}deg) rotateX(${tilt * 0.5}deg) scale(${s2})`;
+        const tilt = Math.sin(ac * Math.PI) * 7;
+        const x = lerp(c.x, 0, col), y = lerp(c.y, 0, col);
+        const z = c.z + zIn - col * 300 + ov * (i % 2 ? 60 : -60);
+        const sc = lerp(0.85, 1, eBack(ap)) * lerp(1, 0.05, col);
+        c.el.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${(i % 2 ? -1 : 1) * tilt + (1 - eO(ap)) * (i % 2 ? 30 : -30)}deg) rotateX(${tilt * 0.5}deg) scale(${sc})`;
         c.el.style.opacity = (clamp(ap * 2) * (1 - seg(t, T.collapse[1] - 0.2, T.collapse[1]))).toFixed(3);
-        // ken burns inside media
+        // depth of field: cards away from the focus point go soft
+        const dist = Math.hypot(c.x - cam.cx, c.y - cam.cy);
+        const dof = clamp((dist - 260) / 700) * 7 * (1 - ov * 0.85) * (1 - col);
+        const bl = dof + mBlur;
+        c.el.style.filter = bl > 0.1 ? `blur(${bl.toFixed(2)}px)` : 'none';
         const kb = seg(t, appear, appear + 6);
-        c.imgEl.style.transform = `scale(${1.05 + kb * 0.12}) translateY(${(kb - 0.5) * -14}px)`;
+        c.imgEl.style.transform = `scale(${1.06 + kb * 0.12}) translateY(${(kb - 0.5) * -14}px)`;
+        const sh = seg(t, active[0] + 0.05, active[0] + 0.85);
+        c.sheen.style.transform = `translateX(${lerp(-150, 330, eIO(sh))}%) rotate(8deg)`;
         if (c.video) {
           const vt = Math.max(0, t - appear - 0.3);
-          const sec = Math.floor(vt * 4) % c.dur;
-          c.tc.textContent = `00:${String(sec).padStart(2, '0')}`;
+          c.tc.textContent = `00:${String(Math.floor(vt * 4) % c.dur).padStart(2, '0')}`;
           c.bar.style.width = (clamp(vt / 6) * 100) + '%';
-          const pulse = 1 + 0.06 * Math.sin(t * 6);
-          c.playEl.style.transform = `scale(${pulse})`;
+          c.playEl.style.transform = `scale(${1 + 0.06 * Math.sin(t * 6)})`;
         }
       });
-      // paths: drawn during each leg, plus the first one already partially visible
+      GHOSTS.forEach(g => g.style.opacity = (0.28 * clamp((t - T.card1In) / 0.6) * (1 - col)).toFixed(3));
       paths.forEach((p, i) => {
         const [a, b] = T.legs[i];
         const dp = eIO(seg(t, a - 0.25, b - 0.1));
@@ -426,55 +444,44 @@
       const pin = $('worldPin');
       const pp = seg(t, T.pinIn, T.pinIn + 0.55);
       const pc = seg(t, T.collapse[1] - 0.05, T.collapse[1] + 0.25);
-      pin.style.opacity = clamp(pp * 2) * (1 - pc);
-      pin.style.transform = `scale(${eBack(pp) * lerp(1, 1.0, pc)})`;
       pin.style.display = t > T.pinIn ? 'flex' : 'none';
+      pin.style.opacity = clamp(pp * 2) * (1 - pc);
+      pin.style.transform = `translateZ(${lerp(400, 60, eO(pp)) * (1 - col)}px) scale(${eBack(pp)})`;
     }
 
-    // ---- OUTRO ----
+    // ===== OUTRO =====
     const outro = $('outro');
-    const outVis = t >= T.collapse[1] - 0.05 && t < T.back[1] + 0.1;
+    const outVis = t >= T.collapse[1] - 0.05 && t < T.back + 0.15;
     outro.style.display = outVis ? 'block' : 'none';
     if (outVis) {
       const wm = $('wm');
       const wp = eO4(seg(t, T.wm[0] - 0.15, T.wm[1]));
-      const leave = eIO(seg(t, T.back[0], T.back[0] + 0.5));
-      // the "F" stays put (it continues the pin), the wordmark wipes open to the right
-      wm.style.clipPath = `inset(-5% ${lerp(82.5, 0, wp)}% -5% 0)`;
-      const s = lerp(1.05, 1, wp) * lerp(1, 0.9, leave);
-      const fx = 90 + 900 * 0.089; // F centre x
-      const tx = lerp(540 - fx, 0, wp);
-      wm.style.transformOrigin = `8.9% 50%`;
-      wm.style.transform = `translate(${tx}px, ${lerp(30, 0, wp) - leave * 120}px) scale(${s})`;
+      const leave = eIO(seg(t, T.back - 0.45, T.back + 0.1));
+      wm.style.clipPath = `inset(-10% ${lerp(82.5, 0, wp)}% -10% 0)`;
+      wm.style.transformOrigin = '8.9% 50%';
+      const tx = lerp(540 - (90 + 900 * 0.089), 0, wp);
+      wm.style.transform = `translate3d(${tx}px, ${lerp(30, 0, wp) - leave * 80}px, ${-leave * 700}px) rotateY(${lerp(-18, 0, wp) + leave * 12}deg) scale(${lerp(1.05, 1, wp)})`;
       wm.style.opacity = 1 - leave;
-      wm.style.filter = `blur(${leave * 14}px)`;
       const tg = $('tagline');
       $('tt').textContent = typed(ST, seg(t, ...T.tag));
       $('ct').style.opacity = t < T.tag[0] - 0.05 ? 0 : (t < T.tag[1] ? 1 : blink(t));
       tg.style.opacity = 1 - leave;
-      tg.style.transform = `translateY(${-leave * 120}px)`;
-      tg.style.filter = `blur(${leave * 14}px)`;
+      tg.style.transform = `translate3d(0, ${-leave * 80}px, ${-leave * 700}px)`;
     }
 
-    // ---- END ----
-    const end = $('end');
-    end.style.display = t >= T.end[0] ? 'flex' : 'none';
-    if (t >= T.end[0]) {
-      end.style.opacity = eO(endP);
-      const ip = seg(t, T.end[0] + 0.1, T.end[1] + 0.3);
-      end.querySelector('svg').style.transform = `scale(${lerp(0.6, 1, eBack(ip))})`;
-      const hp = seg(t, T.end[0] + 0.3, T.end[1] + 0.5);
-      end.querySelector('.handle').style.opacity = eO(hp);
-      end.querySelector('.handle').style.letterSpacing = lerp(0.4, 0.14, eO(hp)) + 'em';
-      end.querySelector('.sub2').style.opacity = eO(seg(t, T.end[1], T.end[1] + 0.5));
-      // gradient icon settles to white like the reference
-      const wp = seg(t, T.end[1] + 0.6, T.end[1] + 1.1);
-      $('igStroke').setAttribute('stroke', wp > 0.5 ? '#fff' : 'url(#igg)');
+    // ===== PARTICLES (periodic drift => seamless loop) =====
+    const wwin = smooth(seg(t, T.card1In, T.card1In + 0.8)) * (1 - smooth(seg(t, T.collapse[0], T.collapse[1] + 0.3)));
+    const pxOff = -(cam.cx - CARDS[0].x) * cam.s * wwin, pyOff = -(cam.cy - CARDS[0].y) * cam.s * wwin;
+    const ph = t / TOTAL;
+    for (const p of particles) {
+      const W = 1300, H = 2200;
+      let x = p.x + pxOff * p.z * 0.55 + Math.sin(ph * Math.PI * 2 + p.sway) * 30 * p.z;
+      let y = p.y - ph * H * p.laps + pyOff * p.z * 0.55;
+      x = ((x + 110) % W + W) % W - 110 - p.size / 2;
+      y = ((y + 140) % H + H) % H - 140 - p.size / 2;
+      p.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
     }
-    $('wmark').style.opacity = 1 - seg(t, T.end[0], T.end[0] + 0.3);
-
-    // background glow drift
-    $('glow').style.transform = `translate(${Math.sin(t * 0.4) * 120}px, ${Math.cos(t * 0.3) * 160}px)`;
+    $('glow').style.transform = `translate(${Math.sin(ph * Math.PI * 2) * 130}px, ${Math.cos(ph * Math.PI * 2) * 170}px)`;
   }
 
   // ---------- fit & loop ----------
@@ -484,22 +491,17 @@
   }
   window.addEventListener('resize', fit);
 
-  const capture = new URLSearchParams(location.search).has('capture');
   window.REEL = { render, TOTAL };
-  if (capture) {
+  if (new URLSearchParams(location.search).has('capture')) {
     document.body.classList.add('capture');
     stage.style.transform = 'none';
     render(0);
     return;
   }
   fit();
-  let start = performance.now(), paused = false, pausedAt = 0;
+  let start = 0, paused = false, pausedAt = 0;
   function loop(now) {
-    if (!paused) {
-      let t = (now - start) / 1000;
-      if (t > TOTAL) { start = now; t = 0; }
-      render(t);
-    }
+    if (!paused) render(((now - start) / 1000) % TOTAL);
     requestAnimationFrame(loop);
   }
   $('bReplay').onclick = () => { start = performance.now(); paused = false; $('bPause').textContent = '❚❚ Pause'; };
@@ -508,8 +510,7 @@
     if (paused) pausedAt = performance.now(); else start += performance.now() - pausedAt;
     $('bPause').textContent = paused ? '▶ Play' : '❚❚ Pause';
   };
-  const go = () => { start = performance.now(); requestAnimationFrame(loop); };
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => { start = performance.now(); requestAnimationFrame(loop); });
 })();
 </script>
 </body>
