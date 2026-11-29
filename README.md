@@ -53,5 +53,5 @@ Eigenständige Web-App (PWA) unter `takt/`: Tages-Score aus Schlaf, Wecker, Koff
 Animierter 9:16-Clip (nahtloser Loop) im Stil "3D-Scroll-Rad → Auswahl → Karten-Route" für Instagram/TikTok. Kein Build-Schritt.
 - `reel/index.html` – Animation im Browser (Loop, Replay/Pause), deterministische Timeline `REEL.render(t)`, `noindex`
 - `reel/fabian-visuals-reel.mp4` – gerendertes Video (1080×1920, 30 fps, 19,4 s, letzter Frame läuft nahtlos in den ersten)
-- `reel/img/` – verkleinerte Fotos + weißes Wordmark; Thumbnails in `reel/img/t/`; Bilder/Texte stehen oben im Script (`ITEMS`, `CARDS`, `S1`/`S2`/`SQ`/`ST`)
+- `reel/img/` – verkleinerte Fotos + weißes Wordmark; Helles Design, Listen-Icons als Inline-SVG (`ICONS`), Hintergrund-Thumbnails in `reel/img/t/`; Bilder/Texte stehen oben im Script (`ITEMS`, `CARDS`, `S1`/`S2`/`SQ`/`ST`)
 - Neu rendern: Playwright-Script öffnet `index.html?capture`, ruft `REEL.render(i/30)` pro Frame auf und pipet Screenshots in ffmpeg
