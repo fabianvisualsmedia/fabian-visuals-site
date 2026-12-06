@@ -220,7 +220,8 @@ html:not(.js) .loader { display: none; }
 .ctrl-opts button.is-active { color: var(--ink); }
 .ctrl-opts button.is-active::before { content: '● '; color: var(--red); }
 
-.works { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 0 6px; }
+.works { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 0 6px; }
+@media (max-width: 1100px) { .works { grid-template-columns: repeat(3, 1fr); } }
 .tile { position: relative; cursor: pointer; }
 .tile.is-hidden { display: none; }
 .tile-media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; background: #ddd; }
@@ -295,8 +296,8 @@ details[open] > summary .svc-plus::before { transform: rotate(180deg); }
 .archive-track { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 24px); padding: 0 var(--gutter); width: max-content; will-change: transform; }
 .frame { flex: none; width: clamp(240px, 30vw, 460px); margin: 0; overflow: hidden; }
 .frame--tall { width: clamp(200px, 21vw, 330px); }
-.frame img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 4px; will-change: transform; }
-.frame--tall img { aspect-ratio: 3/4; }
+.frame img, .frame video { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 4px; will-change: transform; }
+.frame--tall img, .frame--tall video { aspect-ratio: 3/4; }
 .frame figcaption { margin-top: 10px; color: #8a8984; }
 .frame--end { width: clamp(280px, 34vw, 520px); display: flex; flex-direction: column; gap: 28px; align-items: flex-start; padding-left: 4vw; }
 .frame--end .big-title { font-size: clamp(56px, 8vw, 130px); }

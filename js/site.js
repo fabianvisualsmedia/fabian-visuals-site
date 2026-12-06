@@ -204,6 +204,22 @@
   });
   $('.reel-frame').addEventListener('click', () => soundBtn.click());
 
+  /* ---------- reel playlist ---------- */
+  const playlist = (reelVideo.dataset.playlist || '').split(';').filter(Boolean).map((e) => { const [src, title] = e.split('|'); return { src, title }; });
+  const reelTitle = $('.reel-title'), reelCount = $('.reel-time');
+  let reelIdx = 0;
+  if (playlist.length > 1) {
+    reelVideo.addEventListener('ended', () => {
+      reelIdx = (reelIdx + 1) % playlist.length;
+      reelVideo.src = playlist[reelIdx].src;
+      reelVideo.play().catch(() => {});
+      reelTitle.textContent = playlist[reelIdx].title;
+      reelCount.textContent = String(reelIdx + 1).padStart(2, '0') + ' / ' + String(playlist.length).padStart(2, '0');
+    });
+  } else {
+    reelVideo.loop = true;
+  }
+
   /* ---------- contact form (AJAX to Formspree) ---------- */
   const form = $('#contact-form');
   const status = $('.form-status', form);
@@ -365,8 +381,6 @@
     .fromTo('.reel-video', { scale: 1.25 }, { scale: 1, ease: 'power2.inOut' }, 0)
     .to('.reel-word--l', { xPercent: -80, opacity: 0, ease: 'power2.in' }, 0)
     .to('.reel-word--r', { xPercent: 80, opacity: 0, ease: 'power2.in' }, 0);
-  const reelTime = $('.reel-time');
-  reelVideo.addEventListener('timeupdate', () => { reelTime.textContent = '00:' + String(Math.floor(reelVideo.currentTime)).padStart(2, '0'); });
 
   /* ---------- word reveals ---------- */
   $$('.reveal-words').forEach((el) => {
@@ -406,7 +420,7 @@
 
   /* ---------- archive horizontal scroll ---------- */
   const track = $('.archive-track');
-  const frameImgs = $$('.frame img');
+  const frameImgs = $$('.frame img, .frame video');
   const skewTo = gsap.quickTo(frameImgs, 'skewX', { duration: 0.5, ease: 'power3' });
   const hScroll = gsap.to(track, {
     x: () => -(track.scrollWidth - innerWidth),

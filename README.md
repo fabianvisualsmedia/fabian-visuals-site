@@ -24,8 +24,8 @@ Sektionen: Preloader → Hero mit 3D-Karussell → Ticker → Showreel (Scroll-E
 `css/main.css`/`js/main.js` werden nur noch von Impressum/Datenschutz (CSS) bzw. alten Tests genutzt.
 
 Offen fürs Redesign:
-- [ ] Echtes Showreel (aktuell 4-Sek.-Loop `hero-bg.mp4`) und mehr Projekt-Footage, v. a. für Commercials/Partnerkunden
-- [ ] Projekt-Titel/Jahre in der Works-Sektion prüfen (teils Arbeitstitel)
+- [ ] Längeres Showreel (aktuell Playlist aus 3 kurzen Clips: Coastline, Concrete, Rhein) und mehr Projekt-Footage, v. a. für Commercials/Partnerkunden
+- [ ] Projekt-Titel/Jahre in der Works-Sektion prüfen (teils Arbeitstitel, u. a. „Coastline“/„Concrete“ für CutOut10/CutOut17 in `assets/videos/`)
 - [ ] Zahlen in der Statement-Sektion prüfen/anpassen
 
 ## Vor dem Live-Schalten (offene Punkte)
