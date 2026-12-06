@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Fabian Visuals — Foto- & Videoproduktion in Bonn, Köln, Düsseldorf, Aachen</title>
   <meta name="description" content="Fabian Visuals produziert Commercials, Musikvideos, Social-Media-Content und Eventfilme für Marken, Künstler und Unternehmen in Bonn, Köln, Düsseldorf und Aachen.">
-  <meta name="theme-color" content="#f2f1ed">
+  <meta name="theme-color" content="#0b0b0b">
   <link rel="canonical" href="https://fabianvisuals.de/">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Fabian Visuals">
   <meta property="og:title" content="Fabian Visuals — Foto- & Videoproduktion">
   <meta property="og:description" content="Commercials, Musikvideos, Social Content und Events aus Bonn für Köln, Düsseldorf und Aachen.">
-  <meta property="og:image" content="https://fabianvisuals.de/assets/images/web/fouza-32.jpg">
+  <meta property="og:image" content="https://fabianvisuals.de/assets/images/web/tower.jpg">
   <meta property="og:url" content="https://fabianvisuals.de/">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/site.css">
   <script type="application/ld+json">
@@ -42,35 +42,32 @@
 
   <!-- ============ PRELOADER ============ -->
   <div class="loader" aria-hidden="true">
-    <div class="loader-top">
+    <div class="loader-top mono">
       <span>Fabian Visuals</span><span>Foto — Video — Content</span><span>Bonn, DE</span>
     </div>
     <div class="loader-mark">
       <img src="assets/images/logos/fabian-visuals-icon-black.png" alt="">
     </div>
-    <div class="loader-bottom">
+    <div class="loader-bottom mono">
       <span class="loader-count">000</span>
       <span class="loader-bar"><i></i></span>
-      <span>Loading reel</span>
+      <span>Loading</span>
     </div>
   </div>
-
-  <div class="grain" aria-hidden="true"></div>
 
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
     <a href="#top" class="nav-logo" aria-label="Fabian Visuals — Start">
       <img src="assets/images/logos/fabian-visuals-icon-black.png" alt="Fabian Visuals" width="160" height="25">
     </a>
-    <span class="nav-meta mono">Bonn <span class="clock" data-clock>--:--</span></span>
     <nav class="nav-links mono" aria-label="Hauptnavigation">
-      <a href="#work"><i>M1.</i> Projekte</a>
-      <a href="#services"><i>M2.</i> Leistungen</a>
-      <a href="#about"><i>M3.</i> Über mich</a>
-      <a href="#contact"><i>M4.</i> Kontakt</a>
+      <a href="#work">Projekte</a>
+      <a href="#services">Leistungen</a>
+      <a href="#about">Studio</a>
+      <a href="#contact">Kontakt</a>
     </nav>
-    <a href="#contact" class="pill pill--dark nav-cta magnetic"><span class="dot"></span>Projekt anfragen</a>
-    <button class="nav-burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    <span class="nav-meta mono">Bonn <span data-clock>--:--</span></span>
+    <button class="nav-burger mono" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><span class="nb-open">Menü</span><span class="nb-close">Schließen</span></button>
   </header>
 
   <div class="menu" id="menu" aria-hidden="true">
@@ -78,9 +75,8 @@
       <a href="#work"><i class="mono">01</i>Projekte</a>
       <a href="#services"><i class="mono">02</i>Leistungen</a>
       <a href="#process"><i class="mono">03</i>Prozess</a>
-      <a href="#about"><i class="mono">04</i>Über mich</a>
-      <a href="hochzeiten.html"><i class="mono">05</i>Hochzeiten</a>
-      <a href="#contact"><i class="mono">06</i>Kontakt</a>
+      <a href="#about"><i class="mono">04</i>Studio</a>
+      <a href="#contact"><i class="mono">05</i>Kontakt</a>
     </nav>
     <div class="menu-foot mono">
       <a href="mailto:kontakt@fabianvisuals.de">kontakt@fabianvisuals.de</a>
@@ -90,176 +86,173 @@
 
   <main id="top">
 
-    <!-- ============ HERO ============ -->
-    <section class="hero" aria-label="Intro">
-      <div class="hero-row mono">
-        <span>© 2026 Fabian Visuals</span>
-        <span class="hide-s">Visual Systems 001</span>
-        <span class="hide-s">Commercial / Music / Event</span>
-        <span>Scroll ↓</span>
+    <!-- ============ HERO (full-bleed video, project switcher) ============ -->
+    <section class="hero" aria-label="Ausgewählte Projekte">
+      <div class="hero-media" aria-hidden="true">
+        <video class="hero-video is-active" src="assets/videos/tower.mp4" poster="assets/images/web/tower.jpg" muted loop playsinline autoplay disablepictureinpicture></video>
+        <video class="hero-video" data-src="assets/videos/beach-run.mp4" poster="assets/images/web/beach-run.jpg" muted loop playsinline disablepictureinpicture preload="none"></video>
+        <video class="hero-video" data-src="assets/videos/graffiti.mp4" poster="assets/images/web/graffiti.jpg" muted loop playsinline disablepictureinpicture preload="none"></video>
+        <video class="hero-video" data-src="assets/videos/sea.mp4" poster="assets/images/web/sea.jpg" muted loop playsinline disablepictureinpicture preload="none"></video>
+        <video class="hero-video" data-src="assets/images/hero-bg.mp4" poster="assets/images/web/fouza-16.jpg" muted loop playsinline disablepictureinpicture preload="none"></video>
       </div>
+      <div class="hero-shade" aria-hidden="true"></div>
 
-      <div class="ring" data-ring aria-hidden="true">
-        <div class="ring-track">
-          <figure class="ring-card"><video src="assets/videos/rhein-sm.mp4" muted loop playsinline autoplay disablepictureinpicture poster="assets/images/web/fouza-16.jpg"></video></figure>
-          <figure class="ring-card"><img src="assets/images/portfolio/dj-set/hero.jpg" alt=""></figure>
-          <figure class="ring-card"><img src="assets/images/web/bags.jpg" alt=""></figure>
-          <figure class="ring-card"><img src="assets/images/wedding/01.jpg" alt=""></figure>
-          <figure class="ring-card"><img src="assets/images/web/fabian-at-work.jpg" alt=""></figure>
-          <figure class="ring-card"><video src="assets/videos/beach-run-sm.mp4" muted loop playsinline autoplay disablepictureinpicture poster="assets/images/web/beach-run.jpg"></video></figure>
-          <figure class="ring-card"><img src="assets/images/web/fouza-32.jpg" alt=""></figure>
-          <figure class="ring-card"><img src="assets/images/wedding/04.jpg" alt=""></figure>
-          <figure class="ring-card"><img src="assets/images/portfolio/dj-set/detail-1.jpg" alt=""></figure>
-          <figure class="ring-card"><video src="assets/videos/tower-sm.mp4" muted loop playsinline autoplay disablepictureinpicture poster="assets/images/web/tower.jpg"></video></figure>
-        </div>
-      </div>
+      <ol class="hero-projects">
+        <li><button type="button" class="is-active"><span>Concrete</span><em>Musikvideo — 2026</em><i class="hp-bar"></i></button></li>
+        <li><button type="button"><span>Coastline</span><em>Musikvideo — 2026</em><i class="hp-bar"></i></button></li>
+        <li><button type="button"><span>Wall Story</span><em>Musikvideo — 2026</em><i class="hp-bar"></i></button></li>
+        <li><button type="button"><span>North Sea</span><em>Visual — 2026</em><i class="hp-bar"></i></button></li>
+        <li><button type="button"><span>Rhein</span><em>Musikvideo — 2026</em><i class="hp-bar"></i></button></li>
+      </ol>
 
-      <div class="hero-bottom">
-        <h1 class="hero-title" aria-label="Fabian Visuals">
-          <span class="line"><span class="split-chars">FABIAN</span></span>
-          <span class="line"><span class="split-chars">VISUALS<i class="red-dot"></i></span></span>
-        </h1>
-        <div class="hero-side">
-          <a href="#contact" class="bracket magnetic"><span>Let's create</span></a>
-          <p class="hero-lede split-lines">Wir bauen die visuelle Welt, in der deine Kunden und Fans leben wollen. Commercials, Musikvideos und Content, der Leute zum Stoppen bringt.</p>
+      <div class="hero-foot">
+        <h1 class="hero-title"><span class="line"><span class="split-words">Visuals, die bleiben.</span></span></h1>
+        <div class="hero-foot-row mono">
+          <span>Foto- &amp; Videoproduktion — Bonn / Köln / Düsseldorf / Aachen</span>
+          <a href="#contact" class="link-arrow">Projekt anfragen <span>→</span></a>
         </div>
       </div>
     </section>
 
-    <!-- ============ TICKER ============ -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>Commercials</span><b></b><span>Musikvideos</span><b></b><span>Social Content</span><b></b><span>Events &amp; DJ-Sets</span><b></b><span>Produktfotografie</span><b></b><span>Hochzeiten</span><b></b>
-        <span>Commercials</span><b></b><span>Musikvideos</span><b></b><span>Social Content</span><b></b><span>Events &amp; DJ-Sets</span><b></b><span>Produktfotografie</span><b></b><span>Hochzeiten</span><b></b>
+    <!-- ============ INTRO ============ -->
+    <section class="intro" aria-label="Haltung">
+      <div class="intro-grid">
+        <span class="label mono">(01) Haltung</span>
+        <p class="intro-text reveal-words">Kein Content nach Schema F. Jedes Projekt bekommt eine eigene Bildsprache — durchdacht, dynamisch und gebaut, um hängen zu bleiben.</p>
       </div>
-    </div>
-
-    <!-- ============ SHOWREEL ============ -->
-    <section class="reel" id="reel" aria-label="Showreel">
-      <div class="reel-pin">
-        <div class="reel-frame" data-cursor="Play">
-          <video class="reel-video" src="assets/videos/beach-run.mp4" poster="assets/images/web/beach-run.jpg" muted playsinline autoplay disablepictureinpicture data-playlist="assets/videos/beach-run.mp4|Coastline;assets/videos/tower.mp4|Concrete;assets/images/hero-bg.mp4|Rhein"></video>
-          <div class="reel-meta mono"><span>Showreel 2026</span><span class="reel-title">Coastline</span><span class="reel-time">01 / 03</span></div>
-        </div>
-        <h2 class="reel-word reel-word--l" aria-hidden="true">SHOW</h2>
-        <h2 class="reel-word reel-word--r" aria-hidden="true">REEL</h2>
-        <button class="reel-sound pill mono" type="button" aria-pressed="false">Sound aus</button>
-      </div>
+      <dl class="facts">
+        <div><dt class="mono">Region</dt><dd>Bonn, Köln, Düsseldorf, Aachen</dd></div>
+        <div><dt class="mono">Formate</dt><dd>Commercial, Musikvideo, Social, Event, Foto</dd></div>
+        <div><dt class="mono">Team</dt><dd>Ein Ansprechpartner, Idee bis Upload</dd></div>
+        <div><dt class="mono">Antwort</dt><dd>Innerhalb von 48 Stunden</dd></div>
+      </dl>
     </section>
 
-    <!-- ============ INTRO STATEMENT ============ -->
-    <section class="statement" aria-label="Statement">
-      <span class="label mono">(001) — Haltung</span>
-      <p class="statement-text reveal-words">Kein Content nach Schema F. Jedes Projekt bekommt eine eigene Bildsprache — <em>durchdacht</em>, <em>dynamisch</em> und gebaut, um im Feed hängen zu bleiben.</p>
-      <div class="stats">
-        <div class="stat"><span class="stat-num" data-count="4">0</span><span class="mono">Städte im Einsatz</span></div>
-        <div class="stat"><span class="stat-num" data-count="6">0</span><span class="mono">Leistungsbereiche</span></div>
-        <div class="stat"><span class="stat-num" data-count="1">0</span><span class="mono">Ansprechpartner, Idee bis Upload</span></div>
-        <div class="stat"><span class="stat-num" data-count="48" data-suffix="h">0</span><span class="mono">bis zur ersten Rückmeldung</span></div>
+    <!-- ============ CHAPTER 1 (full-bleed) ============ -->
+    <section class="chapter chapter--right" aria-labelledby="ch1-title">
+      <div class="chapter-media" aria-hidden="true">
+        <video data-src="assets/videos/sea.mp4" poster="assets/images/web/sea.jpg" muted loop playsinline disablepictureinpicture preload="none"></video>
+      </div>
+      <div class="chapter-body">
+        <span class="mono chapter-kicker">Kapitel 01 — Musikvideos</span>
+        <h2 id="ch1-title" class="chapter-title">Musik, die man sieht.</h2>
+        <div class="chapter-cols">
+          <p>Vom Treatment über Location-Scouting bis zum fertigen Clip. Wir übersetzen Sound in Bilder, mit einer Bildsprache, die deine Identität als Artist zeigt, nicht die von allen anderen.</p>
+          <p>Performance, Story oder beides. Gedreht mit Cinema-Kamera, gegradet für einen Look, der auf jedem Screen funktioniert, vom Kino-Visual bis zum 9:16-Snippet.</p>
+        </div>
+        <ul class="tags mono"><li>Treatment</li><li>Performance</li><li>Story</li><li>Color Grading</li><li>Snippets</li></ul>
       </div>
     </section>
 
     <!-- ============ WORK ============ -->
     <section class="work" id="work" aria-labelledby="work-title">
       <div class="section-head">
-        <h2 id="work-title" class="big-title"><span class="line"><span class="split-chars">Works</span></span></h2>
+        <div>
+          <span class="label mono">(02) Ausgewählte Arbeiten</span>
+          <h2 id="work-title" class="section-title"><span class="line"><span class="split-words">Projekte</span></span><sup class="mono count">08</sup></h2>
+        </div>
         <div class="work-controls mono">
           <div class="ctrl">
-            <span class="ctrl-label">Service</span>
+            <span class="ctrl-label">Filter</span>
             <div class="ctrl-opts" role="group" aria-label="Filter">
               <button class="is-active" data-filter="all">Alle</button>
               <button data-filter="music">Musikvideo</button>
               <button data-filter="event">Event</button>
               <button data-filter="product">Produkt</button>
-              <button data-filter="wedding">Hochzeit</button>
             </div>
           </div>
           <div class="ctrl">
-            <span class="ctrl-label">View</span>
+            <span class="ctrl-label">Ansicht</span>
             <div class="ctrl-opts" role="group" aria-label="Ansicht">
               <button class="is-active" data-view="grid">Grid</button>
-              <button data-view="list">List</button>
+              <button data-view="list">Liste</button>
             </div>
           </div>
         </div>
       </div>
 
       <div class="works" data-view="grid">
-        <article class="tile" data-cat="music" data-img="assets/images/web/beach-run.jpg" data-cursor="View">
-          <div class="tile-media">
-            <video src="assets/videos/beach-run-sm.mp4" poster="assets/images/web/beach-run.jpg" muted loop playsinline preload="metadata" disablepictureinpicture></video>
-            <span class="tag mono">Coastline</span><span class="arrow">↗</span>
-          </div>
-          <div class="tile-info mono"><span class="t-num">P001</span><span class="t-title">Coastline</span><span class="t-cat">Musikvideo</span><span class="t-year">2026</span></div>
+        <article class="tile" data-cat="music" data-img="assets/images/web/tower.jpg" data-cursor="Ansehen">
+          <div class="tile-media"><video src="assets/videos/tower-sm.mp4" poster="assets/images/web/tower.jpg" muted loop playsinline preload="metadata" disablepictureinpicture></video></div>
+          <div class="tile-info"><span class="t-title">Concrete</span><span class="t-cat mono">Musikvideo</span><span class="t-year mono">2026</span></div>
         </article>
-        <article class="tile" data-cat="music" data-img="assets/images/web/tower.jpg" data-cursor="View">
-          <div class="tile-media">
-            <video src="assets/videos/tower-sm.mp4" poster="assets/images/web/tower.jpg" muted loop playsinline preload="metadata" disablepictureinpicture></video>
-            <span class="tag mono">Concrete</span><span class="arrow">↗</span>
-          </div>
-          <div class="tile-info mono"><span class="t-num">P002</span><span class="t-title">Concrete</span><span class="t-cat">Musikvideo</span><span class="t-year">2026</span></div>
+        <article class="tile" data-cat="music" data-img="assets/images/web/beach-run.jpg" data-cursor="Ansehen">
+          <div class="tile-media"><video src="assets/videos/beach-run-sm.mp4" poster="assets/images/web/beach-run.jpg" muted loop playsinline preload="metadata" disablepictureinpicture></video></div>
+          <div class="tile-info"><span class="t-title">Coastline</span><span class="t-cat mono">Musikvideo</span><span class="t-year mono">2026</span></div>
         </article>
-        <article class="tile" data-cat="music" data-img="assets/images/web/fouza-32.jpg" data-cursor="View">
-          <div class="tile-media">
-            <video src="assets/videos/rhein-sm.mp4" poster="assets/images/web/fouza-04.jpg" muted loop playsinline preload="metadata" disablepictureinpicture></video>
-            <span class="tag mono">Fouza</span><span class="arrow">↗</span>
-          </div>
-          <div class="tile-info mono"><span class="t-num">P003</span><span class="t-title">Fouza — Rhein</span><span class="t-cat">Musikvideo</span><span class="t-year">2026</span></div>
+        <article class="tile" data-cat="music" data-img="assets/images/web/graffiti.jpg" data-cursor="Ansehen">
+          <div class="tile-media"><video src="assets/videos/graffiti-sm.mp4" poster="assets/images/web/graffiti.jpg" muted loop playsinline preload="metadata" disablepictureinpicture></video></div>
+          <div class="tile-info"><span class="t-title">Wall Story</span><span class="t-cat mono">Musikvideo</span><span class="t-year mono">2026</span></div>
         </article>
-        <article class="tile" data-cat="event" data-img="assets/images/portfolio/dj-set/hero.jpg" data-cursor="View">
-          <div class="tile-media"><img src="assets/images/portfolio/dj-set/hero.jpg" alt="DJ-Set im Sonnenuntergang" loading="lazy"><span class="tag mono">DJ-Set</span><span class="arrow">↗</span></div>
-          <div class="tile-info mono"><span class="t-num">P004</span><span class="t-title">Sunset Session</span><span class="t-cat">Event / DJ</span><span class="t-year">2026</span></div>
+        <article class="tile" data-cat="music" data-img="assets/images/web/dance.jpg" data-cursor="Ansehen">
+          <div class="tile-media"><video src="assets/videos/dance-sm.mp4" poster="assets/images/web/dance.jpg" muted loop playsinline preload="metadata" disablepictureinpicture></video></div>
+          <div class="tile-info"><span class="t-title">Movement</span><span class="t-cat mono">Musikvideo</span><span class="t-year mono">2026</span></div>
         </article>
-        <article class="tile" data-cat="product" data-img="assets/images/web/bags.jpg" data-cursor="View">
-          <div class="tile-media"><img src="assets/images/web/bags.jpg" alt="Designer-Taschen Produktfotografie" loading="lazy"><span class="tag mono">Bag Edit</span><span class="arrow">↗</span></div>
-          <div class="tile-info mono"><span class="t-num">P005</span><span class="t-title">Bag Edit</span><span class="t-cat">Produktfotografie</span><span class="t-year">2026</span></div>
+        <article class="tile" data-cat="music" data-img="assets/images/web/fouza-32.jpg" data-cursor="Ansehen">
+          <div class="tile-media"><video src="assets/videos/rhein-sm.mp4" poster="assets/images/web/fouza-04.jpg" muted loop playsinline preload="metadata" disablepictureinpicture></video></div>
+          <div class="tile-info"><span class="t-title">Rhein</span><span class="t-cat mono">Musikvideo</span><span class="t-year mono">2026</span></div>
         </article>
-        <article class="tile" data-cat="wedding" data-img="assets/images/wedding/02.jpg" data-cursor="View">
-          <div class="tile-media"><img src="assets/images/wedding/02.jpg" alt="Hochzeitspaar im Garten" loading="lazy"><span class="tag mono">Wedding</span><span class="arrow">↗</span></div>
-          <div class="tile-info mono"><span class="t-num">P006</span><span class="t-title">Garden Wedding</span><span class="t-cat">Hochzeit</span><span class="t-year">2025</span></div>
+        <article class="tile" data-cat="event" data-img="assets/images/portfolio/dj-set/hero.jpg" data-cursor="Ansehen">
+          <div class="tile-media"><img src="assets/images/portfolio/dj-set/hero.jpg" alt="DJ-Set im Sonnenuntergang" loading="lazy"></div>
+          <div class="tile-info"><span class="t-title">Sunset Session</span><span class="t-cat mono">Event / DJ</span><span class="t-year mono">2026</span></div>
         </article>
-        <article class="tile" data-cat="event" data-img="assets/images/portfolio/dj-set/detail-1.jpg" data-cursor="View">
-          <div class="tile-media"><img src="assets/images/portfolio/dj-set/detail-1.jpg" alt="DJ im Club, schwarz-weiß" loading="lazy"><span class="tag mono">Club Night</span><span class="arrow">↗</span></div>
-          <div class="tile-info mono"><span class="t-num">P007</span><span class="t-title">Club Night</span><span class="t-cat">Event / DJ</span><span class="t-year">2026</span></div>
+        <article class="tile" data-cat="event" data-img="assets/images/portfolio/dj-set/detail-1.jpg" data-cursor="Ansehen">
+          <div class="tile-media"><img src="assets/images/portfolio/dj-set/detail-1.jpg" alt="DJ im Club, schwarz-weiß" loading="lazy"></div>
+          <div class="tile-info"><span class="t-title">Club Night</span><span class="t-cat mono">Event / DJ</span><span class="t-year mono">2026</span></div>
         </article>
-        <article class="tile" data-cat="wedding" data-img="assets/images/wedding/03.jpg" data-cursor="View">
-          <div class="tile-media"><img src="assets/images/wedding/03.jpg" alt="Hochzeitsgäste in Bewegung" loading="lazy"><span class="tag mono">Wedding</span><span class="arrow">↗</span></div>
-          <div class="tile-info mono"><span class="t-num">P008</span><span class="t-title">Moments in Motion</span><span class="t-cat">Hochzeit</span><span class="t-year">2025</span></div>
+        <article class="tile" data-cat="product" data-img="assets/images/web/bags.jpg" data-cursor="Ansehen">
+          <div class="tile-media"><img src="assets/images/web/bags.jpg" alt="Designer-Taschen, Produktfotografie" loading="lazy"></div>
+          <div class="tile-info"><span class="t-title">Bag Edit</span><span class="t-cat mono">Produktfotografie</span><span class="t-year mono">2026</span></div>
         </article>
       </div>
       <div class="hover-preview" aria-hidden="true"><img alt=""></div>
     </section>
 
+    <!-- ============ CHAPTER 2 (full-bleed) ============ -->
+    <section class="chapter chapter--left" aria-labelledby="ch2-title">
+      <div class="chapter-media" aria-hidden="true">
+        <video data-src="assets/videos/graffiti.mp4" poster="assets/images/web/graffiti.jpg" muted loop playsinline disablepictureinpicture preload="none"></video>
+      </div>
+      <div class="chapter-body">
+        <span class="mono chapter-kicker">Kapitel 02 — Commercial &amp; Brand</span>
+        <h2 id="ch2-title" class="chapter-title">Marken mit Haltung.</h2>
+        <div class="chapter-cols">
+          <p>Imagefilme, Produktvideos und Social Ads, die nicht nach Werbung aussehen. Wir entwickeln Konzept und Look gemeinsam mit dir und liefern alle Formate für Website, YouTube und Paid Social.</p>
+          <p>Gerade für kleine und mittelständische Unternehmen: hochwertige Produktion ohne Agentur-Overhead, mit einem Ansprechpartner von der ersten Idee bis zum fertigen Upload.</p>
+        </div>
+        <ul class="tags mono"><li>Imagefilm</li><li>Produktvideo</li><li>Social Ads</li><li>16:9 / 9:16 / 1:1</li></ul>
+      </div>
+    </section>
+
     <!-- ============ SERVICES ============ -->
     <section class="services" id="services" aria-labelledby="services-title">
-      <div class="section-head section-head--split">
-        <span class="label mono">(002) — Leistungen</span>
-        <h2 id="services-title" class="mid-title reveal-words">Alles aus einer Hand. Von der Idee bis zum fertigen Upload.</h2>
+      <div class="section-head">
+        <div>
+          <span class="label mono">(03) Leistungen</span>
+          <h2 id="services-title" class="section-title"><span class="line"><span class="split-words">Leistungen</span></span></h2>
+        </div>
+        <p class="section-lede">Alles aus einer Hand. Konzept, Dreh, Schnitt, Grading und Sound, abgestimmt auf deine Kanäle.</p>
       </div>
       <div class="svc-list">
-        <details class="svc" data-img="assets/images/web/beach-run.jpg" open>
-          <summary><span class="mono svc-num">S01</span><span class="svc-name">Commercials &amp; Werbung</span><span class="svc-tags mono">TV · YouTube · Ads</span><span class="svc-plus" aria-hidden="true"></span></summary>
-          <div class="svc-body"><p>Visuelles Storytelling für deine Markenbotschaft. Konzept, Dreh, Schnitt, Color Grading und Sounddesign aus einer Hand, ausgespielt in allen Formaten für Website, TV und Social Ads.</p><ul class="mono"><li>Imagefilm</li><li>Produktvideo</li><li>Social Ads 9:16 / 1:1 / 16:9</li></ul></div>
+        <details class="svc" data-img="assets/images/web/graffiti.jpg" open>
+          <summary><span class="mono svc-num">01</span><span class="svc-name">Commercials &amp; Werbung</span><span class="svc-tags mono">TV · YouTube · Ads</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="svc-body"><p>Visuelles Storytelling für deine Markenbotschaft. Konzept, Dreh, Schnitt, Color Grading und Sounddesign aus einer Hand, ausgespielt in allen Formaten für Website, TV und Social Ads.</p><ul class="mono"><li>Imagefilm</li><li>Produktvideo</li><li>Social Ads</li></ul></div>
         </details>
         <details class="svc" data-img="assets/images/web/tower.jpg">
-          <summary><span class="mono svc-num">S02</span><span class="svc-name">Musikvideos</span><span class="svc-tags mono">Artists · Labels</span><span class="svc-plus" aria-hidden="true"></span></summary>
-          <div class="svc-body"><p>Deine Musik als visuelles Erlebnis. Vom Treatment über Location-Scouting bis zum fertigen Clip. Mit einer Bildsprache, die deine Identität als Artist zeigt.</p><ul class="mono"><li>Treatment &amp; Look</li><li>Performance &amp; Story</li><li>Visualizer &amp; Snippets</li></ul></div>
+          <summary><span class="mono svc-num">02</span><span class="svc-name">Musikvideos</span><span class="svc-tags mono">Artists · Labels</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="svc-body"><p>Deine Musik als visuelles Erlebnis. Vom Treatment über Location-Scouting bis zum fertigen Clip, mit einer Bildsprache, die deine Identität als Artist zeigt.</p><ul class="mono"><li>Treatment &amp; Look</li><li>Performance &amp; Story</li><li>Visualizer &amp; Snippets</li></ul></div>
         </details>
         <details class="svc" data-img="assets/images/web/fabian-at-work.jpg">
-          <summary><span class="mono svc-num">S03</span><span class="svc-name">Social Media &amp; Strategie</span><span class="svc-tags mono">Reels · TikTok · Plan</span><span class="svc-plus" aria-hidden="true"></span></summary>
+          <summary><span class="mono svc-num">03</span><span class="svc-name">Social Media &amp; Strategie</span><span class="svc-tags mono">Reels · TikTok · Plan</span><span class="plus" aria-hidden="true"></span></summary>
           <div class="svc-body"><p>Strategische Content-Pläne, die deine Zielgruppe wirklich erreichen. Hochwertige Reels, regelmäßige Content-Tage und Analyse deiner Insights, damit du verstehst, was funktioniert.</p><ul class="mono"><li>Content-Tage</li><li>Hooks &amp; Skripte</li><li>Insights-Analyse</li></ul></div>
         </details>
         <details class="svc" data-img="assets/images/portfolio/dj-set/hero.jpg">
-          <summary><span class="mono svc-num">S04</span><span class="svc-name">Events &amp; DJ-Sets</span><span class="svc-tags mono">Aftermovie · Recap</span><span class="svc-plus" aria-hidden="true"></span></summary>
+          <summary><span class="mono svc-num">04</span><span class="svc-name">Events &amp; DJ-Sets</span><span class="svc-tags mono">Aftermovie · Recap</span><span class="plus" aria-hidden="true"></span></summary>
           <div class="svc-body"><p>Die Energie des Abends, eingefangen in Aftermovies, Recaps und Fotostrecken. Same-Day-Edits für Social Media auf Anfrage.</p><ul class="mono"><li>Aftermovie</li><li>Same-Day-Reels</li><li>Eventfotografie</li></ul></div>
         </details>
         <details class="svc" data-img="assets/images/web/bags.jpg">
-          <summary><span class="mono svc-num">S05</span><span class="svc-name">Foto &amp; Produkt</span><span class="svc-tags mono">Brands · Portrait</span><span class="svc-plus" aria-hidden="true"></span></summary>
+          <summary><span class="mono svc-num">05</span><span class="svc-name">Foto &amp; Produkt</span><span class="svc-tags mono">Brands · Portrait</span><span class="plus" aria-hidden="true"></span></summary>
           <div class="svc-body"><p>Produkt-, Brand- und Porträtfotografie mit klarer Lichtsetzung und eigenem Look. Für Shop, Kampagne und Pressebereich.</p><ul class="mono"><li>Produkt &amp; E-Commerce</li><li>Brand-Shootings</li><li>Business-Porträts</li></ul></div>
-        </details>
-        <details class="svc" data-img="assets/images/wedding/04.jpg">
-          <summary><span class="mono svc-num">S06</span><span class="svc-name">Hochzeiten</span><span class="svc-tags mono">Film · Foto</span><span class="svc-plus" aria-hidden="true"></span></summary>
-          <div class="svc-body"><p>Cinematische Hochzeitsfotos und -filme für Paare, die ihren Tag so erinnern wollen, wie er sich angefühlt hat.</p><a href="hochzeiten.html" class="pill mono">Zur Hochzeitsseite ↗</a></div>
         </details>
       </div>
     </section>
@@ -267,98 +260,129 @@
     <!-- ============ ARCHIVE (horizontal) ============ -->
     <section class="archive" aria-label="Archiv">
       <div class="archive-pin">
-        <div class="archive-head mono"><span>(003) — Archive</span><span>Frames aus aktuellen Produktionen</span><span class="archive-progress"><i></i></span></div>
+        <div class="archive-head mono"><span>(04) Archiv</span><span>Frames aus aktuellen Produktionen</span><span class="archive-progress"><i></i></span></div>
         <div class="archive-track">
-          <figure class="frame"><img src="assets/images/web/fouza-04.jpg" alt="" loading="lazy"><figcaption class="mono">F/01 — Rhein</figcaption></figure>
-          <figure class="frame frame--tall"><img src="assets/images/wedding/05.jpg" alt="" loading="lazy"><figcaption class="mono">F/02 — Wedding</figcaption></figure>
-          <figure class="frame"><video src="assets/videos/beach-run-sm.mp4" poster="assets/images/web/beach-run.jpg" muted loop playsinline autoplay disablepictureinpicture></video><figcaption class="mono">F/03 — Coastline</figcaption></figure>
-          <figure class="frame frame--tall"><img src="assets/images/web/fabian-at-work.jpg" alt="" loading="lazy"><figcaption class="mono">F/04 — On Set</figcaption></figure>
-          <figure class="frame"><img src="assets/images/web/bags.jpg" alt="" loading="lazy"><figcaption class="mono">F/05 — Product</figcaption></figure>
-          <figure class="frame frame--tall"><img src="assets/images/wedding/06.jpg" alt="" loading="lazy"><figcaption class="mono">F/06 — Portrait</figcaption></figure>
-          <figure class="frame"><img src="assets/images/web/fouza-32.jpg" alt="" loading="lazy"><figcaption class="mono">F/07 — Rhein</figcaption></figure>
-          <figure class="frame frame--tall"><img src="assets/images/web/tower.jpg" alt="" loading="lazy"><figcaption class="mono">F/08 — Concrete</figcaption></figure>
-          <figure class="frame"><img src="assets/images/portfolio/dj-set/hero.jpg" alt="" loading="lazy"><figcaption class="mono">F/09 — Sunset</figcaption></figure>
-          <div class="frame frame--end"><span class="big-title">Your<br>project<br>next<i class="red-dot"></i></span><a href="#contact" class="pill pill--dark mono magnetic"><span class="dot"></span>Anfragen</a></div>
+          <figure class="frame"><img src="assets/images/web/fouza-04.jpg" alt="" loading="lazy"><figcaption class="mono"><span>F01</span>Rhein</figcaption></figure>
+          <figure class="frame frame--tall"><img src="assets/images/web/tower.jpg" alt="" loading="lazy"><figcaption class="mono"><span>F02</span>Concrete</figcaption></figure>
+          <figure class="frame"><video src="assets/videos/sea-sm.mp4" poster="assets/images/web/sea.jpg" muted loop playsinline autoplay disablepictureinpicture></video><figcaption class="mono"><span>F03</span>North Sea</figcaption></figure>
+          <figure class="frame frame--tall"><img src="assets/images/web/fabian-at-work.jpg" alt="" loading="lazy"><figcaption class="mono"><span>F04</span>On Set</figcaption></figure>
+          <figure class="frame"><img src="assets/images/web/graffiti.jpg" alt="" loading="lazy"><figcaption class="mono"><span>F05</span>Wall Story</figcaption></figure>
+          <figure class="frame frame--tall"><img src="assets/images/web/dance.jpg" alt="" loading="lazy"><figcaption class="mono"><span>F06</span>Movement</figcaption></figure>
+          <figure class="frame"><img src="assets/images/portfolio/dj-set/detail-2.jpg" alt="" loading="lazy"><figcaption class="mono"><span>F07</span>Club</figcaption></figure>
+          <figure class="frame"><img src="assets/images/web/beach-run.jpg" alt="" loading="lazy"><figcaption class="mono"><span>F08</span>Coastline</figcaption></figure>
+          <div class="frame frame--end"><span class="end-title">Dein Projekt<br>als nächstes.</span><a href="#contact" class="link-arrow mono">Anfrage starten <span>→</span></a></div>
         </div>
       </div>
     </section>
 
     <!-- ============ PARTNERS ============ -->
     <section class="partners" id="partners" aria-labelledby="partners-title">
-      <div class="section-head section-head--split">
-        <span class="label mono">(004) — Partner</span>
-        <h2 id="partners-title" class="mid-title reveal-words">Marken &amp; Menschen, mit denen wir arbeiten.</h2>
+      <div class="partners-top">
+        <div class="partners-left">
+          <span class="label mono">(05) Partner</span>
+          <h2 id="partners-title" class="partners-title">Vertrauen von Marken &amp; Menschen aus der Region.</h2>
+        </div>
+        <div class="partners-right">
+          <table class="client-table">
+            <caption class="sr-only">Kunden und Leistungen</caption>
+            <thead class="mono"><tr><th scope="col">Kunde</th><th scope="col">Leistung</th><th scope="col">Bereich</th></tr></thead>
+            <tbody>
+              <tr><td>Heizungsfuchs24</td><td>Content &amp; YouTube</td><td class="mono">Handwerk</td></tr>
+              <tr><td>One Studio</td><td>Reels</td><td class="mono">Studio</td></tr>
+              <tr><td>ZAVES</td><td>Brand Content</td><td class="mono">Brand</td></tr>
+              <tr><td>Maaß Raum Coaching</td><td>Social Media</td><td class="mono">Coaching</td></tr>
+              <tr><td>Öltank24</td><td>Commercial</td><td class="mono">Energie</td></tr>
+            </tbody>
+          </table>
+          <div class="partners-count"><span class="pc-big" data-count="5">0</span><span class="mono">Partner<br>&amp; Kunden</span></div>
+        </div>
       </div>
-      <div class="partner-grid">
-        <div class="partner"><img src="assets/images/logos/heizungsfuchs24.png" alt="Heizungsfuchs24" loading="lazy"><span class="mono">Content &amp; YouTube</span></div>
-        <div class="partner"><img src="assets/images/logos/one-studio.png" alt="One Studio" loading="lazy" class="inv"><span class="mono">Reels</span></div>
-        <div class="partner"><img src="assets/images/logos/zaves.png" alt="ZAVES" loading="lazy"><span class="mono">Brand Content</span></div>
-        <div class="partner"><img src="assets/images/logos/maass-raum-coaching.png" alt="Maaß Raum Coaching" loading="lazy"><span class="mono">Social Media</span></div>
-        <div class="partner"><img src="assets/images/logos/oeltank24.png" alt="Öltank24" loading="lazy"><span class="mono">Commercial</span></div>
-        <a class="partner partner--cta" href="#contact"><span class="mid-title">Du?</span><span class="mono">Werde Partner ↗</span></a>
+      <div class="logo-row">
+        <div class="logo-cell"><img src="assets/images/logos/heizungsfuchs24.png" alt="Heizungsfuchs24" loading="lazy"></div>
+        <div class="logo-cell"><img src="assets/images/logos/one-studio.png" alt="One Studio" loading="lazy" class="logo--dark"></div>
+        <div class="logo-cell"><img src="assets/images/logos/zaves.png" alt="ZAVES" loading="lazy"></div>
+        <div class="logo-cell"><img src="assets/images/logos/maass-raum-coaching.png" alt="Maaß Raum Coaching" loading="lazy"></div>
+        <div class="logo-cell"><img src="assets/images/logos/oeltank24.png" alt="Öltank24" loading="lazy"></div>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTER 3 (full-bleed statement) ============ -->
+    <section class="chapter chapter--center" aria-label="Statement">
+      <div class="chapter-media" aria-hidden="true">
+        <video data-src="assets/videos/beach-run.mp4" poster="assets/images/web/beach-run.jpg" muted loop playsinline disablepictureinpicture preload="none"></video>
+      </div>
+      <div class="chapter-body">
+        <span class="mono chapter-kicker">Kapitel 03 — Social &amp; Content</span>
+        <p class="chapter-quote">„Wir bauen die visuelle Welt, in der deine Kunden und Fans leben wollen.“</p>
+        <a href="#contact" class="link-arrow mono">Gespräch vereinbaren <span>→</span></a>
       </div>
     </section>
 
     <!-- ============ PROCESS ============ -->
     <section class="process" id="process" aria-labelledby="process-title">
       <div class="process-left">
-        <span class="label mono">(005) — Prozess</span>
-        <h2 id="process-title" class="big-title"><span class="line"><span class="split-chars">Process</span></span></h2>
-        <p class="mono process-note">Vier Schritte. Ein klarer Ablauf. Keine Überraschungen.</p>
+        <span class="label mono">(06) Prozess</span>
+        <h2 id="process-title" class="section-title"><span class="line"><span class="split-words">Prozess</span></span></h2>
+        <p class="section-lede">Vier Schritte. Ein klarer Ablauf. Keine Überraschungen.</p>
         <div class="process-counter"><span class="pc-now">01</span><span class="mono">/ 04</span></div>
       </div>
       <ol class="process-steps">
         <li class="pstep"><span class="mono">01 — Woche 0</span><h3>Erstgespräch</h3><p>Wir klären Vision, Zielgruppe, Budget und Kanäle. Kostenlos und unverbindlich, per Call oder auf einen Kaffee.</p></li>
         <li class="pstep"><span class="mono">02 — Woche 1</span><h3>Konzept</h3><p>Treatment, Moodboard, Shotlist und Drehplan. Du weißt genau, was dich erwartet, bevor die Kamera läuft.</p></li>
-        <li class="pstep"><span class="mono">03 — Drehtag</span><h3>Produktion</h3><p>Cinema-Kamera, Licht, Gimbal, Drohne nach Bedarf. Effizient am Set, mit viel Raum für spontane Momente.</p></li>
-        <li class="pstep"><span class="mono">04 — Delivery</span><h3>Schnitt &amp; Posting</h3><p>Edit, Color, Sound und alle Formate. Zwei Korrekturschleifen inklusive, auf Wunsch direkt mit Posting-Plan.</p></li>
+        <li class="pstep"><span class="mono">03 — Drehtag</span><h3>Produktion</h3><p>Cinema-Kamera, Licht, Gimbal, Drohne nach Bedarf. Effizient am Set, mit Raum für spontane Momente.</p></li>
+        <li class="pstep"><span class="mono">04 — Delivery</span><h3>Schnitt &amp; Posting</h3><p>Edit, Color, Sound und alle Formate. Zwei Korrekturschleifen inklusive, auf Wunsch mit Posting-Plan.</p></li>
       </ol>
     </section>
 
-    <!-- ============ ABOUT (editorial spread) ============ -->
+    <!-- ============ ABOUT (Studioform-style) ============ -->
     <section class="about" id="about" aria-labelledby="about-title">
-      <div class="spread">
-        <div class="spread-top mono"><span>© 2026 Fabian Visuals</span><span>Die Vision</span></div>
-        <div class="spread-small"><img src="assets/images/portfolio/dj-set/detail-1.jpg" alt="" loading="lazy"></div>
-        <p class="spread-caption mono">Video-first. Für kleine bis mittelständische Marken und Artists, die anders aussehen wollen als der Rest.</p>
-        <div class="spread-text">
-          <h2 id="about-title" class="mid-title reveal-words">Hi, ich bin Fabian.</h2>
-          <p>Gründer von Fabian Visuals. Angefangen hat alles mit Musikvideos, heute begleite ich Künstler und Unternehmen in Bonn, Köln, Düsseldorf und Aachen.</p>
-          <p>Ich setze auf Video-first Content und berate dich auch dann, wenn dein Budget noch klein ist, damit du mittelfristig selbst verstehst, was funktioniert.</p>
-          <a href="#contact" class="bracket magnetic"><span>Lass uns sprechen</span></a>
+      <div class="about-banner" data-cursor="Fabian">
+        <img src="assets/images/fabian-at-work.jpg" alt="Fabian Scholl mit Kamera am Set" loading="lazy">
+      </div>
+      <div class="about-body">
+        <h2 id="about-title" class="about-title">Fabian Scholl</h2>
+        <div class="about-right">
+          <dl class="about-table">
+            <div><dt>Rolle</dt><dd>Gründer, Director &amp; Kamera</dd></div>
+            <div><dt>Studio</dt><dd>Fabian Visuals</dd></div>
+            <div><dt>Basis</dt><dd>Bonn</dd></div>
+            <div><dt>Fokus</dt><dd>Musikvideo<br>Commercial<br>Social Content<br>Event</dd></div>
+            <div><dt>Region</dt><dd>Bonn, Köln, Düsseldorf, Aachen</dd></div>
+          </dl>
+          <div class="about-text">
+            <p>Angefangen hat alles mit Musikvideos. Heute begleite ich Künstler sowie kleine und mittelständische Unternehmen dabei, eine eigene visuelle Sprache zu finden.</p>
+            <p>Ich setze auf Video-first Content und berate dich auch dann, wenn dein Budget noch klein ist, damit du mittelfristig selbst verstehst, was funktioniert.</p>
+          </div>
         </div>
-        <div class="spread-big" data-cursor="Fabian"><img src="assets/images/web/fabian-at-work.jpg" alt="Fabian Scholl mit Kamera am Set" loading="lazy"></div>
-        <div class="spread-bottom mono"><span>download now<br><a href="https://instagram.com/Fabian.Visuals" target="_blank" rel="noopener">instagram.com/fabian.visuals</a></span><span>(006)</span><span>Experimental Visual Series</span></div>
       </div>
     </section>
 
     <!-- ============ FAQ ============ -->
     <section class="faq" aria-labelledby="faq-title">
-      <div class="section-head section-head--split">
-        <span class="label mono">(007) — FAQ</span>
-        <h2 id="faq-title" class="mid-title reveal-words">Gut zu wissen.</h2>
-      </div>
-      <div class="faq-list">
-        <details class="qa"><summary>Was kostet eine Produktion?<span class="svc-plus" aria-hidden="true"></span></summary><p>Das hängt von Umfang, Drehtagen und Formaten ab. Nach dem Erstgespräch bekommst du ein transparentes Angebot mit klaren Leistungen. Keine versteckten Kosten.</p></details>
-        <details class="qa"><summary>Wie schnell bekomme ich mein Video?<span class="svc-plus" aria-hidden="true"></span></summary><p>Social-Content meist innerhalb von 5–7 Werktagen, Commercials und Musikvideos je nach Umfang in 2–3 Wochen. Eilige Projekte? Sprich mich an.</p></details>
-        <details class="qa"><summary>Wo bist du unterwegs?<span class="svc-plus" aria-hidden="true"></span></summary><p>Basis ist Bonn. Regelmäßig im Einsatz in Köln, Düsseldorf und Aachen, für passende Projekte auch deutschlandweit.</p></details>
-        <details class="qa"><summary>Brauche ich schon eine fertige Idee?<span class="svc-plus" aria-hidden="true"></span></summary><p>Nein. Konzept und Ideenfindung sind Teil des Prozesses. Du bringst dein Ziel mit, wir entwickeln gemeinsam den Weg dahin.</p></details>
-        <details class="qa"><summary>Bekomme ich die Rohdaten?<span class="svc-plus" aria-hidden="true"></span></summary><p>Auf Wunsch ja. Das klären wir im Angebot, inklusive Nutzungsrechten für deine Kanäle und Kampagnen.</p></details>
+      <div class="faq-grid">
+        <div>
+          <span class="label mono">(07) FAQ</span>
+          <h2 id="faq-title" class="section-title"><span class="line"><span class="split-words">FAQ</span></span></h2>
+        </div>
+        <div class="faq-list">
+          <details class="qa"><summary>Was kostet eine Produktion?<span class="plus" aria-hidden="true"></span></summary><p>Das hängt von Umfang, Drehtagen und Formaten ab. Nach dem Erstgespräch bekommst du ein transparentes Angebot mit klaren Leistungen. Keine versteckten Kosten.</p></details>
+          <details class="qa"><summary>Wie schnell bekomme ich mein Video?<span class="plus" aria-hidden="true"></span></summary><p>Social-Content meist innerhalb von 5–7 Werktagen, Commercials und Musikvideos je nach Umfang in 2–3 Wochen. Eilige Projekte? Sprich mich an.</p></details>
+          <details class="qa"><summary>Wo bist du unterwegs?<span class="plus" aria-hidden="true"></span></summary><p>Basis ist Bonn. Regelmäßig im Einsatz in Köln, Düsseldorf und Aachen, für passende Projekte auch deutschlandweit.</p></details>
+          <details class="qa"><summary>Brauche ich schon eine fertige Idee?<span class="plus" aria-hidden="true"></span></summary><p>Nein. Konzept und Ideenfindung sind Teil des Prozesses. Du bringst dein Ziel mit, wir entwickeln gemeinsam den Weg dahin.</p></details>
+          <details class="qa"><summary>Bekomme ich die Rohdaten?<span class="plus" aria-hidden="true"></span></summary><p>Auf Wunsch ja. Das klären wir im Angebot, inklusive Nutzungsrechten für deine Kanäle und Kampagnen.</p></details>
+        </div>
       </div>
     </section>
 
     <!-- ============ CONTACT ============ -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <span class="label mono">(008) — Kontakt</span>
-      <h2 id="contact-title" class="contact-title">
-        <span class="line"><span class="split-chars">LET'S</span></span>
-        <span class="line"><span class="split-chars">TALK<i class="red-dot"></i></span></span>
-      </h2>
+      <span class="label mono">(08) Kontakt</span>
+      <h2 id="contact-title" class="contact-title"><span class="line"><span class="split-words">Lass uns sprechen.</span></span></h2>
       <div class="contact-grid">
         <div class="contact-info">
           <a href="mailto:kontakt@fabianvisuals.de" class="contact-big hover-line">kontakt@fabianvisuals.de</a>
           <a href="tel:+491785003656" class="contact-big hover-line">+49 178 500 3656</a>
-          <a href="https://wa.me/491785003656" target="_blank" rel="noopener" class="pill pill--dark mono magnetic"><span class="dot"></span>WhatsApp schreiben</a>
+          <a href="https://wa.me/491785003656" target="_blank" rel="noopener" class="link-arrow mono">WhatsApp schreiben <span>→</span></a>
           <p class="mono contact-addr">Fabian Visuals<br>Röhfeldstraße 57<br>53227 Bonn</p>
         </div>
         <form class="contact-form" id="contact-form" action="https://formspree.io/f/maqrekge" method="POST">
@@ -369,7 +393,6 @@
             <label><input type="checkbox" name="leistung" value="Social Media"><span>Social Media</span></label>
             <label><input type="checkbox" name="leistung" value="Event"><span>Event</span></label>
             <label><input type="checkbox" name="leistung" value="Foto"><span>Foto</span></label>
-            <label><input type="checkbox" name="leistung" value="Hochzeit"><span>Hochzeit</span></label>
           </fieldset>
           <fieldset class="chips">
             <legend class="mono">Budget</legend>
@@ -381,7 +404,7 @@
           <div class="field"><input type="text" id="f-name" name="name" required placeholder=" " autocomplete="name"><label for="f-name">Name</label></div>
           <div class="field"><input type="email" id="f-mail" name="email" required placeholder=" " autocomplete="email"><label for="f-mail">E-Mail</label></div>
           <div class="field"><textarea id="f-msg" name="message" required placeholder=" " rows="3"></textarea><label for="f-msg">Erzähl mir von deinem Projekt</label></div>
-          <button type="submit" class="submit magnetic"><span>Anfrage senden</span><span class="submit-arrow">→</span></button>
+          <button type="submit" class="submit"><span>Anfrage senden</span><span class="submit-arrow">→</span></button>
           <p class="form-status mono" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -391,11 +414,11 @@
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
     <div class="footer-cols mono">
-      <div><span class="f-label">Navigation</span><a href="#work">Projekte</a><a href="#services">Leistungen</a><a href="#process">Prozess</a><a href="#about">Über mich</a></div>
+      <div><span class="f-label">Navigation</span><a href="#work">Projekte</a><a href="#services">Leistungen</a><a href="#process">Prozess</a><a href="#about">Studio</a></div>
       <div><span class="f-label">Social</span><a href="https://instagram.com/Fabian.Visuals" target="_blank" rel="noopener">Instagram ↗</a><a href="https://tiktok.com/@fabian.visuals" target="_blank" rel="noopener">TikTok ↗</a><a href="https://wa.me/491785003656" target="_blank" rel="noopener">WhatsApp ↗</a></div>
-      <div><span class="f-label">Mehr</span><a href="hochzeiten.html">Hochzeiten</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+      <div><span class="f-label">Rechtliches</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
       <div><span class="f-label">Region</span><span>Bonn — Köln<br>Düsseldorf — Aachen</span></div>
-      <button class="to-top pill mono" type="button">Nach oben ↑</button>
+      <button class="to-top mono" type="button">Nach oben ↑</button>
     </div>
     <div class="footer-mark" aria-hidden="true">
       <img src="assets/images/logos/fabian-visuals-icon-black.png" alt="">

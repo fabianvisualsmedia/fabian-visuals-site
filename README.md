@@ -16,17 +16,17 @@ Cloudflare strippt `.html`-Endungen automatisch (308-Redirect `/impressum.html` 
 
 Offen: Custom Domain `fabianvisuals.de` unter dem Pages-Projekt-Tab "Custom domains" hinzufügen und den dortigen DNS-Anweisungen folgen.
 
-## Startseite (Redesign Dez 2026)
+## Startseite (Redesign Dez 2026, monochrom)
 
-`index.html` + `css/site.css` + `js/site.js` (Editorial-Grid-Look, inspiriert von leonapp-production.de + Moodboard).
-GSAP, ScrollTrigger und Lenis liegen lokal unter `js/vendor/` (kein CDN). Optimierte Bilder/Video-Stills in `assets/images/web/`.
-Sektionen: Preloader → Hero mit 3D-Karussell → Ticker → Showreel (Scroll-Expand) → Statement/Zahlen → Works (Filter, Grid/List mit Hover-Preview) → Leistungen (Akkordeon) → Archiv (horizontaler Scroll) → Partner → Prozess → Über mich → FAQ → Kontakt (Formspree) → Footer.
-`css/main.css`/`js/main.js` werden nur noch von Impressum/Datenschutz (CSS) bzw. alten Tests genutzt.
+`index.html` + `css/site.css` + `js/site.js`. GSAP, ScrollTrigger und Lenis liegen lokal unter `js/vendor/` (kein CDN).
+Videos in `assets/videos/` (Vollversion 1920 px + `-sm` 960 px für Kacheln), Posterbilder in `assets/images/web/`.
+`graffiti`, `sea`, `dance` sind verlangsamte Ping-Pong-Loops der kurzen CutOut-Clips (vorwärts + rückwärts = nahtloser Loop).
+Sektionen: Preloader → Vollbild-Video-Hero mit Projekt-Umschalter → Haltung → Kapitel 01 (Video + Text) → Projekte (Filter, Grid/Liste) → Kapitel 02 → Leistungen → Archiv (horizontal) → Partner (Tabelle + Logos) → Kapitel 03 → Prozess → Studio/Über mich → FAQ → Kontakt (Formspree) → Footer.
+Hochzeiten sind von der Startseite entfernt; `hochzeiten.html` existiert weiter, ist aber nicht mehr verlinkt.
 
 Offen fürs Redesign:
-- [ ] Längeres Showreel (aktuell Playlist aus 3 kurzen Clips: Coastline, Concrete, Rhein) und mehr Projekt-Footage, v. a. für Commercials/Partnerkunden
-- [ ] Projekt-Titel/Jahre in der Works-Sektion prüfen (teils Arbeitstitel, u. a. „Coastline“/„Concrete“ für CutOut10/CutOut17 in `assets/videos/`)
-- [ ] Zahlen in der Statement-Sektion prüfen/anpassen
+- [ ] Projekttitel prüfen: „Concrete“, „Coastline“, „Wall Story“, „Movement“, „North Sea“, „Rhein“ sind Arbeitstitel
+- [ ] Längeres Showreel und Commercial-Footage nachreichen
 
 ## Vor dem Live-Schalten (offene Punkte)
 
