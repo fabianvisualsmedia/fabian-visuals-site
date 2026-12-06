@@ -98,33 +98,27 @@
   window.addEventListener('scroll', onScrollNav, { passive: true });
   onScrollNav();
 
-  /* ---------- hero project switcher ---------- */
+  /* ---------- hero: videos cycle on their own ---------- */
   const heroVideos = $$('.hero-video');
-  const heroBtns = $$('.hero-projects button');
-  const HERO_DUR = 6500;
-  let heroIdx = 0, heroStart = performance.now(), heroVisible = true;
+  const HERO_DUR = 5500;
+  let heroIdx = 0, heroElapsed = 0, heroLast = performance.now(), heroVisible = true, heroRunning = false;
   const setHero = (i) => {
     heroIdx = (i + heroVideos.length) % heroVideos.length;
     heroVideos.forEach((v, k) => {
       const on = k === heroIdx;
       v.classList.toggle('is-active', on);
-      if (on) { v.currentTime = 0; play(v); } else setTimeout(() => { if (!v.classList.contains('is-active')) v.pause(); }, 1200);
+      if (on) { v.currentTime = 0; play(v); } else setTimeout(() => { if (!v.classList.contains('is-active')) v.pause(); }, 1300);
     });
-    heroBtns.forEach((b, k) => { b.classList.toggle('is-active', k === heroIdx); b.style.setProperty('--p', 0); });
-    heroStart = performance.now();
+    heroElapsed = 0;
     loadVideo(heroVideos[(heroIdx + 1) % heroVideos.length]);
   };
-  heroBtns.forEach((b, i) => {
-    b.addEventListener('click', () => setHero(i));
-    if (finePointer) b.addEventListener('mouseenter', () => { if (i !== heroIdx) setHero(i); });
-  });
   if (!reduced) {
     const heroTick = (now) => {
-      if (heroVisible) {
-        const p = Math.min(1, (now - heroStart) / HERO_DUR);
-        heroBtns[heroIdx].style.setProperty('--p', p);
-        if (p >= 1) setHero(heroIdx + 1);
-      } else heroStart = now - (parseFloat(heroBtns[heroIdx].style.getPropertyValue('--p')) || 0) * HERO_DUR;
+      const dt = now - heroLast; heroLast = now;
+      if (heroVisible && heroRunning && !document.hidden) {
+        heroElapsed += dt;
+        if (heroElapsed >= HERO_DUR) setHero(heroIdx + 1);
+      }
       requestAnimationFrame(heroTick);
     };
     requestAnimationFrame(heroTick);
@@ -273,6 +267,7 @@
   /* ================== GSAP SCENES ================== */
   if (!hasGsap || reduced) {
     $('.loader')?.remove();
+    heroRunning = true;
     $$('[data-count]').forEach((el) => (el.textContent = el.dataset.count));
     $$('.pstep').forEach((s) => s.classList.add('is-active'));
     $$('.chapter-media video').forEach(loadVideo);
@@ -283,9 +278,6 @@
   root.classList.add('is-loading');
   if (lenis) lenis.stop();
 
-  const heroWords = $$('.hero-title .split-words').flatMap(splitWords);
-  gsap.set(heroWords, { yPercent: 110 });
-  gsap.set('.hero-projects li, .hero-foot-row', { opacity: 0, y: 16 });
   gsap.set('.loader-mark img', { yPercent: 110 });
 
   /* ---------- preloader ---------- */
@@ -298,14 +290,10 @@
     .to('.loader-mark img', { yPercent: -110, duration: 0.8, ease: 'expo.in' }, 1.9)
     .fromTo('.loader', { clipPath: 'inset(0 0 0% 0)' }, { clipPath: 'inset(0 0 100% 0)', duration: 1.2, ease: 'expo.inOut' }, 2.3)
     .fromTo('.hero-media', { scale: 1.15 }, { scale: 1, duration: 2.2, ease: 'expo.out' }, 2.4)
-    .add(() => { root.classList.remove('is-loading'); if (lenis) lenis.start(); $('.loader').remove(); heroStart = performance.now(); ScrollTrigger.refresh(); }, 3.5)
-    .to(heroWords, { yPercent: 0, duration: 1.4, stagger: 0.08 }, 2.9)
-    .to('.hero-projects li', { opacity: 1, y: 0, duration: 1.1, stagger: 0.07 }, 3.0)
-    .to('.hero-foot-row', { opacity: 1, y: 0, duration: 1.1 }, 3.3);
+    .add(() => { root.classList.remove('is-loading'); if (lenis) lenis.start(); $('.loader').remove(); heroRunning = true; ScrollTrigger.refresh(); }, 3.5);
 
   /* ---------- hero scroll-out ---------- */
   gsap.to('.hero-media', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.hero-projects, .hero-foot', { opacity: 0, y: -60, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: '60% top', scrub: true } });
 
   /* ---------- word reveals ---------- */
   $$('.reveal-words').forEach((el) => {

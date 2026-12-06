@@ -21,11 +21,11 @@ Offen: Custom Domain `fabianvisuals.de` unter dem Pages-Projekt-Tab "Custom doma
 `index.html` + `css/site.css` + `js/site.js`. GSAP, ScrollTrigger und Lenis liegen lokal unter `js/vendor/` (kein CDN).
 Videos in `assets/videos/` (Vollversion 1920 px + `-sm` 960 px für Kacheln), Posterbilder in `assets/images/web/`.
 `graffiti`, `sea`, `dance` sind verlangsamte Ping-Pong-Loops der kurzen CutOut-Clips (vorwärts + rückwärts = nahtloser Loop).
-Sektionen: Preloader → Vollbild-Video-Hero mit Projekt-Umschalter → Haltung → Kapitel 01 (Video + Text) → Projekte (Filter, Grid/Liste) → Kapitel 02 → Leistungen → Archiv (horizontal) → Partner (Tabelle + Logos) → Kapitel 03 → Prozess → Studio/Über mich → FAQ → Kontakt (Formspree) → Footer.
+Sektionen: Preloader → Vollbild-Video-Hero (Videos wechseln automatisch, kein Overlay) → Haltung → Kapitel 01 (Video + Text) → Projekte (Filter, Grid/Liste) → Kapitel 02 → Leistungen → Archiv (horizontal) → Partner (Tabelle + Logos) → Kapitel 03 → Prozess → Studio/Über mich → FAQ → Kontakt (Formspree) → Footer.
 Hochzeiten sind von der Startseite entfernt; `hochzeiten.html` existiert weiter, ist aber nicht mehr verlinkt.
 
 Offen fürs Redesign:
-- [ ] Projekttitel prüfen: „Concrete“, „Coastline“, „Wall Story“, „Night Drive“, „The Booth“, „Golden Hour Set“, „Still“, „Riesling Walk“ sind Arbeitstitel (Fouza-Clips: `fouza-*.mp4`)
+- [ ] Projekttitel prüfen: „Concrete“, „Coastline“, „Wall Story“, „Night Drive“, „The Booth“, „Golden Hour Set“, „Still“ sind Arbeitstitel (Fouza-Clips: `fouza-*.mp4`)
 - [ ] Längeres Showreel und Commercial-Footage nachreichen
 
 ## Vor dem Live-Schalten (offene Punkte)
