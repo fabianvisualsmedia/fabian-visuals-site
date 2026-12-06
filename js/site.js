@@ -309,7 +309,7 @@
   /* ---------- chapters: parallax + text rise ---------- */
   $$('.chapter').forEach((ch) => {
     gsap.fromTo($('.chapter-media', ch), { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: ch, start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.fromTo($('.chapter-media', ch), { clipPath: 'inset(12% 8% 12% 8%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: ch, start: 'top bottom', end: 'top 15%', scrub: true } });
+    gsap.fromTo($('.chapter-media video', ch), { scale: 1.18 }, { scale: 1.04, ease: 'none', scrollTrigger: { trigger: ch, start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.from($$('.chapter-body > *', ch), { y: 40, opacity: 0, duration: 1.2, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: ch, start: 'top 45%' } });
   });
 
