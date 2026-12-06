@@ -16,6 +16,18 @@ Cloudflare strippt `.html`-Endungen automatisch (308-Redirect `/impressum.html` 
 
 Offen: Custom Domain `fabianvisuals.de` unter dem Pages-Projekt-Tab "Custom domains" hinzufügen und den dortigen DNS-Anweisungen folgen.
 
+## Startseite (Redesign Dez 2026)
+
+`index.html` + `css/site.css` + `js/site.js` (Editorial-Grid-Look, inspiriert von leonapp-production.de + Moodboard).
+GSAP, ScrollTrigger und Lenis liegen lokal unter `js/vendor/` (kein CDN). Optimierte Bilder/Video-Stills in `assets/images/web/`.
+Sektionen: Preloader → Hero mit 3D-Karussell → Ticker → Showreel (Scroll-Expand) → Statement/Zahlen → Works (Filter, Grid/List mit Hover-Preview) → Leistungen (Akkordeon) → Archiv (horizontaler Scroll) → Partner → Prozess → Über mich → FAQ → Kontakt (Formspree) → Footer.
+`css/main.css`/`js/main.js` werden nur noch von Impressum/Datenschutz (CSS) bzw. alten Tests genutzt.
+
+Offen fürs Redesign:
+- [ ] Echtes Showreel (aktuell 4-Sek.-Loop `hero-bg.mp4`) und mehr Projekt-Footage, v. a. für Commercials/Partnerkunden
+- [ ] Projekt-Titel/Jahre in der Works-Sektion prüfen (teils Arbeitstitel)
+- [ ] Zahlen in der Statement-Sektion prüfen/anpassen
+
 ## Vor dem Live-Schalten (offene Punkte)
 
 - [x] Formspree-Endpunkte gesetzt: `maqrekge` (Hauptseite) / `xqerpjvq` (Hochzeiten)
