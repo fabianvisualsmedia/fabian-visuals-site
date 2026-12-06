@@ -16,7 +16,7 @@ Cloudflare strippt `.html`-Endungen automatisch (308-Redirect `/impressum.html` 
 
 Offen: Custom Domain `fabianvisuals.de` unter dem Pages-Projekt-Tab "Custom domains" hinzufügen und den dortigen DNS-Anweisungen folgen.
 
-## Startseite (Redesign Dez 2026, monochrom)
+## Startseite (Redesign Dez 2026, monochrom + roter Akzent + Glas)
 
 `index.html` + `css/site.css` + `js/site.js`. GSAP, ScrollTrigger und Lenis liegen lokal unter `js/vendor/` (kein CDN).
 Videos in `assets/videos/` (Vollversion 1920 px + `-sm` 960 px für Kacheln), Posterbilder in `assets/images/web/`.
@@ -25,7 +25,7 @@ Sektionen: Preloader → Vollbild-Video-Hero mit Projekt-Umschalter → Haltung 
 Hochzeiten sind von der Startseite entfernt; `hochzeiten.html` existiert weiter, ist aber nicht mehr verlinkt.
 
 Offen fürs Redesign:
-- [ ] Projekttitel prüfen: „Concrete“, „Coastline“, „Wall Story“, „Movement“, „North Sea“, „Rhein“ sind Arbeitstitel
+- [ ] Projekttitel prüfen: „Concrete“, „Coastline“, „Wall Story“, „Night Drive“, „The Booth“, „Golden Hour Set“, „Still“, „Riesling Walk“ sind Arbeitstitel (Fouza-Clips: `fouza-*.mp4`)
 - [ ] Längeres Showreel und Commercial-Footage nachreichen
 
 ## Vor dem Live-Schalten (offene Punkte)

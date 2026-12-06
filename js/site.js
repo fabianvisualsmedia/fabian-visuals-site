@@ -28,7 +28,7 @@
       });
     };
     walk(el);
-    return $$('.word', el);
+    return $$('.word, .dot', el);
   }
 
   /* ---------- lazy video helper ---------- */
