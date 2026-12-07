@@ -203,6 +203,10 @@ html:not(.js) .loader { display: none; }
 .tile { position: relative; cursor: pointer; }
 .tile.is-hidden { display: none; }
 .tile-media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #d9d8d4; }
+.tile-media.has-frame { overflow: visible; background: none; }
+.tile-frame { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; background: #d9d8d4; transition: left .7s var(--ease-out), top .7s var(--ease-out), width .7s var(--ease-out), height .7s var(--ease-out), box-shadow .7s var(--ease-out); }
+.tile.is-open { z-index: 6; }
+.tile.is-open .tile-frame { box-shadow: 0 40px 90px -30px rgba(0,0,0,.55); }
 .tile-media img, .tile-media video { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); filter: grayscale(1); transition: transform 1.4s var(--ease-out), filter .8s var(--ease-out); }
 .tile:hover .tile-media img, .tile:hover .tile-media video { transform: scale(1); filter: grayscale(0); }
 .tile-tag { position: absolute; top: 12px; left: 12px; display: inline-flex; gap: 10px; align-items: center; padding: 7px 10px; border-radius: 999px; color: #fff; font-size: 10px; opacity: 0; transform: translateY(-6px); transition: opacity .5s, transform .6s var(--ease-out); }
@@ -399,7 +403,7 @@ details[open] > summary .plus::after { transform: rotate(0); }
 .to-top { min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--dark-line); background: rgba(255,255,255,.05); }
 .to-top:hover { background: var(--red); border-color: var(--red); }
 .footer-mark { margin: clamp(70px, 10vw, 150px) 0 20px; overflow: hidden; }
-.footer-mark img { width: 100%; filter: invert(1) hue-rotate(180deg) saturate(1.4); }
+.footer-mark img { width: 100%; }
 .footer-bottom { display: flex; justify-content: space-between; color: var(--dark-2); border-top: 1px solid var(--dark-line); padding-top: 14px; }
 @media (max-width: 860px) { .footer-cols { grid-template-columns: 1fr 1fr; row-gap: 30px; } }
 

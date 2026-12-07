@@ -164,6 +164,38 @@
     if (hasGsap && !reduced) gsap.to(works, { opacity: 0, duration: 0.3, onComplete: () => { swap(); gsap.to(works, { opacity: 1, duration: 0.8, ease: 'power2.out' }); } });
     else swap();
   }));
+  /* hover: tile opens to the clip's native aspect ratio (16:9, 4:3, 9:16 ...) */
+  if (finePointer) {
+    tiles.forEach((t) => {
+      const media = $('.tile-media', t);
+      const frame = document.createElement('div');
+      frame.className = 'tile-frame';
+      while (media.firstChild) frame.appendChild(media.firstChild);
+      media.appendChild(frame);
+      media.classList.add('has-frame');
+      let closeT;
+      const el = $('video, img', frame);
+      const ratio = () => (el.videoWidth ? el.videoWidth / el.videoHeight : el.naturalWidth ? el.naturalWidth / el.naturalHeight : 16 / 9);
+      const reset = () => { frame.style.left = frame.style.top = '0px'; frame.style.width = frame.style.height = '100%'; };
+      t.addEventListener('mouseenter', () => {
+        if (works.dataset.view === 'list') return;
+        const w0 = media.offsetWidth, h0 = media.offsetHeight, r = ratio();
+        const area = w0 * h0 * 1.35;
+        let w = Math.sqrt(area * r), h = Math.sqrt(area / r);
+        const box = works.getBoundingClientRect(), mr = media.getBoundingClientRect();
+        const pad = parseFloat(getComputedStyle(works).paddingLeft) || 0;
+        w = Math.min(w, box.width - pad * 2); h = w / r;
+        let left = (w0 - w) / 2;
+        const minL = box.left + pad - mr.left, maxL = box.right - pad - mr.left - w;
+        left = Math.max(minL, Math.min(maxL, left));
+        const top = (h0 - h) / 2;
+        clearTimeout(closeT); t.classList.add('is-open');
+        Object.assign(frame.style, { left: `${left}px`, top: `${top}px`, width: `${w}px`, height: `${h}px` });
+      });
+      t.addEventListener('mouseleave', () => { reset(); clearTimeout(closeT); closeT = setTimeout(() => t.classList.remove('is-open'), 750); });
+      reset();
+    });
+  }
   tiles.forEach((t) => {
     const v = $('video', t);
     if (!v) return;
