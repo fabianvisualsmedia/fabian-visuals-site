@@ -292,18 +292,19 @@ details[open] > summary .plus::after { transform: rotate(0); }
 .partners-count .pc-big::after { content: ''; display: inline-block; width: .08em; height: .08em; border-radius: 50%; background: var(--red); margin-left: .04em; }
 .pc-big { font-weight: 300; font-size: clamp(110px, 14vw, 230px); line-height: .78; letter-spacing: -0.07em; }
 .partners-count .mono { color: var(--dark-2); margin-top: 6px; }
-.logo-row { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: clamp(60px, 8vw, 120px); border-top: 1px solid var(--dark-line); border-left: 1px solid var(--dark-line); }
-.logo-cell { transition: background .5s; aspect-ratio: 16 / 9; display: grid; place-items: center; border-right: 1px solid var(--dark-line); border-bottom: 1px solid var(--dark-line); }
-.logo-cell img { max-width: 52%; max-height: 40%; object-fit: contain; filter: grayscale(1) invert(1) brightness(1.4); opacity: .55; transition: opacity .5s, transform .8s var(--ease-out); }
-.logo-cell img.logo--dark { filter: grayscale(1) contrast(1.2); mix-blend-mode: screen; max-height: 55%; }
+.logo-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(60px, 8vw, 120px); border-top: 1px solid var(--dark-line); border-left: 1px solid var(--dark-line); }
+.logo-cell { position: relative; overflow: hidden; transition: background .5s; aspect-ratio: 16 / 9; border-right: 1px solid var(--dark-line); border-bottom: 1px solid var(--dark-line); }
+.logo-cell img { position: absolute; inset: 0; margin: auto; width: 44%; height: 34%; object-fit: contain; opacity: .6; transition: opacity .5s, transform .8s var(--ease-out); }
+.logo-cell--one-studio img, .logo-cell--edeka img, .logo-cell--heizungsfuchs24 img, .logo-cell--maass-raum-coaching img { height: 50%; }
+.logo-cell--hyrox img, .logo-cell--oeltank24 img { width: 50%; }
 .logo-cell:hover { background: rgba(255,255,255,.05); }
 .logo-cell:hover img { opacity: 1; transform: scale(1.04); }
 @media (max-width: 860px) {
   .partners-top { grid-template-columns: 1fr; row-gap: 40px; }
-  .logo-row { grid-template-columns: repeat(3, 1fr); }
+  .logo-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .client-table th:nth-child(3), .client-table td:nth-child(3) { display: none; }
 }
-@media (max-width: 520px) { .logo-row { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .logo-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .logo-cell img { width: 52%; height: 40%; } }
 
 /* ---------- process ---------- */
 .process { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); padding: clamp(90px, 11vw, 170px) var(--gutter); }
