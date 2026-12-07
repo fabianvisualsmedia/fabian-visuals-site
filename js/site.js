@@ -164,47 +164,88 @@
     if (hasGsap && !reduced) gsap.to(works, { opacity: 0, duration: 0.3, onComplete: () => { swap(); gsap.to(works, { opacity: 1, duration: 0.8, ease: 'power2.out' }); } });
     else swap();
   }));
-  /* hover: tile opens to the clip's native aspect ratio (16:9, 4:3, 9:16 ...) */
-  if (finePointer) {
-    tiles.forEach((t) => {
-      const media = $('.tile-media', t);
-      const frame = document.createElement('div');
-      frame.className = 'tile-frame';
-      while (media.firstChild) frame.appendChild(media.firstChild);
-      media.appendChild(frame);
-      media.classList.add('has-frame');
-      let closeT;
-      const el = $('video, img', frame);
-      const ratio = () => (el.videoWidth ? el.videoWidth / el.videoHeight : el.naturalWidth ? el.naturalWidth / el.naturalHeight : 16 / 9);
-      const reset = () => { frame.style.left = frame.style.top = '0px'; frame.style.width = frame.style.height = '100%'; };
+  /* ---------- project bundles: one card per client, clips cycle inside ---------- */
+  const SLIDE_MS = 2800;
+  const loadSlide = (el) => {
+    if (!el.dataset.src || el.getAttribute('src')) return;
+    el.src = el.dataset.src;
+    if (el.tagName === 'VIDEO') el.load();
+  };
+  const bundles = tiles.filter((t) => t.classList.contains('bundle')).map((t) => {
+    const media = $('.tile-media', t), frame = $('.tile-frame', t);
+    const slides = $$('.slide', frame), bars = $$('.bc-bars i', frame);
+    const count = $('.bc-count', frame), label = $('.bc-label', frame);
+    const total = String(slides.length).padStart(2, '0');
+    const st = { t, media, frame, slides, bars, idx: 0, timer: null, open: false, closeT: null };
+    const playSlide = (el) => { if (el.tagName === 'VIDEO') { el.currentTime = 0; play(el); } };
+    const fit = () => {
+      if (!st.open) return;
+      const r = parseFloat(slides[st.idx].dataset.ratio) || 16 / 9;
+      const w0 = media.offsetWidth, h0 = media.offsetHeight;
+      const area = w0 * h0 * 1.35;
+      const box = works.getBoundingClientRect(), mr = media.getBoundingClientRect();
+      const pad = parseFloat(getComputedStyle(works).paddingLeft) || 0;
+      let w = Math.min(Math.sqrt(area * r), box.width - pad * 2); const h = w / r;
+      const minL = box.left + pad - mr.left, maxL = box.right - pad - mr.left - w;
+      const left = Math.max(minL, Math.min(maxL, (w0 - w) / 2));
+      Object.assign(frame.style, { left: `${left}px`, top: `${(h0 - h) / 2}px`, width: `${w}px`, height: `${h}px` });
+    };
+    const paintBars = () => bars.forEach((b, k) => {
+      b.classList.remove('is-run');
+      b.classList.toggle('is-done', k < st.idx);
+      if (k === st.idx && slides.length > 1) { void b.offsetWidth; b.classList.add('is-run'); }
+    });
+    const show = (i) => {
+      const prev = slides[st.idx];
+      st.idx = (i + slides.length) % slides.length;
+      const el = slides[st.idx];
+      loadSlide(el);
+      slides.forEach((s) => s.classList.toggle('is-active', s === el));
+      playSlide(el);
+      if (prev !== el && prev.tagName === 'VIDEO') setTimeout(() => { if (!prev.classList.contains('is-active')) prev.pause(); }, 700);
+      count.textContent = `${String(st.idx + 1).padStart(2, '0')} / ${total}`;
+      label.textContent = el.dataset.label || '';
+      paintBars(); fit();
+      loadSlide(slides[(st.idx + 1) % slides.length]);
+    };
+    st.start = () => {
+      clearInterval(st.timer);
+      playSlide(slides[st.idx]); paintBars();
+      loadSlide(slides[(st.idx + 1) % slides.length]);
+      if (slides.length > 1) st.timer = setInterval(() => show(st.idx + 1), SLIDE_MS);
+    };
+    st.stop = () => { clearInterval(st.timer); st.timer = null; slides.forEach((s) => { if (s.tagName === 'VIDEO') s.pause(); }); bars.forEach((b) => b.classList.remove('is-run')); };
+    st.reset = () => { frame.style.left = frame.style.top = '0px'; frame.style.width = frame.style.height = '100%'; };
+    if (finePointer) {
       t.addEventListener('mouseenter', () => {
         if (works.dataset.view === 'list') return;
-        const w0 = media.offsetWidth, h0 = media.offsetHeight, r = ratio();
-        const area = w0 * h0 * 1.35;
-        let w = Math.sqrt(area * r), h = Math.sqrt(area / r);
-        const box = works.getBoundingClientRect(), mr = media.getBoundingClientRect();
-        const pad = parseFloat(getComputedStyle(works).paddingLeft) || 0;
-        w = Math.min(w, box.width - pad * 2); h = w / r;
-        let left = (w0 - w) / 2;
-        const minL = box.left + pad - mr.left, maxL = box.right - pad - mr.left - w;
-        left = Math.max(minL, Math.min(maxL, left));
-        const top = (h0 - h) / 2;
-        clearTimeout(closeT); t.classList.add('is-open');
-        Object.assign(frame.style, { left: `${left}px`, top: `${top}px`, width: `${w}px`, height: `${h}px` });
+        clearTimeout(st.closeT); st.open = true; t.classList.add('is-open'); fit(); st.start();
       });
-      t.addEventListener('mouseleave', () => { reset(); clearTimeout(closeT); closeT = setTimeout(() => t.classList.remove('is-open'), 750); });
-      reset();
-    });
-  }
-  tiles.forEach((t) => {
-    const v = $('video', t);
-    if (!v) return;
-    if (finePointer) {
-      t.dataset.hoverOnly = '1';
-      t.addEventListener('mouseenter', () => play(v));
-      t.addEventListener('mouseleave', () => v.pause());
-    } else io.observe(t);
+      t.addEventListener('mouseleave', () => {
+        st.open = false; st.stop(); st.reset();
+        clearTimeout(st.closeT); st.closeT = setTimeout(() => t.classList.remove('is-open'), 750);
+      });
+    }
+    return st;
   });
+  if (!finePointer) {
+    const bio = new IntersectionObserver((ents) => ents.forEach((en) => {
+      const st = bundles.find((b) => b.t === en.target);
+      if (st) (en.isIntersecting ? st.start : st.stop)();
+    }), { threshold: 0.35 });
+    bundles.forEach((st) => bio.observe(st.t));
+  }
+
+  /* partner logos jump to their project bundle */
+  $$('[data-bundle-link]').forEach((a) => a.addEventListener('click', (e) => {
+    const target = document.getElementById(`projekt-${a.dataset.bundleLink}`);
+    if (!target) return;
+    e.preventDefault();
+    $$('[data-filter]').forEach((b) => b.classList.toggle('is-active', b.dataset.filter === 'all'));
+    tiles.forEach((t) => { t.classList.remove('is-hidden'); t.style.opacity = ''; });
+    const go = () => { target.classList.remove('is-flash'); void target.offsetWidth; target.classList.add('is-flash'); };
+    if (lenis) { lenis.scrollTo(target, { offset: -120, duration: 1.6, onComplete: go }); } else { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(go, 900); }
+  }));
 
   /* ---------- hover preview (list view + services) ---------- */
   const preview = $('.hover-preview');

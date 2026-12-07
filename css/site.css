@@ -203,10 +203,42 @@ html:not(.js) .loader { display: none; }
 .tile { position: relative; cursor: pointer; }
 .tile.is-hidden { display: none; }
 .tile-media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #d9d8d4; }
-.tile-media.has-frame { overflow: visible; background: none; }
+.bundle .tile-media { overflow: visible; background: none; }
 .tile-frame { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; background: #d9d8d4; transition: left .7s var(--ease-out), top .7s var(--ease-out), width .7s var(--ease-out), height .7s var(--ease-out), box-shadow .7s var(--ease-out); }
 .tile.is-open { z-index: 6; }
 .tile.is-open .tile-frame { box-shadow: 0 40px 90px -30px rgba(0,0,0,.55); }
+.tile-frame .slide { position: absolute; inset: 0; opacity: 0; transition: opacity .7s var(--ease-out), transform 1.4s var(--ease-out), filter .8s var(--ease-out); }
+.tile-frame .slide.is-active { opacity: 1; }
+.bundle-logo { position: absolute; top: 12px; left: 12px; z-index: 2; display: inline-flex; align-items: center; height: 34px; padding: 0 13px; border-radius: 999px; color: #fff; font-size: 11px; letter-spacing: .08em; background: rgba(12,12,12,.28); }
+.tile-media .bundle-logo img, .tile:hover .tile-media .bundle-logo img { position: static; height: 16px; width: auto; max-width: 92px; object-fit: contain; display: block; transform: none; filter: none; }
+.bundle-cap { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2; padding: 11px 13px 12px; border-radius: 14px; color: #fff; background: rgba(12,12,12,.32); opacity: 0; transform: translateY(14px); transition: opacity .5s var(--ease-out), transform .7s var(--ease-out); pointer-events: none; }
+.tile.is-open .bundle-cap { opacity: 1; transform: none; transition-delay: .15s; }
+.bc-row { display: flex; justify-content: space-between; gap: 12px; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+.bc-label { font-size: 17px; letter-spacing: -0.02em; margin: 4px 0 9px; }
+.bc-bars { display: flex; gap: 4px; }
+.bc-bars i { position: relative; flex: 1; height: 2px; border-radius: 2px; background: rgba(255,255,255,.28); overflow: hidden; }
+.bc-bars i::after { content: ''; position: absolute; inset: 0; background: #fff; transform: scaleX(0); transform-origin: left; }
+.bc-bars i.is-done::after { transform: scaleX(1); }
+.bc-bars i.is-run::after { animation: barRun 2.8s linear forwards; }
+.bc-bars i:only-child::after { transform: scaleX(1); background: var(--red); }
+@keyframes barRun { to { transform: scaleX(1); } }
+@media (hover: none), (max-width: 860px) {
+  .bundle-cap { opacity: 1; transform: none; left: 8px; right: 8px; bottom: 8px; padding: 9px 10px 10px; border-radius: 11px; }
+  .bc-row span:first-child { display: none; }
+  .bc-row { justify-content: flex-end; }
+  .bc-label { font-size: 13px; margin: 0 0 7px; margin-top: -14px; }
+  .bundle-logo { top: 8px; left: 8px; height: 28px; padding: 0 10px; font-size: 10px; }
+  .tile-media .bundle-logo img, .tile:hover .tile-media .bundle-logo img { height: 13px; max-width: 70px; }
+}
+.bundle.is-flash .tile-frame { animation: flash 1.6s var(--ease-out); }
+@keyframes flash { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,42,31,0); } 25% { box-shadow: 0 0 0 4px var(--red); } }
+.tile--cta { color: var(--ink); text-decoration: none; }
+.tile--cta .tile-media { background: var(--ink); color: #fff; transition: background .5s; }
+.cta-inner { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 22px; }
+.cta-inner .label { color: rgba(255,255,255,.55); }
+.cta-title { font-weight: 300; font-size: clamp(30px, 3vw, 48px); line-height: .98; letter-spacing: -0.045em; }
+.tile--cta:hover .tile-media { background: #1d1d1d; }
+.tile--cta:hover .link-arrow span { transform: translateX(6px); }
 .tile-media img, .tile-media video { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); filter: grayscale(1); transition: transform 1.4s var(--ease-out), filter .8s var(--ease-out); }
 .tile:hover .tile-media img, .tile:hover .tile-media video { transform: scale(1); filter: grayscale(0); }
 .tile-tag { position: absolute; top: 12px; left: 12px; display: inline-flex; gap: 10px; align-items: center; padding: 7px 10px; border-radius: 999px; color: #fff; font-size: 10px; opacity: 0; transform: translateY(-6px); transition: opacity .5s, transform .6s var(--ease-out); }
@@ -299,9 +331,16 @@ details[open] > summary .plus::after { transform: rotate(0); }
 .logo-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(60px, 8vw, 120px); border-top: 1px solid var(--dark-line); border-left: 1px solid var(--dark-line); }
 .logo-cell { position: relative; overflow: hidden; transition: background .5s; aspect-ratio: 16 / 9; border-right: 1px solid var(--dark-line); border-bottom: 1px solid var(--dark-line); }
 .logo-cell img { position: absolute; inset: 0; margin: auto; width: 44%; height: 34%; object-fit: contain; opacity: .6; transition: opacity .5s, transform .8s var(--ease-out); }
-.logo-cell--one-studio img, .logo-cell--edeka img, .logo-cell--heizungsfuchs24 img, .logo-cell--maass-raum-coaching img { height: 50%; }
+.logo-cell--one-studio img, .logo-cell--edeka img, .logo-cell--heizungsfuchs24 img, .logo-cell--maass-raum-coaching img, .logo-cell--preloved img, .logo-cell--fama img, .logo-cell--creative-club img { height: 50%; }
 .logo-cell--hyrox img, .logo-cell--oeltank24 img { width: 50%; }
 .logo-cell:hover { background: rgba(255,255,255,.05); }
+a.logo-cell { color: #fff; text-decoration: none; }
+.logo-go { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.7); opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .5s var(--ease-out); }
+a.logo-cell:hover .logo-go { opacity: 1; transform: none; }
+a.logo-cell::after { content: ''; position: absolute; top: 12px; right: 12px; width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+.client-table td a { color: inherit; text-decoration: none; display: inline-flex; gap: 8px; align-items: baseline; }
+.ct-arrow { font-size: .8em; color: var(--dark-2); transition: color .3s, transform .4s var(--ease-out); }
+.client-table td a:hover .ct-arrow { color: var(--red); transform: translate(2px,-2px); }
 .logo-cell:hover img { opacity: 1; transform: scale(1.04); }
 @media (max-width: 860px) {
   .partners-top { grid-template-columns: 1fr; row-gap: 40px; }
