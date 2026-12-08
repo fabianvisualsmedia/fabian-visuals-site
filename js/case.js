@@ -92,6 +92,14 @@
       gsap.fromTo(m, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: it, start: 'top 90%' } });
       gsap.from($('figcaption', it), { y: 14, opacity: 0, duration: 1, ease: 'expo.out', delay: 0.2, scrollTrigger: { trigger: it, start: 'top 90%' } });
     });
+    // Ergebnisse: Zahlen zählen hoch
+    $$('.cs-val[data-to]').forEach((el) => {
+      const to = Number(el.dataset.to), suf = el.dataset.suffix || '', o = { v: 0 };
+      const fmt = (v) => Math.round(v).toLocaleString('de-DE') + suf;
+      el.textContent = fmt(0);
+      gsap.to(o, { v: to, duration: 2.2, ease: 'power3.out', onUpdate: () => (el.textContent = fmt(o.v)), scrollTrigger: { trigger: el, start: 'top 88%' } });
+    });
+    gsap.from('.cs-item', { y: 30, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: '.case-stats', start: 'top 85%' } });
     const cn = $('.cn-title');
     if (cn) gsap.from(cn, { y: 60, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: cn, start: 'top 92%' } });
     window.addEventListener('load', () => ScrollTrigger.refresh());

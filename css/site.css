@@ -475,3 +475,7 @@ a.logo-cell::after { content: ''; position: absolute; top: 12px; right: 12px; wi
 @media (max-width: 860px) { .tile--cta { grid-column: span 2; } .tile--cta .tile-media { aspect-ratio: 16 / 9; } }
 .tile-media .bundle-logo--tall img, .tile:hover .tile-media .bundle-logo--tall img { height: 28px; max-width: 110px; }
 .bundle-logo--tall { height: 40px; padding: 0 12px; }
+
+/* Bündel: echter Link über die ganze Kachel */
+.tile-hit { position: absolute; inset: 0; z-index: 1; }
+.bundle-logo, .bundle-cap { pointer-events: none; }

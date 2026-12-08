@@ -22,23 +22,27 @@ CASES = {
     },
     'zaves': {
         'kicker': 'Brand Film & Launch',
-        'lede': 'Brand Film und Launch-Content für ZAVES × Leander. Ein Keeper, ein leeres Stadion, Flutlicht: daraus sind Trailer, Szenen und ein Social Reel für den Launch entstanden.',
+        'lede': 'Brand Film und Launch-Content für ZAVES. Ein Keeper, ein leeres Stadion, Flutlicht: daraus sind Trailer, Szenen und Social Reels für den Launch entstanden.',
         'services': ['Brand Film', 'Trailer', 'Social Reel', 'Color Grading'],
+        'stats': [{'n': 200000, 'label': 'Aufrufe'}, {'n': 2, 'label': 'Reels, mehr hat es dafür nicht gebraucht'}],
     },
     'hyrox': {
         'kicker': 'Event-Recap',
         'lede': 'Event-Recap für HYROX × EDEKA. Tempo, Energie und Emotionen des Wettkampfs, geschnitten als dynamischer Recap für Social Media.',
         'services': ['Eventfilm', 'Recap', 'Social Cut'],
+        'stats': [{'n': 25000, 'label': 'Instagram-Abonnenten des Creators, mit dem das Video entstanden ist'}],
     },
     'onestudio': {
         'kicker': 'Pilates & Training',
         'lede': 'Content für One Studio: das Training in Szene gesetzt und das Studio als Tour erzählt, damit neue Mitglieder schon vor dem ersten Besuch wissen, was sie erwartet.',
         'services': ['Imagefilm', 'Reel', 'Captions'],
+        'stats': [{'n': 200000, 'suffix': '+', 'label': 'Instagram-Aufrufe'}, {'n': 600, 'label': 'Instagram-Abonnenten'}],
     },
     'oace': {
         'kicker': 'Apparel Content',
         'lede': 'Apparel Content für OACE: Run, Produkt und Details. Bewegtbild, das die Kollektion dort zeigt, wo sie hingehört: in Bewegung.',
         'services': ['Produktvideo', 'Social Content', 'Color Grading'],
+        'stats': [{'n': 25000, 'label': 'Instagram-Abonnenten des Creators, mit dem das Lauf-Video entstanden ist'}],
     },
     'preloved': {
         'kicker': 'Fashion Content',
@@ -49,16 +53,19 @@ CASES = {
         'kicker': 'Launch & Booth',
         'lede': 'DJ-Sets und Launch-Content: vom Launch-Video bis zu Booth-Fotos zur Golden Hour. Bilder, die nach Sound aussehen.',
         'services': ['Launch-Video', 'Eventfotografie', 'Social Content'],
+        'stats': [{'text': 'Neue Bookings', 'label': 'Externe Veranstalter sind über den Content direkt auf die DJs zugekommen'}],
     },
     'heizungsfuchs': {
         'kicker': 'Werbespots',
         'lede': 'Werbespots für Heizungsfuchs24: Wärmepumpe und Heizungstechnik verständlich und hochwertig gezeigt, als Spot und Teaser für Ads und Social.',
         'services': ['Werbespot', 'Teaser', 'Ads', 'Captions'],
+        'stats': [{'n': 1500, 'label': 'YouTube-Abonnenten'}, {'n': 100000, 'label': 'Aufrufe in einem Jahr'}],
     },
     'stadtclean': {
         'kicker': 'Recruiting Reel',
         'lede': 'Recruiting-Reel für Stadtclean: echte Mitarbeitende, echte Stimmen. Mit Captions für Social, damit es auch ohne Ton funktioniert.',
         'services': ['Recruiting', 'Reel', 'Captions'],
+        'stats': [{'n': 60, 'label': 'Bewerbungen auf ein einziges Recruiting-Video'}],
     },
     'creativeclub': {
         'kicker': 'Imagefilm',
@@ -66,6 +73,8 @@ CASES = {
         'services': ['Interview', 'Imagefilm', 'Captions'],
     },
 }
+
+ASSET_V = '20261208b'  # bei Änderungen an CSS/JS hochzählen (Cache)
 
 ATTR = re.compile(r'([\w-]+)="([^"]*)"')
 
@@ -193,6 +202,22 @@ def page(b, nxt):
         f'<template data-kind="{s["kind"]}" data-src="{esc(full_for(s))}" data-poster="{esc(poster_for(s))}" data-label="{esc(s["label"])}" data-ratio="{s["ratio"]:.4f}"></template>'
         for s in slides)
     services = ''.join(f'<li>{esc(x)}</li>' for x in c['services'])
+    stats_html = ''
+    if c.get('stats'):
+        cells = []
+        for st in c['stats']:
+            if 'text' in st:
+                val = f'<span class="cs-val cs-val--text">{esc(st["text"])}</span>'
+            else:
+                shown = f'{st["n"]:,}'.replace(',', '.') + st.get('suffix', '')
+                val = f'<span class="cs-val" data-to="{st["n"]}" data-suffix="{esc(st.get("suffix", ""))}">{shown}</span>'
+            cells.append(f'<div class="cs-item">{val}<span class="cs-label">{esc(st["label"])}</span></div>')
+        stats_html = f'''
+    <section class="case-stats" aria-label="Ergebnisse">
+      <div class="cs-head mono"><span>Ergebnisse</span><span>{esc(b["title"])}</span></div>
+      <div class="cs-grid" style="--n:{len(cells)}">{''.join(cells)}</div>
+    </section>
+'''
     words = esc(b['title'])
     desc = esc(c['lede'])[:155]
     grid = ('\n'.join(items)) if items else ''
@@ -224,8 +249,8 @@ def page(b, nxt):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/site.css">
-  <link rel="stylesheet" href="css/case.css">
+  <link rel="stylesheet" href="css/site.css?v={ASSET_V}">
+  <link rel="stylesheet" href="css/case.css?v={ASSET_V}">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="case-page" data-case="{b["id"]}">
@@ -251,7 +276,7 @@ def page(b, nxt):
         </div>
       </div>
     </section>
-
+{stats_html}
     <section class="case-feature" aria-label="Hauptprojekt">
       <figure class="cf-frame" data-index="0" data-cursor="Groß" style="--r:{feat_ratio}">
         {media(feat, "cf-v", use_full=True)}
@@ -282,7 +307,7 @@ def page(b, nxt):
   <script src="js/vendor/gsap.min.js"></script>
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
-  <script src="js/case.js"></script>
+  <script src="js/case.js?v={ASSET_V}"></script>
 </body>
 </html>
 '''

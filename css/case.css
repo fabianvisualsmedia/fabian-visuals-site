@@ -80,3 +80,18 @@
   .lb-stage { width: min(94vw, calc(72vh * var(--r, 1.7778))); }
 }
 @media (max-width: 520px) { .case-item { flex-basis: calc(var(--r) * 200px); max-width: 100%; } }
+
+/* ---------- Ergebnisse ---------- */
+.case-stats { padding: 0 var(--gutter) clamp(70px, 9vw, 140px); }
+.cs-head { display: flex; justify-content: space-between; color: var(--dark-2); padding-bottom: 14px; border-bottom: 1px solid var(--dark-line); }
+.cs-head span:first-child::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-right: 10px; vertical-align: 1px; }
+.cs-grid { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.cs-item { display: flex; flex-direction: column; gap: 16px; padding: clamp(26px, 3vw, 44px) clamp(0px, 2vw, 30px) clamp(26px, 3vw, 44px) 0; border-bottom: 1px solid var(--dark-line); }
+.cs-item + .cs-item { border-left: 1px solid var(--dark-line); padding-left: clamp(18px, 2.4vw, 40px); }
+.cs-val { font-weight: 300; font-size: clamp(64px, 9vw, 150px); line-height: .9; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+.cs-val--text { font-size: clamp(44px, 6.4vw, 110px); }
+.cs-label { max-width: 32ch; color: rgba(255,255,255,.72); font-size: clamp(15px, 1.15vw, 18px); line-height: 1.35; }
+@media (max-width: 860px) {
+  .cs-grid { grid-template-columns: 1fr; }
+  .cs-item + .cs-item { border-left: 0; padding-left: 0; }
+}
