@@ -459,3 +459,16 @@ a.logo-cell::after { content: ''; position: absolute; top: 12px; right: 12px; wi
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   .loader, .cursor { display: none; }
 }
+
+/* ---------- CTA spans + logo CTA ---------- */
+@media (min-width: 861px) {
+  .tile--cta { grid-column: span 3; display: flex; flex-direction: column; }
+  .tile--cta .tile-media { aspect-ratio: auto; flex: 1; min-height: 260px; }
+}
+.logo-cell--cta { grid-column: span 3; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(18px, 3vw, 44px); color: #fff; text-decoration: none; aspect-ratio: auto; }
+.logo-cell--cta .lc-title { font-weight: 300; font-size: clamp(26px, 3vw, 46px); letter-spacing: -0.045em; line-height: 1; }
+.logo-cell--cta .lc-sub { margin-top: 12px; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.55); transition: color .3s; }
+.logo-cell--cta:hover .lc-sub { color: #fff; }
+.logo-cell--oace img { width: 40%; }
+@media (max-width: 520px) { .logo-cell--cta { grid-column: span 1; aspect-ratio: 16 / 9; padding: 0 14px; } .logo-cell--cta .lc-title { font-size: 20px; } }
+.logo-cell--cta::after { display: none; }
