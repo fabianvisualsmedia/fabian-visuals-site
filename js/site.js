@@ -61,7 +61,7 @@
       const target = id === '#top' ? document.body : $(id);
       if (!target) return;
       e.preventDefault();
-      if (lenis) lenis.scrollTo(target, { duration: 1.6 });
+      if (lenis) { lenis.start(); lenis.scrollTo(target, { duration: 1.6 }); }
       else target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
     });
   });
