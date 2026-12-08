@@ -216,6 +216,10 @@
     };
     st.stop = () => { clearInterval(st.timer); st.timer = null; slides.forEach((s) => { if (s.tagName === 'VIDEO') s.pause(); }); bars.forEach((b) => b.classList.remove('is-run')); };
     st.reset = () => { frame.style.left = frame.style.top = '0px'; frame.style.width = frame.style.height = '100%'; };
+    t.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      window.location.href = `${t.id}.html`;
+    });
     if (finePointer) {
       t.addEventListener('mouseenter', () => {
         if (works.dataset.view === 'list') return;
@@ -348,6 +352,16 @@
   }
 
   gsap.registerPlugin(ScrollTrigger);
+  /* Rückkehr von einer Kundenseite (index.html#projekt-x): kein Preloader, direkt zur Karte */
+  const deep = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  if (deep) {
+    $('.loader').remove(); heroRunning = true;
+    window.addEventListener('load', () => {
+      ScrollTrigger.refresh();
+      if (lenis) lenis.scrollTo(deep, { immediate: true, offset: -110, force: true }); else deep.scrollIntoView();
+      if (deep.classList.contains('bundle')) { deep.classList.remove('is-flash'); void deep.offsetWidth; deep.classList.add('is-flash'); }
+    });
+  } else {
   root.classList.add('is-loading');
   if (lenis) lenis.stop();
 
@@ -364,6 +378,7 @@
     .fromTo('.loader', { clipPath: 'inset(0 0 0% 0)' }, { clipPath: 'inset(0 0 100% 0)', duration: 1.2, ease: 'expo.inOut' }, 2.3)
     .fromTo('.hero-media', { scale: 1.15 }, { scale: 1, duration: 2.2, ease: 'expo.out' }, 2.4)
     .add(() => { root.classList.remove('is-loading'); if (lenis) lenis.start(); $('.loader').remove(); heroRunning = true; ScrollTrigger.refresh(); }, 3.5);
+  }
 
   /* ---------- hero scroll-out ---------- */
   gsap.to('.hero-media', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
