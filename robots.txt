@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /poker/
+Disallow: /takt/
+Disallow: /wallpaper/
 Disallow: /mail/
 Disallow: /tools/
 Disallow: /docs/
