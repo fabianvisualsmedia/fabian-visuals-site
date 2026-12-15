@@ -237,7 +237,7 @@ def page(b, nxt):
   <title>{esc(b["title"])} — {esc(c["kicker"])} | Fabian Visuals</title>
   <meta name="description" content="{desc}">
   <meta name="theme-color" content="#0b0b0b">
-  <link rel="canonical" href="https://fabianvisuals.de/projekt-{b["id"]}.html">
+  <link rel="canonical" href="https://fabianvisuals.de/projekt-{b["id"]}">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Fabian Visuals">
   <meta property="og:title" content="{esc(b["title"])} — Fabian Visuals">
