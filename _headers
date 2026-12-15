@@ -1,0 +1,22 @@
+# Cloudflare Pages: HTTP-Header
+# Die pages.dev-Adressen (Produktion + Branch-Vorschauen) sollen nicht bei Google landen,
+# damit nur fabianvisuals.de indexiert wird.
+https://fabian-visuals-site.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:branch.fabian-visuals-site.pages.dev/*
+  X-Robots-Tag: noindex
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Bilder, Videos, Logos ändern sich selten: 7 Tage Browser-Cache
+/assets/*
+  Cache-Control: public, max-age=604800
+
+# CSS/JS haben ?v=… im Link, können also lange gecacht werden
+/css/*
+  Cache-Control: public, max-age=2592000
+/js/*
+  Cache-Control: public, max-age=2592000

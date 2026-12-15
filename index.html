@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Fabian Visuals — Foto- & Videoproduktion in Bonn, Köln, Düsseldorf, Aachen</title>
-  <meta name="description" content="Fabian Visuals produziert Commercials, Musikvideos, Social-Media-Content und Eventfilme für Marken, Künstler und Unternehmen in Bonn, Köln, Düsseldorf und Aachen.">
+  <title>Videograf & Fotograf in Bonn | Fabian Visuals — Videoproduktion</title>
+  <meta name="description" content="Videograf &amp; Fotograf aus Bonn: Commercials, Musikvideos, Social-Media-Reels und Eventfilme für Marken, Künstler und Unternehmen in Bonn, Köln, Düsseldorf und Aachen. Jetzt Projekt anfragen.">
   <meta name="theme-color" content="#0b0b0b">
   <link rel="canonical" href="https://fabianvisuals.de/">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Fabian Visuals">
-  <meta property="og:title" content="Fabian Visuals — Foto- & Videoproduktion">
+  <meta property="og:title" content="Fabian Visuals — Videograf &amp; Fotograf in Bonn">
   <meta property="og:description" content="Commercials, Musikvideos, Social Content und Events aus Bonn für Köln, Düsseldorf und Aachen.">
   <meta property="og:image" content="https://fabianvisuals.de/assets/images/web/fouza-type.jpg">
   <meta property="og:url" content="https://fabianvisuals.de/">
@@ -25,15 +25,57 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Fabian Visuals",
-    "founder": "Fabian Scholl",
-    "email": "kontakt@fabianvisuals.de",
-    "telephone": "+49 178 500 3656",
-    "address": {"@type": "PostalAddress","streetAddress": "Röhfeldstraße 57","postalCode": "53227","addressLocality": "Bonn","addressCountry": "DE"},
-    "areaServed": ["Bonn", "Köln", "Düsseldorf", "Aachen"],
-    "url": "https://fabianvisuals.de/",
-    "sameAs": ["https://instagram.com/Fabian.Visuals"]
+    "@graph": [
+      {
+        "@type": ["ProfessionalService", "LocalBusiness"],
+        "@id": "https://fabianvisuals.de/#business",
+        "name": "Fabian Visuals",
+        "alternateName": "Fabian.Visuals",
+        "description": "Foto- und Videoproduktion aus Bonn: Commercials, Musikvideos, Social-Media-Content, Event- und Produktfotografie.",
+        "url": "https://fabianvisuals.de/",
+        "logo": "https://fabianvisuals.de/assets/images/logos/fabian-visuals-icon-black.png",
+        "image": ["https://fabianvisuals.de/assets/images/web/fouza-type.jpg", "https://fabianvisuals.de/assets/images/fabian-at-work.jpg"],
+        "email": "kontakt@fabianvisuals.de",
+        "telephone": "+49 178 500 3656",
+        "address": {"@type": "PostalAddress", "streetAddress": "Röhfeldstraße 57", "postalCode": "53227", "addressLocality": "Bonn", "addressRegion": "NRW", "addressCountry": "DE"},
+        "geo": {"@type": "GeoCoordinates", "latitude": 50.7268, "longitude": 7.1329},
+        "areaServed": [
+          {"@type": "City", "name": "Bonn"}, {"@type": "City", "name": "Köln"},
+          {"@type": "City", "name": "Düsseldorf"}, {"@type": "City", "name": "Aachen"}
+        ],
+        "founder": {"@id": "https://fabianvisuals.de/#fabian"},
+        "knowsAbout": ["Videoproduktion", "Imagefilm", "Werbefilm", "Musikvideo", "Social Media Content", "Reels", "Eventfilm", "Produktfotografie", "Color Grading"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Leistungen",
+          "itemListElement": [
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Commercials & Werbefilme"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Musikvideos"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Social Media Content & Strategie"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Events & DJ-Sets"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Foto & Produkt"}}
+          ]
+        },
+        "sameAs": ["https://instagram.com/Fabian.Visuals"]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://fabianvisuals.de/#fabian",
+        "name": "Fabian Scholl",
+        "jobTitle": "Videograf & Fotograf",
+        "worksFor": {"@id": "https://fabianvisuals.de/#business"},
+        "image": "https://fabianvisuals.de/assets/images/fabian-at-work.jpg",
+        "sameAs": ["https://instagram.com/Fabian.Visuals"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://fabianvisuals.de/#website",
+        "url": "https://fabianvisuals.de/",
+        "name": "Fabian Visuals",
+        "inLanguage": "de-DE",
+        "publisher": {"@id": "https://fabianvisuals.de/#business"}
+      }
+    ]
   }
   </script>
   <script>document.documentElement.classList.add('js');</script>
@@ -171,52 +213,52 @@
             <video class="slide" data-src="assets/videos/beach-run-sm.mp4" data-ratio="1.7778" data-label="Coastline" muted loop playsinline preload="none" disablepictureinpicture></video>
             <video class="slide" data-src="assets/videos/city-pan-sm.mp4" data-ratio="1.7778" data-label="City" muted loop playsinline preload="none" disablepictureinpicture></video>
             <video class="slide" data-src="assets/videos/fouza-studio-sm.mp4" data-ratio="1.3333" data-label="Studio II" muted loop playsinline preload="none" disablepictureinpicture></video>
-            <a class="tile-hit" href="projekt-fouza.html" aria-label="Projekt FOUZA öffnen"></a>
+            <a class="tile-hit" href="/projekt-fouza" aria-label="Projekt FOUZA öffnen"></a>
             <span class="bundle-logo glass mono">FOUZA</span>
             <div class="bundle-cap glass"><div class="bc-row mono"><span>FOUZA — Musikvideo-Projekte</span><span class="bc-count">01 / 09</span></div><div class="bc-label">Studio</div><div class="bc-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
           </div></div>
-          <div class="tile-info"><span class="t-title"><a href="projekt-fouza.html">FOUZA</a></span><span class="t-cat mono">Musikvideo</span><span class="t-year mono">09 Clips</span></div>
+          <div class="tile-info"><span class="t-title"><a href="/projekt-fouza">FOUZA</a></span><span class="t-cat mono">Musikvideo</span><span class="t-year mono">09 Clips</span></div>
         </article>
         <article class="tile bundle" id="projekt-zaves" data-cat="commercial" data-img="assets/images/web/zaves-trailer.jpg" data-cursor="Öffnen">
           <div class="tile-media"><div class="tile-frame">
             <video class="slide is-active" src="assets/videos/zaves-trailer-sm.mp4" poster="assets/images/web/zaves-trailer.jpg" data-ratio="1.7778" data-label="Trailer" muted loop playsinline preload="metadata" disablepictureinpicture></video>
             <video class="slide" data-src="assets/videos/zaves-keeper-sm.mp4" data-ratio="1.7778" data-label="Keeper" muted loop playsinline preload="none" disablepictureinpicture></video>
             <video class="slide" data-src="assets/videos/zaves-captions-sm.mp4" data-ratio="0.5625" data-label="Launch Reel" muted loop playsinline preload="none" disablepictureinpicture></video>
-            <a class="tile-hit" href="projekt-zaves.html" aria-label="Projekt ZAVES öffnen"></a>
+            <a class="tile-hit" href="/projekt-zaves" aria-label="Projekt ZAVES öffnen"></a>
             <span class="bundle-logo glass"><img src="assets/images/logos/mono/zaves.png" alt="ZAVES"></span>
             <div class="bundle-cap glass"><div class="bc-row mono"><span>ZAVES — Brand Film</span><span class="bc-count">01 / 03</span></div><div class="bc-label">Trailer</div><div class="bc-bars"><i></i><i></i><i></i></div></div>
           </div></div>
-          <div class="tile-info"><span class="t-title"><a href="projekt-zaves.html">ZAVES</a></span><span class="t-cat mono">Commercial</span><span class="t-year mono">03 Clips</span></div>
+          <div class="tile-info"><span class="t-title"><a href="/projekt-zaves">ZAVES</a></span><span class="t-cat mono">Commercial</span><span class="t-year mono">03 Clips</span></div>
         </article>
         <article class="tile bundle" id="projekt-hyrox" data-cat="event" data-img="assets/images/web/hyrox-edeka.jpg" data-cursor="Öffnen">
           <div class="tile-media"><div class="tile-frame">
             <video class="slide is-active" src="assets/videos/hyrox-edeka-sm.mp4" poster="assets/images/web/hyrox-edeka.jpg" data-ratio="0.5625" data-label="Düsseldorf" muted loop playsinline preload="metadata" disablepictureinpicture></video>
-            <a class="tile-hit" href="projekt-hyrox.html" aria-label="Projekt HYROX × EDEKA öffnen"></a>
+            <a class="tile-hit" href="/projekt-hyrox" aria-label="Projekt HYROX × EDEKA öffnen"></a>
             <span class="bundle-logo glass"><img src="assets/images/logos/mono/hyrox.png" alt="HYROX × EDEKA"></span>
             <div class="bundle-cap glass"><div class="bc-row mono"><span>HYROX × EDEKA — Event Recap</span><span class="bc-count">01 / 01</span></div><div class="bc-label">Düsseldorf</div><div class="bc-bars"><i></i></div></div>
           </div></div>
-          <div class="tile-info"><span class="t-title"><a href="projekt-hyrox.html">HYROX × EDEKA</a></span><span class="t-cat mono">Event / Sport</span><span class="t-year mono">01 Clip</span></div>
+          <div class="tile-info"><span class="t-title"><a href="/projekt-hyrox">HYROX × EDEKA</a></span><span class="t-cat mono">Event / Sport</span><span class="t-year mono">01 Clip</span></div>
         </article>
         <article class="tile bundle" id="projekt-onestudio" data-cat="commercial" data-img="assets/images/web/onestudio-training.jpg" data-cursor="Öffnen">
           <div class="tile-media"><div class="tile-frame">
             <video class="slide is-active" src="assets/videos/onestudio-training-sm.mp4" poster="assets/images/web/onestudio-training.jpg" data-ratio="0.5625" data-label="Training" muted loop playsinline preload="metadata" disablepictureinpicture></video>
             <video class="slide" data-src="assets/videos/onestudio-captions-sm.mp4" data-ratio="0.5625" data-label="Studio Tour" muted loop playsinline preload="none" disablepictureinpicture></video>
-            <a class="tile-hit" href="projekt-onestudio.html" aria-label="Projekt One Studio öffnen"></a>
+            <a class="tile-hit" href="/projekt-onestudio" aria-label="Projekt One Studio öffnen"></a>
             <span class="bundle-logo glass"><img src="assets/images/logos/mono/one-studio-h.png" alt="One Studio"></span>
             <div class="bundle-cap glass"><div class="bc-row mono"><span>One Studio — Pilates &amp; Training</span><span class="bc-count">01 / 02</span></div><div class="bc-label">Training</div><div class="bc-bars"><i></i><i></i></div></div>
           </div></div>
-          <div class="tile-info"><span class="t-title"><a href="projekt-onestudio.html">One Studio</a></span><span class="t-cat mono">Commercial</span><span class="t-year mono">02 Clips</span></div>
+          <div class="tile-info"><span class="t-title"><a href="/projekt-onestudio">One Studio</a></span><span class="t-cat mono">Commercial</span><span class="t-year mono">02 Clips</span></div>
         </article>
         <article class="tile bundle" id="projekt-oace" data-cat="fashion" data-img="assets/images/web/oace-run.jpg" data-cursor="Öffnen">
           <div class="tile-media"><div class="tile-frame">
             <video class="slide is-active" src="assets/videos/oace-run-sm.mp4" poster="assets/images/web/oace-run.jpg" data-ratio="0.5625" data-label="Run" muted loop playsinline preload="metadata" disablepictureinpicture></video>
             <video class="slide" data-src="assets/videos/oace-apparel-sm.mp4" data-ratio="0.5625" data-label="Apparel" muted loop playsinline preload="none" disablepictureinpicture></video>
             <video class="slide" data-src="assets/videos/oace-detail-sm.mp4" data-ratio="0.5625" data-label="Detail" muted loop playsinline preload="none" disablepictureinpicture></video>
-            <a class="tile-hit" href="projekt-oace.html" aria-label="Projekt OACE öffnen"></a>
+            <a class="tile-hit" href="/projekt-oace" aria-label="Projekt OACE öffnen"></a>
             <span class="bundle-logo glass"><img src="assets/images/logos/mono/oace.png" alt="OACE"></span>
             <div class="bundle-cap glass"><div class="bc-row mono"><span>OACE — Apparel Content</span><span class="bc-count">01 / 03</span></div><div class="bc-label">Run</div><div class="bc-bars"><i></i><i></i><i></i></div></div>
           </div></div>
-          <div class="tile-info"><span class="t-title"><a href="projekt-oace.html">OACE</a></span><span class="t-cat mono">Fashion / Sport</span><span class="t-year mono">03 Clips</span></div>
+          <div class="tile-info"><span class="t-title"><a href="/projekt-oace">OACE</a></span><span class="t-cat mono">Fashion / Sport</span><span class="t-year mono">03 Clips</span></div>
         </article>
         <article class="tile bundle" id="projekt-preloved" data-cat="fashion" data-img="assets/images/web/preloved-bag.jpg" data-cursor="Öffnen">
           <div class="tile-media"><div class="tile-frame">
@@ -226,11 +268,11 @@
             <img class="slide" data-src="assets/images/web/bags.jpg" data-ratio="1.3322" data-label="Bag Edit" alt="Bag Edit" loading="lazy">
             <video class="slide" data-src="assets/videos/preloved-swing-sm.mp4" data-ratio="0.5625" data-label="Swing" muted loop playsinline preload="none" disablepictureinpicture></video>
             <video class="slide" data-src="assets/videos/preloved-edit-sm.mp4" data-ratio="0.5625" data-label="Edit" muted loop playsinline preload="none" disablepictureinpicture></video>
-            <a class="tile-hit" href="projekt-preloved.html" aria-label="Projekt PreLoveDeals öffnen"></a>
+            <a class="tile-hit" href="/projekt-preloved" aria-label="Projekt PreLoveDeals öffnen"></a>
             <span class="bundle-logo glass"><img src="assets/images/logos/mono/preloved.png" alt="PreLoveDeals"></span>
             <div class="bundle-cap glass"><div class="bc-row mono"><span>PreLoveDeals — Fashion Content</span><span class="bc-count">01 / 06</span></div><div class="bc-label">Bag Walk</div><div class="bc-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
           </div></div>
-          <div class="tile-info"><span class="t-title"><a href="projekt-preloved.html">PreLoveDeals</a></span><span class="t-cat mono">Fashion</span><span class="t-year mono">06 Clips</span></div>
+          <div class="tile-info"><span class="t-title"><a href="/projekt-preloved">PreLoveDeals</a></span><span class="t-cat mono">Fashion</span><span class="t-year mono">06 Clips</span></div>
         </article>
         <article class="tile bundle" id="projekt-dj" data-cat="event" data-img="assets/images/web/dj-launch.jpg" data-cursor="Öffnen">
           <div class="tile-media"><div class="tile-frame">
@@ -238,39 +280,39 @@
             <img class="slide" data-src="assets/images/web/dj-white.jpg" data-ratio="0.6667" data-label="The Booth" alt="The Booth" loading="lazy">
             <img class="slide" data-src="assets/images/web/dj-hands.jpg" data-ratio="1.5000" data-label="Golden Hour" alt="Golden Hour" loading="lazy">
             <img class="slide" data-src="assets/images/web/dj-sunset.jpg" data-ratio="1.5000" data-label="Sunset Session" alt="Sunset Session" loading="lazy">
-            <a class="tile-hit" href="projekt-dj.html" aria-label="Projekt DJ-Sets öffnen"></a>
+            <a class="tile-hit" href="/projekt-dj" aria-label="Projekt DJ-Sets öffnen"></a>
             <span class="bundle-logo glass mono">DJ</span>
             <div class="bundle-cap glass"><div class="bc-row mono"><span>DJ-Sets — Launch &amp; Booth</span><span class="bc-count">01 / 04</span></div><div class="bc-label">Launch</div><div class="bc-bars"><i></i><i></i><i></i><i></i></div></div>
           </div></div>
-          <div class="tile-info"><span class="t-title"><a href="projekt-dj.html">DJ-Sets</a></span><span class="t-cat mono">Event / DJ</span><span class="t-year mono">04 Clips</span></div>
+          <div class="tile-info"><span class="t-title"><a href="/projekt-dj">DJ-Sets</a></span><span class="t-cat mono">Event / DJ</span><span class="t-year mono">04 Clips</span></div>
         </article>
         <article class="tile bundle" id="projekt-heizungsfuchs" data-cat="commercial" data-img="assets/images/web/heizungsfuchs-film.jpg" data-cursor="Öffnen">
           <div class="tile-media"><div class="tile-frame">
             <video class="slide is-active" src="assets/videos/heizungsfuchs-film-sm.mp4" poster="assets/images/web/heizungsfuchs-film.jpg" data-ratio="1.7778" data-label="Wärmepumpe" muted loop playsinline preload="metadata" disablepictureinpicture></video>
             <video class="slide" data-src="assets/videos/heizungsfuchs-teaser-sm.mp4" data-ratio="1.7778" data-label="Teaser" muted loop playsinline preload="none" disablepictureinpicture></video>
-            <a class="tile-hit" href="projekt-heizungsfuchs.html" aria-label="Projekt Heizungsfuchs24 öffnen"></a>
+            <a class="tile-hit" href="/projekt-heizungsfuchs" aria-label="Projekt Heizungsfuchs24 öffnen"></a>
             <span class="bundle-logo bundle-logo--tall glass"><img src="assets/images/logos/mono/heizungsfuchs24.png" alt="Heizungsfuchs24"></span>
             <div class="bundle-cap glass"><div class="bc-row mono"><span>Heizungsfuchs24 — Werbespots</span><span class="bc-count">01 / 02</span></div><div class="bc-label">Wärmepumpe</div><div class="bc-bars"><i></i><i></i></div></div>
           </div></div>
-          <div class="tile-info"><span class="t-title"><a href="projekt-heizungsfuchs.html">Heizungsfuchs24</a></span><span class="t-cat mono">Commercial / Ads</span><span class="t-year mono">02 Clips</span></div>
+          <div class="tile-info"><span class="t-title"><a href="/projekt-heizungsfuchs">Heizungsfuchs24</a></span><span class="t-cat mono">Commercial / Ads</span><span class="t-year mono">02 Clips</span></div>
         </article>
         <article class="tile bundle" id="projekt-stadtclean" data-cat="commercial" data-img="assets/images/web/stadtclean-captions.jpg" data-cursor="Öffnen">
           <div class="tile-media"><div class="tile-frame">
             <video class="slide is-active" src="assets/videos/stadtclean-captions-sm.mp4" poster="assets/images/web/stadtclean-captions.jpg" data-ratio="0.5625" data-label="Recruiting Reel" muted loop playsinline preload="metadata" disablepictureinpicture></video>
-            <a class="tile-hit" href="projekt-stadtclean.html" aria-label="Projekt Stadtclean öffnen"></a>
+            <a class="tile-hit" href="/projekt-stadtclean" aria-label="Projekt Stadtclean öffnen"></a>
             <span class="bundle-logo bundle-logo--tall glass"><img src="assets/images/logos/mono/stadtclean.png" alt="Stadtclean"></span>
             <div class="bundle-cap glass"><div class="bc-row mono"><span>Stadtclean — Social Content</span><span class="bc-count">01 / 01</span></div><div class="bc-label">Recruiting Reel</div><div class="bc-bars"><i></i></div></div>
           </div></div>
-          <div class="tile-info"><span class="t-title"><a href="projekt-stadtclean.html">Stadtclean</a></span><span class="t-cat mono">Social / Reel</span><span class="t-year mono">01 Clip</span></div>
+          <div class="tile-info"><span class="t-title"><a href="/projekt-stadtclean">Stadtclean</a></span><span class="t-cat mono">Social / Reel</span><span class="t-year mono">01 Clip</span></div>
         </article>
         <article class="tile bundle" id="projekt-creativeclub" data-cat="commercial" data-img="assets/images/web/creative-club.jpg" data-cursor="Öffnen">
           <div class="tile-media"><div class="tile-frame">
             <video class="slide is-active" src="assets/videos/creative-club-sm.mp4" poster="assets/images/web/creative-club.jpg" data-ratio="1.7778" data-label="Interview" muted loop playsinline preload="metadata" disablepictureinpicture></video>
-            <a class="tile-hit" href="projekt-creativeclub.html" aria-label="Projekt Creative Club Cologne öffnen"></a>
+            <a class="tile-hit" href="/projekt-creativeclub" aria-label="Projekt Creative Club Cologne öffnen"></a>
             <span class="bundle-logo glass"><img src="assets/images/logos/mono/creative-club.png" alt="Creative Club Cologne"></span>
             <div class="bundle-cap glass"><div class="bc-row mono"><span>Creative Club Cologne — Imagefilm</span><span class="bc-count">01 / 01</span></div><div class="bc-label">Interview</div><div class="bc-bars"><i></i></div></div>
           </div></div>
-          <div class="tile-info"><span class="t-title"><a href="projekt-creativeclub.html">Creative Club Cologne</a></span><span class="t-cat mono">Imagefilm</span><span class="t-year mono">01 Clip</span></div>
+          <div class="tile-info"><span class="t-title"><a href="/projekt-creativeclub">Creative Club Cologne</a></span><span class="t-cat mono">Imagefilm</span><span class="t-year mono">01 Clip</span></div>
         </article>
         <a class="tile tile--cta" href="#contact" data-cat="cta" data-cursor="Anfrage">
           <div class="tile-media"><div class="cta-inner"><span class="label mono">Nächstes Projekt</span><span class="cta-title">Deine Marke<br>hier<i class="dot"></i></span><span class="link-arrow mono">Anfrage starten <span>→</span></span></div></div>
@@ -335,12 +377,12 @@
         <div class="archive-head mono"><span>(04) Archiv</span><span>Frames aus aktuellen Produktionen</span><span class="archive-progress"><i></i></span></div>
         <div class="archive-track">
           <figure class="frame"><video src="assets/videos/graffiti-sm.mp4" poster="assets/images/web/graffiti.jpg" muted loop playsinline autoplay disablepictureinpicture></video><figcaption class="mono"><span>F01</span>Fouza — Graffiti</figcaption></figure>
-          <figure class="frame frame--tall"><img src="assets/images/web/dj-black.jpg" alt="" loading="lazy"><figcaption class="mono"><span>F02</span>DJ-Set mit LUX</figcaption></figure>
+          <figure class="frame frame--tall"><img src="assets/images/web/dj-black.jpg" alt="DJ-Set mit LUX, fotografiert von Fabian Visuals" loading="lazy"><figcaption class="mono"><span>F02</span>DJ-Set mit LUX</figcaption></figure>
           <figure class="frame"><video src="assets/videos/fouza-studio-sm.mp4" poster="assets/images/web/fouza-studio.jpg" muted loop playsinline autoplay disablepictureinpicture></video><figcaption class="mono"><span>F03</span>Fouza — Studio</figcaption></figure>
-          <figure class="frame frame--tall"><img src="assets/images/web/still-bag.jpg" alt="" loading="lazy"><figcaption class="mono"><span>F04</span>Still</figcaption></figure>
+          <figure class="frame frame--tall"><img src="assets/images/web/still-bag.jpg" alt="Produktfoto: Tasche als Still-Life" loading="lazy"><figcaption class="mono"><span>F04</span>Still</figcaption></figure>
           <figure class="frame"><video src="assets/videos/preloved-wall-sm.mp4" poster="assets/images/web/preloved-wall.jpg" muted loop playsinline autoplay disablepictureinpicture></video><figcaption class="mono"><span>F05</span>PreLoveDeals</figcaption></figure>
-          <figure class="frame"><img src="assets/images/web/dj-hands.jpg" alt="" loading="lazy"><figcaption class="mono"><span>F06</span>Golden Hour</figcaption></figure>
-          <figure class="frame frame--tall"><img src="assets/images/web/fabian-at-work.jpg" alt="" loading="lazy"><figcaption class="mono"><span>F07</span>On Set</figcaption></figure>
+          <figure class="frame"><img src="assets/images/web/dj-hands.jpg" alt="DJ-Hände am Mixer in der Golden Hour" loading="lazy"><figcaption class="mono"><span>F06</span>Golden Hour</figcaption></figure>
+          <figure class="frame frame--tall"><img src="assets/images/web/fabian-at-work.jpg" alt="Fabian Scholl am Set mit Kamera" loading="lazy"><figcaption class="mono"><span>F07</span>On Set</figcaption></figure>
           <figure class="frame"><video src="assets/videos/sea-sm.mp4" poster="assets/images/web/sea.jpg" muted loop playsinline autoplay disablepictureinpicture></video><figcaption class="mono"><span>F08</span>North Sea</figcaption></figure>
           <div class="frame frame--end"><span class="end-title">Dein Projekt<br>als nächstes<i class="dot"></i></span><a href="#contact" class="link-arrow mono">Anfrage starten <span>→</span></a></div>
         </div>
@@ -359,15 +401,15 @@
             <caption class="sr-only">Kunden und Leistungen</caption>
             <thead class="mono"><tr><th scope="col">Kunde</th><th scope="col">Leistung</th><th scope="col">Bereich</th></tr></thead>
             <tbody>
-              <tr><td><a href="projekt-fouza.html">FOUZA<span class="ct-arrow">↗︎</span></a></td><td>Musikvideos</td><td class="mono">Musik</td></tr>
-              <tr><td><a href="projekt-zaves.html">ZAVES<span class="ct-arrow">↗︎</span></a></td><td>Brand Film</td><td class="mono">Sport</td></tr>
-              <tr><td><a href="projekt-hyrox.html">HYROX × EDEKA<span class="ct-arrow">↗︎</span></a></td><td>Event Recap</td><td class="mono">Sport</td></tr>
-              <tr><td><a href="projekt-onestudio.html">One Studio<span class="ct-arrow">↗︎</span></a></td><td>Reels &amp; Commercial</td><td class="mono">Fitness</td></tr>
-              <tr><td><a href="projekt-oace.html">OACE<span class="ct-arrow">↗︎</span></a></td><td>Apparel Content</td><td class="mono">Fashion</td></tr>
-              <tr><td><a href="projekt-preloved.html">PreLoveDeals<span class="ct-arrow">↗︎</span></a></td><td>Fashion Content</td><td class="mono">Fashion</td></tr>
-              <tr><td><a href="projekt-heizungsfuchs.html">Heizungsfuchs24<span class="ct-arrow">↗︎</span></a></td><td>Content &amp; YouTube</td><td class="mono">Handwerk</td></tr>
-              <tr><td><a href="projekt-stadtclean.html">Stadtclean<span class="ct-arrow">↗︎</span></a></td><td>Event &amp; Social</td><td class="mono">Service</td></tr>
-              <tr><td><a href="projekt-creativeclub.html">Creative Club Cologne<span class="ct-arrow">↗︎</span></a></td><td>Imagefilm &amp; Interview</td><td class="mono">Kreativ</td></tr>
+              <tr><td><a href="/projekt-fouza">FOUZA<span class="ct-arrow">↗︎</span></a></td><td>Musikvideos</td><td class="mono">Musik</td></tr>
+              <tr><td><a href="/projekt-zaves">ZAVES<span class="ct-arrow">↗︎</span></a></td><td>Brand Film</td><td class="mono">Sport</td></tr>
+              <tr><td><a href="/projekt-hyrox">HYROX × EDEKA<span class="ct-arrow">↗︎</span></a></td><td>Event Recap</td><td class="mono">Sport</td></tr>
+              <tr><td><a href="/projekt-onestudio">One Studio<span class="ct-arrow">↗︎</span></a></td><td>Reels &amp; Commercial</td><td class="mono">Fitness</td></tr>
+              <tr><td><a href="/projekt-oace">OACE<span class="ct-arrow">↗︎</span></a></td><td>Apparel Content</td><td class="mono">Fashion</td></tr>
+              <tr><td><a href="/projekt-preloved">PreLoveDeals<span class="ct-arrow">↗︎</span></a></td><td>Fashion Content</td><td class="mono">Fashion</td></tr>
+              <tr><td><a href="/projekt-heizungsfuchs">Heizungsfuchs24<span class="ct-arrow">↗︎</span></a></td><td>Content &amp; YouTube</td><td class="mono">Handwerk</td></tr>
+              <tr><td><a href="/projekt-stadtclean">Stadtclean<span class="ct-arrow">↗︎</span></a></td><td>Event &amp; Social</td><td class="mono">Service</td></tr>
+              <tr><td><a href="/projekt-creativeclub">Creative Club Cologne<span class="ct-arrow">↗︎</span></a></td><td>Imagefilm &amp; Interview</td><td class="mono">Kreativ</td></tr>
               <tr><td>Maaß Raum Coaching</td><td>Social Media</td><td class="mono">Coaching</td></tr>
               <tr><td>Öltank24</td><td>Commercial</td><td class="mono">Energie</td></tr>
             </tbody>
@@ -376,19 +418,19 @@
         </div>
       </div>
       <div class="logo-row">
-        <a class="logo-cell logo-cell--heizungsfuchs24" href="projekt-heizungsfuchs.html" data-cursor="Projekt"><img src="assets/images/logos/mono/heizungsfuchs24.png" alt="Heizungsfuchs24" loading="lazy"><span class="logo-go mono">Projekt ansehen →</span></a>
-        <a class="logo-cell logo-cell--edeka" href="projekt-hyrox.html" data-cursor="Projekt"><img src="assets/images/logos/mono/edeka.png" alt="EDEKA" loading="lazy"><span class="logo-go mono">Projekt ansehen →</span></a>
-        <a class="logo-cell logo-cell--one-studio" href="projekt-onestudio.html" data-cursor="Projekt"><img src="assets/images/logos/mono/one-studio.png" alt="One Studio" loading="lazy"><span class="logo-go mono">Projekt ansehen →</span></a>
-        <a class="logo-cell logo-cell--hyrox" href="projekt-hyrox.html" data-cursor="Projekt"><img src="assets/images/logos/mono/hyrox.png" alt="HYROX" loading="lazy"><span class="logo-go mono">Projekt ansehen →</span></a>
-        <a class="logo-cell logo-cell--zaves" href="projekt-zaves.html" data-cursor="Projekt"><img src="assets/images/logos/mono/zaves.png" alt="ZAVES" loading="lazy"><span class="logo-go mono">Projekt ansehen →</span></a>
-        <a class="logo-cell logo-cell--preloved" href="projekt-preloved.html" data-cursor="Projekt"><img src="assets/images/logos/mono/preloved.png" alt="PreLoveDeals" loading="lazy"><span class="logo-go mono">Projekt ansehen →</span></a>
-        <a class="logo-cell logo-cell--stadtclean" href="projekt-stadtclean.html" data-cursor="Projekt"><img src="assets/images/logos/mono/stadtclean.png" alt="Stadtclean" loading="lazy"><span class="logo-go mono">Projekt ansehen →</span></a>
+        <a class="logo-cell logo-cell--heizungsfuchs24" href="/projekt-heizungsfuchs" data-cursor="Projekt"><img src="assets/images/logos/mono/heizungsfuchs24.png" alt="Heizungsfuchs24" loading="lazy"><span class="logo-go mono">Projekt ansehen →</span></a>
+        <a class="logo-cell logo-cell--edeka" href="/projekt-hyrox" data-cursor="Projekt"><img src="assets/images/logos/mono/edeka.png" alt="EDEKA" loading="lazy"><span class="logo-go mono">Projekt ansehen →</span></a>
+        <a class="logo-cell logo-cell--one-studio" href="/projekt-onestudio" data-cursor="Projekt"><img src="assets/images/logos/mono/one-studio.png" alt="One Studio" loading="lazy"><span class="logo-go mono">Projekt ansehen →</span></a>
+        <a class="logo-cell logo-cell--hyrox" href="/projekt-hyrox" data-cursor="Projekt"><img src="assets/images/logos/mono/hyrox.png" alt="HYROX" loading="lazy"><span class="logo-go mono">Projekt ansehen →</span></a>
+        <a class="logo-cell logo-cell--zaves" href="/projekt-zaves" data-cursor="Projekt"><img src="assets/images/logos/mono/zaves.png" alt="ZAVES" loading="lazy"><span class="logo-go mono">Projekt ansehen →</span></a>
+        <a class="logo-cell logo-cell--preloved" href="/projekt-preloved" data-cursor="Projekt"><img src="assets/images/logos/mono/preloved.png" alt="PreLoveDeals" loading="lazy"><span class="logo-go mono">Projekt ansehen →</span></a>
+        <a class="logo-cell logo-cell--stadtclean" href="/projekt-stadtclean" data-cursor="Projekt"><img src="assets/images/logos/mono/stadtclean.png" alt="Stadtclean" loading="lazy"><span class="logo-go mono">Projekt ansehen →</span></a>
         <div class="logo-cell logo-cell--fama"><img src="assets/images/logos/mono/fama.png" alt="FAMA Studios" loading="lazy"></div>
         <div class="logo-cell logo-cell--zeera"><img src="assets/images/logos/mono/zeera.png" alt="ZEERA" loading="lazy"></div>
-        <a class="logo-cell logo-cell--creative-club" href="projekt-creativeclub.html" data-cursor="Projekt"><img src="assets/images/logos/mono/creative-club.png" alt="Creative Club Cologne" loading="lazy"><span class="logo-go mono">Projekt ansehen →</span></a>
+        <a class="logo-cell logo-cell--creative-club" href="/projekt-creativeclub" data-cursor="Projekt"><img src="assets/images/logos/mono/creative-club.png" alt="Creative Club Cologne" loading="lazy"><span class="logo-go mono">Projekt ansehen →</span></a>
         <div class="logo-cell logo-cell--maass-raum-coaching"><img src="assets/images/logos/mono/maass-raum-coaching.png" alt="Maaß Raum Coaching" loading="lazy"></div>
         <div class="logo-cell logo-cell--oeltank24"><img src="assets/images/logos/mono/oeltank24.png" alt="Öltank24" loading="lazy"></div>
-        <a class="logo-cell logo-cell--oace" href="projekt-oace.html" data-cursor="Projekt"><img src="assets/images/logos/mono/oace.png" alt="OACE" loading="lazy"><span class="logo-go mono">Projekt ansehen →</span></a>
+        <a class="logo-cell logo-cell--oace" href="/projekt-oace" data-cursor="Projekt"><img src="assets/images/logos/mono/oace.png" alt="OACE" loading="lazy"><span class="logo-go mono">Projekt ansehen →</span></a>
         <a class="logo-cell logo-cell--cta" href="#contact" data-cursor="Anfrage"><span class="lc-title">Dein Logo hier<i class="dot"></i></span><span class="mono lc-sub">Projekt anfragen →</span></a>
       </div>
     </section>
@@ -504,7 +546,7 @@
     <div class="footer-cols mono">
       <div><span class="f-label">Navigation</span><a href="#work">Projekte</a><a href="#services">Leistungen</a><a href="#process">Prozess</a><a href="#about">Studio</a></div>
       <div><span class="f-label">Social</span><a href="https://instagram.com/Fabian.Visuals" target="_blank" rel="noopener">Instagram ↗︎</a><a href="https://tiktok.com/@fabian.visuals" target="_blank" rel="noopener">TikTok ↗︎</a><a href="https://wa.me/491785003656" target="_blank" rel="noopener">WhatsApp ↗︎</a></div>
-      <div><span class="f-label">Rechtliches</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+      <div><span class="f-label">Rechtliches</span><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></div>
       <div><span class="f-label">Region</span><span>Bonn — Köln<br>Düsseldorf — Aachen</span></div>
       <button class="to-top mono" type="button">Nach oben ↑</button>
     </div>

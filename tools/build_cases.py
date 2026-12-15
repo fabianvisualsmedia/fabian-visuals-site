@@ -8,8 +8,10 @@ Texte (Beschreibung, Leistungen) stehen unten in CASES.
 Aufruf:  python3 tools/build_cases.py
 """
 import html
+import json
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -137,27 +139,27 @@ def media(s, cls='', lazy=True, use_full=False):
 
 
 NAV = '''  <header class="nav on-dark" id="nav"><div class="nav-inner glass">
-    <a href="index.html" class="nav-logo" aria-label="Fabian Visuals — Start">
+    <a href="/" class="nav-logo" aria-label="Fabian Visuals — Start">
       <img src="assets/images/logos/fabian-visuals-icon-white.png" alt="Fabian Visuals" width="160" height="25">
     </a>
     <nav class="nav-links mono" aria-label="Hauptnavigation">
-      <a href="index.html#work">Projekte</a>
-      <a href="index.html#services">Leistungen</a>
-      <a href="index.html#about">Studio</a>
-      <a href="index.html#contact">Kontakt</a>
+      <a href="/#work">Projekte</a>
+      <a href="/#services">Leistungen</a>
+      <a href="/#about">Studio</a>
+      <a href="/#contact">Kontakt</a>
     </nav>
     <span class="nav-meta mono">Bonn <span data-clock>--:--</span></span>
     <button class="nav-burger mono" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><span class="nb-open">Menü</span><span class="nb-close">Schließen</span></button>
-    <a href="index.html#contact" class="nav-cta mono"><i class="dot"></i>Anfrage</a>
+    <a href="/#contact" class="nav-cta mono"><i class="dot"></i>Anfrage</a>
   </div></header>
 
   <div class="menu" id="menu" aria-hidden="true">
     <nav class="menu-links">
-      <a href="index.html#work"><i class="mono">01</i>Projekte</a>
-      <a href="index.html#services"><i class="mono">02</i>Leistungen</a>
-      <a href="index.html#process"><i class="mono">03</i>Prozess</a>
-      <a href="index.html#about"><i class="mono">04</i>Studio</a>
-      <a href="index.html#contact"><i class="mono">05</i>Kontakt</a>
+      <a href="/#work"><i class="mono">01</i>Projekte</a>
+      <a href="/#services"><i class="mono">02</i>Leistungen</a>
+      <a href="/#process"><i class="mono">03</i>Prozess</a>
+      <a href="/#about"><i class="mono">04</i>Studio</a>
+      <a href="/#contact"><i class="mono">05</i>Kontakt</a>
     </nav>
     <div class="menu-foot mono">
       <a href="mailto:kontakt@fabianvisuals.de">kontakt@fabianvisuals.de</a>
@@ -168,9 +170,9 @@ NAV = '''  <header class="nav on-dark" id="nav"><div class="nav-inner glass">
 
 FOOTER = '''  <footer class="footer">
     <div class="footer-cols mono">
-      <div><span class="f-label">Navigation</span><a href="index.html#work">Projekte</a><a href="index.html#services">Leistungen</a><a href="index.html#process">Prozess</a><a href="index.html#about">Studio</a></div>
+      <div><span class="f-label">Navigation</span><a href="/#work">Projekte</a><a href="/#services">Leistungen</a><a href="/#process">Prozess</a><a href="/#about">Studio</a></div>
       <div><span class="f-label">Social</span><a href="https://instagram.com/Fabian.Visuals" target="_blank" rel="noopener">Instagram ↗︎</a><a href="https://tiktok.com/@fabian.visuals" target="_blank" rel="noopener">TikTok ↗︎</a><a href="https://wa.me/491785003656" target="_blank" rel="noopener">WhatsApp ↗︎</a></div>
-      <div><span class="f-label">Rechtliches</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+      <div><span class="f-label">Rechtliches</span><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></div>
       <div><span class="f-label">Region</span><span>Bonn — Köln<br>Düsseldorf — Aachen</span></div>
       <button class="to-top mono" type="button">Nach oben ↑</button>
     </div>
@@ -180,6 +182,60 @@ FOOTER = '''  <footer class="footer">
     <div class="footer-bottom mono"><span>© 2026 Fabian Visuals</span><span>Crafted in Bonn</span></div>
   </footer>
 '''
+
+
+SITE = 'https://fabianvisuals.de'
+
+
+def added_date(path):
+    """Datum, an dem die Datei ins Repo kam (für VideoObject.uploadDate)."""
+    try:
+        out = subprocess.run(['git', 'log', '--diff-filter=A', '--follow', '--format=%cI', '--', path],
+                             cwd=ROOT, capture_output=True, text=True).stdout.split()
+        if out:
+            return out[-1]
+    except Exception:
+        pass
+    return '2026-12-01T00:00:00+01:00'
+
+
+def jsonld(b, c, feat, desc_full):
+    url = f'{SITE}/projekt-{b["id"]}'
+    graph = [
+        {
+            '@type': 'BreadcrumbList',
+            'itemListElement': [
+                {'@type': 'ListItem', 'position': 1, 'name': 'Start', 'item': f'{SITE}/'},
+                {'@type': 'ListItem', 'position': 2, 'name': 'Projekte', 'item': f'{SITE}/#work'},
+                {'@type': 'ListItem', 'position': 3, 'name': b['title'], 'item': url},
+            ],
+        },
+        {
+            '@type': 'CreativeWork',
+            '@id': url + '#projekt',
+            'name': f'{b["title"]} — {c["kicker"]}',
+            'description': desc_full,
+            'url': url,
+            'image': f'{SITE}/{poster_for(feat)}',
+            'inLanguage': 'de-DE',
+            'creator': {'@id': f'{SITE}/#business'},
+            'about': {'@type': 'Organization', 'name': b['title']},
+            'keywords': ', '.join(c.get('services', [])),
+        },
+    ]
+    if feat['kind'] == 'video':
+        graph.append({
+            '@type': 'VideoObject',
+            'name': f'{b["title"]} — {feat["label"]}',
+            'description': desc_full,
+            'thumbnailUrl': [f'{SITE}/{poster_for(feat)}'],
+            'contentUrl': f'{SITE}/{full_for(feat)}',
+            'uploadDate': added_date(full_for(feat)),
+            'inLanguage': 'de-DE',
+            'creator': {'@id': f'{SITE}/#business'},
+        })
+    data = {'@context': 'https://schema.org', '@graph': graph}
+    return json.dumps(data, ensure_ascii=False, indent=1).replace('</', '<\\/')
 
 
 def page(b, nxt):
@@ -243,8 +299,14 @@ def page(b, nxt):
   <meta property="og:title" content="{esc(b["title"])} — Fabian Visuals">
   <meta property="og:description" content="{desc}">
   <meta property="og:image" content="https://fabianvisuals.de/{esc(poster_for(feat))}">
+  <meta property="og:url" content="https://fabianvisuals.de/projekt-{b["id"]}">
   <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <script type="application/ld+json">
+{jsonld(b, c, feat, c["lede"])}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
@@ -259,7 +321,7 @@ def page(b, nxt):
 {NAV}
   <main id="top">
     <section class="case-hero">
-      <a class="case-back mono" href="index.html#projekt-{b["id"]}"><span>←</span> Alle Projekte</a>
+      <a class="case-back mono" href="/#projekt-{b["id"]}"><span>←</span> Alle Projekte</a>
       <div class="case-head">
         <div class="case-head-l">
           <div class="case-logo glass">{logo}</div>
@@ -284,7 +346,7 @@ def page(b, nxt):
       </figure>
     </section>
 {grid_section}
-    <a class="case-next" href="projekt-{nxt["id"]}.html" data-cursor="Weiter">
+    <a class="case-next" href="/projekt-{nxt["id"]}" data-cursor="Weiter">
       <span class="cn-bg" style="background-image:url('{esc(poster_for(nxt["slides"][0]))}')"></span>
       <span class="cn-label mono">Nächstes Projekt</span>
       <span class="cn-title">{esc(nxt["title"])}<span class="cn-arrow">→</span></span>

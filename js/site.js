@@ -218,7 +218,7 @@
     st.reset = () => { frame.style.left = frame.style.top = '0px'; frame.style.width = frame.style.height = '100%'; };
     t.addEventListener('click', (e) => {
       if (e.target.closest('a')) return;
-      window.location.href = `${t.id}.html`;
+      window.location.href = `/${t.id}`;
     });
     if (finePointer) {
       t.addEventListener('mouseenter', () => {
