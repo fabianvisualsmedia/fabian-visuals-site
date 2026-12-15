@@ -14,6 +14,9 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from site_parts import nav_drop, menu_svc, footer_col  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 CASES = {
@@ -76,7 +79,7 @@ CASES = {
     },
 }
 
-ASSET_V = '20261215a'  # bei Änderungen an CSS/JS hochzählen (Cache)
+ASSET_V = '20261216a'  # bei Änderungen an CSS/JS hochzählen (Cache)
 
 ATTR = re.compile(r'([\w-]+)="([^"]*)"')
 
@@ -138,13 +141,13 @@ def media(s, cls='', lazy=True, use_full=False):
             f'muted loop playsinline preload="none" disablepictureinpicture></video>')
 
 
-NAV = '''  <header class="nav on-dark" id="nav"><div class="nav-inner glass">
+NAV = f'''  <header class="nav on-dark" id="nav"><div class="nav-inner glass">
     <a href="/" class="nav-logo" aria-label="Fabian Visuals — Start">
       <img src="assets/images/logos/fabian-visuals-icon-white.png" alt="Fabian Visuals" width="160" height="25">
     </a>
     <nav class="nav-links mono" aria-label="Hauptnavigation">
       <a href="/#work">Projekte</a>
-      <a href="/#services">Leistungen</a>
+      {nav_drop('/#services')}
       <a href="/#about">Studio</a>
       <a href="/#contact">Kontakt</a>
     </nav>
@@ -161,6 +164,7 @@ NAV = '''  <header class="nav on-dark" id="nav"><div class="nav-inner glass">
       <a href="/#about"><i class="mono">04</i>Studio</a>
       <a href="/#contact"><i class="mono">05</i>Kontakt</a>
     </nav>
+    {menu_svc()}
     <div class="menu-foot mono">
       <a href="mailto:kontakt@fabianvisuals.de">kontakt@fabianvisuals.de</a>
       <a href="https://instagram.com/Fabian.Visuals" target="_blank" rel="noopener">Instagram ↗︎</a>
@@ -168,9 +172,10 @@ NAV = '''  <header class="nav on-dark" id="nav"><div class="nav-inner glass">
   </div>
 '''
 
-FOOTER = '''  <footer class="footer">
+FOOTER = f'''  <footer class="footer">
     <div class="footer-cols mono">
       <div><span class="f-label">Navigation</span><a href="/#work">Projekte</a><a href="/#services">Leistungen</a><a href="/#process">Prozess</a><a href="/#about">Studio</a></div>
+      {footer_col()}
       <div><span class="f-label">Social</span><a href="https://instagram.com/Fabian.Visuals" target="_blank" rel="noopener">Instagram ↗︎</a><a href="https://tiktok.com/@fabian.visuals" target="_blank" rel="noopener">TikTok ↗︎</a><a href="https://wa.me/491785003656" target="_blank" rel="noopener">WhatsApp ↗︎</a></div>
       <div><span class="f-label">Rechtliches</span><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></div>
       <div><span class="f-label">Region</span><span>Bonn — Köln<br>Düsseldorf — Aachen</span></div>

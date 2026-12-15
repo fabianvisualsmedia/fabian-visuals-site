@@ -477,4 +477,19 @@
   gsap.fromTo('.footer-mark img', { yPercent: 100 }, { yPercent: 0, ease: 'expo.out', duration: 1.8, scrollTrigger: { trigger: '.footer-mark', start: 'top 95%' } });
 
   window.addEventListener('load', () => ScrollTrigger.refresh());
+
+  /* ---------- Leistungs-Dropdown: Vorschaubild wechselt ---------- */
+  document.querySelectorAll('.nav-drop').forEach((d) => {
+    const img = d.querySelector('.np-preview img');
+    if (!img) return;
+    const links = [...d.querySelectorAll('[data-np-img]')];
+    let pre = false;
+    d.addEventListener('mouseenter', () => { if (pre) return; pre = true; links.forEach((a) => { new Image().src = a.dataset.npImg; }); });
+    links.forEach((a) => a.addEventListener('mouseenter', () => {
+      const s = a.dataset.npImg;
+      if (img.getAttribute('src') === s) return;
+      img.classList.add('is-swap');
+      setTimeout(() => { img.onload = () => img.classList.remove('is-swap'); img.src = s; if (img.complete) img.classList.remove('is-swap'); }, 160);
+    }));
+  });
 })();

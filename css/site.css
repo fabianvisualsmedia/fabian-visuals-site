@@ -483,3 +483,40 @@ a.logo-cell::after { content: ''; position: absolute; top: 12px; right: 12px; wi
 /* Bündel: echter Link über die ganze Kachel */
 .tile-hit { position: absolute; inset: 0; z-index: 1; }
 .bundle-logo, .bundle-cap { pointer-events: none; }
+
+/* ---------- Leistungen: Dropdown (Desktop), Chips (Handy-Menü) ---------- */
+.nav-drop { position: relative; display: flex; }
+.nav-drop-t::before { content: ''; position: absolute; left: -16px; right: -16px; top: 100%; height: 26px; }
+.nav-panel {
+  position: absolute; top: calc(100% + 22px); left: 50%; width: min(640px, 78vw);
+  display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; padding: 10px; border-radius: 18px;
+  background: rgba(14,14,14,.86); -webkit-backdrop-filter: blur(26px) saturate(1.4); backdrop-filter: blur(26px) saturate(1.4);
+  border: 1px solid rgba(255,255,255,.12); box-shadow: 0 40px 90px -40px rgba(0,0,0,.7); color: #fff;
+  opacity: 0; visibility: hidden; transform: translate(-50%, 10px) scale(.98); transform-origin: top center;
+  transition: opacity .35s var(--ease-out), transform .55s var(--ease-out), visibility 0s .35s;
+}
+.nav-drop:hover .nav-panel, .nav-drop:focus-within .nav-panel { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .35s var(--ease-out), transform .55s var(--ease-out); }
+.nav-panel a::after { display: none; }
+.np-list { display: flex; flex-direction: column; }
+.np-list a { display: grid; grid-template-columns: 30px 1fr; align-items: baseline; padding: 11px 12px; border-radius: 11px; text-transform: none; letter-spacing: 0; transition: background .3s; }
+.np-list a i { font-style: normal; color: var(--red); font-size: 11px; }
+.np-list a span { font-family: var(--display); font-size: 17px; letter-spacing: -0.02em; display: flex; flex-direction: column; gap: 2px; transition: transform .45s var(--ease-out); }
+.np-list a small { font-family: var(--mono); font-size: 10.5px; letter-spacing: .02em; color: var(--dark-2); text-transform: uppercase; }
+.np-list a:hover, .np-list a:focus-visible { background: rgba(255,255,255,.07); }
+.np-list a:hover span { transform: translateX(4px); }
+.np-list .np-all { display: flex; justify-content: space-between; margin-top: 6px; border-top: 1px solid rgba(255,255,255,.1); border-radius: 0 0 11px 11px; font-size: 11px; color: var(--dark-2); text-transform: uppercase; }
+.np-list .np-all:hover { color: #fff; }
+.np-all b { color: var(--red); font-weight: 400; }
+.np-preview { position: relative; border-radius: 12px; overflow: hidden; background: #1a1a1a; min-height: 300px; }
+.np-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .35s, transform 1.2s var(--ease-out); }
+.np-preview img.is-swap { opacity: 0; transform: scale(1.06); }
+.nav-drop:hover .np-preview img { transform: scale(1.03); }
+
+.menu-svc { display: flex; flex-direction: column; gap: 12px; margin-top: 26px; opacity: 0; transform: translateY(20px); transition: opacity .9s .25s, transform .9s .25s var(--ease-out); }
+.menu.is-open .menu-svc { opacity: 1; transform: none; }
+.menu-svc > span { color: var(--dark-2); }
+.menu-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.menu-chips a { padding: 9px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); font-size: 14px; letter-spacing: -0.01em; transition: background .3s, border-color .3s; }
+.menu-chips a:hover { background: var(--red); border-color: var(--red); }
+.footer-cols { grid-template-columns: repeat(5, 1fr) auto; }
+@media (max-width: 860px) { .footer-cols { grid-template-columns: 1fr 1fr; } }
