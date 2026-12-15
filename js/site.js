@@ -314,23 +314,41 @@
   accordion('.svc');
   accordion('.qa');
 
-  /* ---------- contact form (AJAX to Formspree) ---------- */
+  /* ---------- contact form (eigenes Backend /api/anfrage, Formspree als Notfall-Ersatz) ---------- */
   const form = $('#contact-form');
   const status = $('.form-status', form);
+  const FAIL = 'Das hat nicht geklappt. Schreib mir gern direkt an kontakt@fabianvisuals.de';
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = new FormData(form);
-    const services = data.getAll('leistung');
-    data.delete('leistung');
-    if (services.length) data.append('leistung', services.join(', '));
+    data.append('page', location.href);
     status.textContent = 'Wird gesendet …';
-    try {
-      const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(String(res.status));
+    let res = null;
+    try { res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } }); } catch (err) { res = null; }
+    if (res && res.status === 400) {
+      const j = await res.json().catch(() => ({}));
+      status.textContent = j.error === 'captcha' ? 'Bitte kurz die Sicherheitsprüfung abwarten und nochmal senden.' : 'Bitte Name, E-Mail und Nachricht prüfen.';
+      if (window.turnstile) window.turnstile.reset();
+      return;
+    }
+    let confirm = false;
+    if (res && res.ok) confirm = !!(await res.clone().json().catch(() => ({}))).confirm;
+    if (!res || !res.ok) {
+      // Notfall: Formspree
+      try {
+        const fb = new FormData(form);
+        const services = fb.getAll('leistung'); fb.delete('leistung');
+        if (services.length) fb.append('leistung', services.join(', '));
+        fb.delete('website'); fb.delete('cf-turnstile-response');
+        res = await fetch(form.dataset.fallback, { method: 'POST', body: fb, headers: { Accept: 'application/json' } });
+      } catch (err) { res = null; }
+    }
+    if (res && res.ok) {
       form.reset();
-      status.textContent = 'Danke. Ich melde mich innerhalb von 48 Stunden.';
-    } catch (err) {
-      status.textContent = 'Das hat nicht geklappt. Schreib mir gern direkt an kontakt@fabianvisuals.de';
+      if (window.turnstile) window.turnstile.reset();
+      status.textContent = confirm ? 'Danke! Du bekommst gleich eine Bestätigung per Mail. Ich melde mich innerhalb von 48 Stunden.' : 'Danke. Ich melde mich innerhalb von 48 Stunden.';
+    } else {
+      status.textContent = FAIL;
     }
   });
 

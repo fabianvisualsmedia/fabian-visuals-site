@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/site.css?v=20261216b">
+  <link rel="stylesheet" href="css/site.css?v=20261216c">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -517,7 +517,8 @@
           <div class="book"><a class="book-card" data-cal href="https://cal.com/fabian-visuals-irtsyn/erstgespraech" target="_blank" rel="noopener"><span class="book-top mono"><span><i class="dot"></i>Freie Termine</span><span>15 Min · Google Meet</span></span><span class="book-title">Erstgespräch buchen<b aria-hidden="true">→</b></span><span class="book-days" data-book-days><span class="bd"><small>Mo</small><em>·</em></span><span class="bd"><small>Di</small><em>·</em></span><span class="bd"><small>Mi</small><em>·</em></span><span class="bd"><small>Do</small><em>·</em></span><span class="bd"><small>Fr</small><em>·</em></span><span class="bd"><small>Sa</small><em>·</em></span><span class="bd"><small>So</small><em>·</em></span></span><span class="book-foot mono">Täglich 16–23 Uhr · kostenlos &amp; unverbindlich</span></a><a class="book-alt mono" data-cal href="https://cal.com/fabian-visuals-irtsyn/projektgespraech" target="_blank" rel="noopener">Konkretes Projekt? 30-Min-Projektgespräch <span>→</span></a></div>
           <p class="mono contact-addr">Fabian Visuals<br>Röhfeldstraße 57<br>53227 Bonn</p>
         </div>
-        <form class="contact-form glass" id="contact-form" action="https://formspree.io/f/maqrekge" method="POST">
+        <form class="contact-form glass" id="contact-form" action="/api/anfrage" data-fallback="https://formspree.io/f/maqrekge" method="POST">
+          <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
           <fieldset class="chips">
             <legend class="mono">Worum geht's?</legend>
             <label><input type="checkbox" name="leistung" value="Commercial"><span>Commercial</span></label>
@@ -564,7 +565,7 @@
   <script src="js/vendor/gsap.min.js"></script>
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
-  <script src="js/site.js?v=20261216b"></script>
-  <script src="js/book.js?v=20261216b" defer></script>
+  <script src="js/site.js?v=20261216c"></script>
+  <script src="js/book.js?v=20261216c" defer></script>
 </body>
 </html>

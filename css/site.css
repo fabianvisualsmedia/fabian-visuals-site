@@ -547,3 +547,4 @@ a.logo-cell::after { content: ''; position: absolute; top: 12px; right: 12px; wi
   .book-alt:hover span { transform: translateX(5px); }
 }
 @media (max-width: 420px) { .bd em { font-size: 16px; } .book-days { gap: 4px; } .book-top span:last-child { display: none; } }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
