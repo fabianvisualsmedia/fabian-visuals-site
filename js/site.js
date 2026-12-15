@@ -318,17 +318,47 @@
   const form = $('#contact-form');
   const status = $('.form-status', form);
   const FAIL = 'Das hat nicht geklappt. Schreib mir gern direkt an kontakt@fabianvisuals.de';
+
+  /* Spamschutz (Cloudflare Turnstile, unsichtbar): lädt erst, wenn jemand das Formular benutzt */
+  let tsId = null, tsLoading = null;
+  const tsLoad = () => {
+    if (tsLoading || !form.dataset.tsSitekey) return tsLoading;
+    tsLoading = new Promise((resolve) => {
+      window.fvTsReady = () => {
+        try { tsId = window.turnstile.render($('.ts-box', form), { sitekey: form.dataset.tsSitekey, appearance: 'interaction-only', size: 'flexible' }); } catch (err) {}
+        resolve();
+      };
+      const sc = document.createElement('script');
+      sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=fvTsReady';
+      sc.async = true; sc.onerror = () => resolve();
+      document.head.appendChild(sc);
+    });
+    return tsLoading;
+  };
+  const tsToken = async () => {
+    await Promise.race([tsLoad(), new Promise((r) => setTimeout(r, 4000))]);
+    for (let i = 0; i < 40; i++) {  // max. ~6 s auf das Token warten
+      const t = window.turnstile && tsId !== null ? window.turnstile.getResponse(tsId) : '';
+      if (t) return t;
+      if (!window.turnstile) break;
+      await new Promise((r) => setTimeout(r, 150));
+    }
+    return '';
+  };
+  form.addEventListener('focusin', tsLoad, { once: true });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const data = new FormData(form);
-    data.append('page', location.href);
     status.textContent = 'Wird gesendet …';
+    const token = await tsToken();
+    const data = new FormData(form);
+    data.delete('cf-turnstile-response');
+    if (token) data.append('cf-turnstile-response', token);
+    data.append('page', location.href);
     let res = null;
     try { res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } }); } catch (err) { res = null; }
     if (res && res.status === 400) {
-      const j = await res.json().catch(() => ({}));
-      status.textContent = j.error === 'captcha' ? 'Bitte kurz die Sicherheitsprüfung abwarten und nochmal senden.' : 'Bitte Name, E-Mail und Nachricht prüfen.';
-      if (window.turnstile) window.turnstile.reset();
+      status.textContent = 'Bitte Name, E-Mail und Nachricht prüfen.';
+      if (window.turnstile && tsId !== null) window.turnstile.reset(tsId);
       return;
     }
     let confirm = false;
@@ -345,7 +375,7 @@
     }
     if (res && res.ok) {
       form.reset();
-      if (window.turnstile) window.turnstile.reset();
+      if (window.turnstile && tsId !== null) window.turnstile.reset(tsId);
       status.textContent = confirm ? 'Danke! Du bekommst gleich eine Bestätigung per Mail. Ich melde mich innerhalb von 48 Stunden.' : 'Danke. Ich melde mich innerhalb von 48 Stunden.';
     } else {
       status.textContent = FAIL;

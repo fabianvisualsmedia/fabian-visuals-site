@@ -5,7 +5,7 @@
  *
  * Cloudflare Pages → Settings → Variables and Secrets:
  *   RESEND_API_KEY    (Secret, Pflicht)   Resend-Schlüssel mit "Sending access"
- *   TURNSTILE_SECRET  (Secret, optional)  Spamschutz. Ohne ihn geht nur die Mail an Fabian raus,
+ *   TURNSTILE_SECRET  (Secret)            Spamschutz. Ohne gültige Prüfung geht nur die Mail an Fabian raus,
  *                                         keine Bestätigung an fremde Adressen (Schutz vor Missbrauch).
  */
 
@@ -42,17 +42,16 @@ export async function onRequestPost({ request, env }) {
   }
   if (!env.RESEND_API_KEY) return json({ ok: false, error: 'not_configured' }, 503);
 
-  // Spamschutz (Turnstile), sobald eingerichtet
+  // Spamschutz (Turnstile): nur geprüfte Menschen bekommen eine Bestätigungsmail.
+  // Schlägt die Prüfung fehl (z. B. Werbeblocker), kommt die Anfrage trotzdem bei Fabian an.
   let human = false;
-  if (env.TURNSTILE_SECRET) {
-    const token = f.get('cf-turnstile-response');
-    if (!token) return json({ ok: false, error: 'captcha' }, 400);
+  const token = f.get('cf-turnstile-response');
+  if (env.TURNSTILE_SECRET && token) {
     const v = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
       body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token, remoteip: request.headers.get('CF-Connecting-IP') || '' }),
     }).then((r) => r.json()).catch(() => ({}));
-    if (!v.success) return json({ ok: false, error: 'captcha' }, 400);
-    human = true;
+    human = !!v.success;
   }
 
   const first = d.name.split(/\s+/)[0];
