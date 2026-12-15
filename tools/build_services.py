@@ -12,7 +12,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import build_cases as bc  # noqa: E402
-from site_parts import SERVICES, nav_drop, menu_svc, footer_col  # noqa: E402
+from site_parts import SERVICES, nav_drop, menu_svc, footer_col, book_block, cal_href  # noqa: E402
 
 ROOT = bc.ROOT
 SITE = 'https://fabianvisuals.de'
@@ -389,6 +389,7 @@ def page(slug, p, bundles):
       <h2 class="sv-cta-t">{esc(p["cta"])}</h2>
       <div class="sv-ctas">
         <a class="sv-btn sv-btn--w mono" href="/#contact"><i class="dot"></i>Projekt anfragen</a>
+        <a class="sv-btn mono" data-cal href="{cal_href('erstgespraech')}" target="_blank" rel="noopener">Erstgespräch buchen · 15 Min</a>
         <a class="sv-btn mono" href="https://wa.me/491785003656" target="_blank" rel="noopener">WhatsApp ↗︎</a>
         <a class="sv-btn mono" href="mailto:kontakt@fabianvisuals.de">kontakt@fabianvisuals.de</a>
       </div>
@@ -407,6 +408,7 @@ def page(slug, p, bundles):
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
   <script src="js/service.js?v={v}"></script>
+  <script src="js/book.js?v={v}" defer></script>
 </body>
 </html>
 '''
@@ -420,6 +422,11 @@ def patch_index():
                lambda m: nav_drop('#services'), s, count=1, flags=re.S)
     s = re.sub(r'\s*<div class="menu-svc">.*?</div></div>', '', s, flags=re.S)
     s = s.replace('    </nav>\n    <div class="menu-foot mono">', '    </nav>\n    ' + menu_svc() + '\n    <div class="menu-foot mono">', 1)
+    s = re.sub(r'\s*<div class="book">.*?</span></div>', '', s, flags=re.S)
+    s = s.replace('class="link-arrow mono">WhatsApp schreiben <span>→</span></a>',
+                  'class="link-arrow mono">WhatsApp schreiben <span>→</span></a>\n          ' + book_block(), 1)
+    if 'js/book.js' not in s:
+        s = s.replace('</body>', f'  <script src="js/book.js?v={bc.ASSET_V}" defer></script>\n</body>', 1)
     s = re.sub(r'<div><span class="f-label">Leistungen</span>.*?</div>\s*', '', s, flags=re.S)
     s = s.replace('<div><span class="f-label">Social</span>', footer_col() + '\n      <div><span class="f-label">Social</span>', 1)
     open(p, 'w', encoding='utf-8').write(s)

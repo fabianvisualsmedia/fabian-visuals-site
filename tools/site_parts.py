@@ -41,3 +41,27 @@ def menu_svc():
 def footer_col():
     links = ''.join(f'<a href="/{slug}">{_e(name)}</a>' for slug, name, _, _ in SERVICES)
     return f'<div><span class="f-label">Leistungen</span>{links}</div>'
+
+
+# ---------- Terminbuchung (Cal.com) ----------
+# Username ändern? Nur hier anpassen und build_services.py laufen lassen.
+CAL_USER = 'fabian-visuals-irtsyn'
+CAL_EVENTS = [
+    ('erstgespraech', 'Erstgespräch', '15 Min'),
+    ('projektgespraech', 'Projektgespräch', '30 Min'),
+]
+
+
+def cal_href(slug):
+    return f'https://cal.com/{CAL_USER}/{slug}'
+
+
+def book_block():
+    """Buchungs-Box im Kontaktbereich (index.html). Pop-up kommt aus js/book.js."""
+    btns = ''.join(
+        f'<a class="book-btn{"" if i == 0 else " book-btn--ghost"}" data-cal href="{cal_href(slug)}" target="_blank" rel="noopener">'
+        f'{"<i class=\"dot\"></i>" if i == 0 else ""}<span>{_e(name)}</span><small>{_e(dur)}</small><b aria-hidden="true">→</b></a>'
+        for i, (slug, name, dur) in enumerate(CAL_EVENTS))
+    return (f'<div class="book"><span class="book-label mono">Lieber direkt sprechen?</span>'
+            f'<div class="book-btns">{btns}</div>'
+            f'<span class="book-note mono">Mo–So · 16–23 Uhr · per Google Meet · kostenlos</span></div>')
