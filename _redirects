@@ -1,0 +1,20 @@
+# Cloudflare Pages: Weiterleitungen (301 = dauerhaft, Google überträgt das Ranking)
+# Alte Wix-Seiten (bis Dez 2026) → passende Stelle auf der neuen Seite
+
+/home                    /             301
+/arbeiten                /#work        301
+/kontakt                 /#contact     301
+/ueber-uns               /#about       301
+/%C3%BCber-uns           /#about       301
+/barrierefreiheit        /impressum    301
+
+# Wix Portfolio
+/portfolio-collections/my-portfolio/project-title-6   /projekt-dj   301
+/portfolio-collections/my-portfolio/project-title-5   /#work        301
+/portfolio-collections/my-portfolio/project-title-4   /#work        301
+/portfolio-collections/my-portfolio/project-title-3   /#work        301
+/portfolio-collections/my-portfolio/project-title-2   /#work        301
+/portfolio-collections/my-portfolio/project-title-1   /#work        301
+/portfolio-collections/my-portfolio                   /#work        301
+/portfolio-collections/*                              /#work        301
+/portfolio                                            /#work        301
