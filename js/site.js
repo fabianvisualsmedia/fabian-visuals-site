@@ -272,22 +272,42 @@
   /* ---------- accordions ---------- */
   const accordion = (selector) => {
     const items = $$(selector);
+    const DUR = 0.6, EASE = 'power3.inOut';
     const open = (d) => {
       d.open = true;
       const body = d.lastElementChild;
-      if (hasGsap && !reduced) gsap.fromTo(body, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration: 0.8, ease: 'expo.out', onComplete: () => ScrollTrigger.refresh() });
+      if (hasGsap && !reduced) {
+        gsap.killTweensOf(body);
+        const pb = getComputedStyle(body).paddingBottom;
+        gsap.fromTo(body, { height: 0, opacity: 0, paddingBottom: 0 }, { height: 'auto', opacity: 1, paddingBottom: pb, duration: DUR, ease: EASE, clearProps: 'height,paddingBottom', onComplete: () => ScrollTrigger.refresh() });
+      }
     };
     const close = (d) => {
       const body = d.lastElementChild;
-      if (hasGsap && !reduced) gsap.to(body, { height: 0, opacity: 0, duration: 0.55, ease: 'expo.inOut', onComplete: () => { d.open = false; gsap.set(body, { clearProps: 'all' }); ScrollTrigger.refresh(); } });
-      else d.open = false;
+      if (hasGsap && !reduced) {
+        gsap.killTweensOf(body);
+        gsap.to(body, { height: 0, opacity: 0, paddingBottom: 0, duration: DUR, ease: EASE, onComplete: () => { d.open = false; gsap.set(body, { clearProps: 'all' }); ScrollTrigger.refresh(); } });
+      } else d.open = false;
     };
     items.forEach((d) => {
       $('summary', d).addEventListener('click', (e) => {
         e.preventDefault();
         const opening = !d.open;
+        const sum = e.currentTarget;
+        const above = items.some((o) => o !== d && o.open && (o.compareDocumentPosition(d) & Node.DOCUMENT_POSITION_FOLLOWING));
         items.forEach((o) => { if (o !== d && o.open) close(o); });
         opening ? open(d) : close(d);
+        // keep the tapped row in place while an item above it collapses
+        if (above && hasGsap && !reduced) {
+          let last = sum.getBoundingClientRect().top;
+          const keep = () => {
+            const now = sum.getBoundingClientRect().top, dy = now - last;
+            if (Math.abs(dy) > 0.5) { lenis ? lenis.scrollTo(lenis.scroll + dy, { immediate: true, force: true }) : window.scrollBy(0, dy); }
+            last = sum.getBoundingClientRect().top;
+          };
+          gsap.ticker.add(keep);
+          gsap.delayedCall(DUR + 0.05, () => gsap.ticker.remove(keep));
+        }
       });
     });
   };

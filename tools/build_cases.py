@@ -74,7 +74,7 @@ CASES = {
     },
 }
 
-ASSET_V = '20261208b'  # bei Änderungen an CSS/JS hochzählen (Cache)
+ASSET_V = '20261215a'  # bei Änderungen an CSS/JS hochzählen (Cache)
 
 ATTR = re.compile(r'([\w-]+)="([^"]*)"')
 
@@ -161,7 +161,7 @@ NAV = '''  <header class="nav on-dark" id="nav"><div class="nav-inner glass">
     </nav>
     <div class="menu-foot mono">
       <a href="mailto:kontakt@fabianvisuals.de">kontakt@fabianvisuals.de</a>
-      <a href="https://instagram.com/Fabian.Visuals" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="https://instagram.com/Fabian.Visuals" target="_blank" rel="noopener">Instagram ↗︎</a>
     </div>
   </div>
 '''
@@ -169,7 +169,7 @@ NAV = '''  <header class="nav on-dark" id="nav"><div class="nav-inner glass">
 FOOTER = '''  <footer class="footer">
     <div class="footer-cols mono">
       <div><span class="f-label">Navigation</span><a href="index.html#work">Projekte</a><a href="index.html#services">Leistungen</a><a href="index.html#process">Prozess</a><a href="index.html#about">Studio</a></div>
-      <div><span class="f-label">Social</span><a href="https://instagram.com/Fabian.Visuals" target="_blank" rel="noopener">Instagram ↗</a><a href="https://tiktok.com/@fabian.visuals" target="_blank" rel="noopener">TikTok ↗</a><a href="https://wa.me/491785003656" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+      <div><span class="f-label">Social</span><a href="https://instagram.com/Fabian.Visuals" target="_blank" rel="noopener">Instagram ↗︎</a><a href="https://tiktok.com/@fabian.visuals" target="_blank" rel="noopener">TikTok ↗︎</a><a href="https://wa.me/491785003656" target="_blank" rel="noopener">WhatsApp ↗︎</a></div>
       <div><span class="f-label">Rechtliches</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
       <div><span class="f-label">Region</span><span>Bonn — Köln<br>Düsseldorf — Aachen</span></div>
       <button class="to-top mono" type="button">Nach oben ↑</button>

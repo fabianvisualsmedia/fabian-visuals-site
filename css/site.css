@@ -274,10 +274,14 @@ html:not(.js) .loader { display: none; }
 .svc summary { list-style: none; display: grid; grid-template-columns: 1fr 4fr 1.4fr 30px; align-items: center; gap: var(--gutter); padding: clamp(18px, 2vw, 28px) 0; cursor: pointer; }
 .svc summary::-webkit-details-marker, .qa summary::-webkit-details-marker { display: none; }
 .svc-num { color: var(--ink-2); transition: color .3s; }
-.svc summary:hover .svc-num, .svc[open] .svc-num { color: var(--red); }
+.svc[open] .svc-num { color: var(--red); }
 .svc-name { font-size: clamp(26px, 3.4vw, 54px); font-weight: 300; letter-spacing: -0.045em; line-height: 1; transition: transform .7s var(--ease-out); }
-.svc summary:hover .svc-name { transform: translateX(12px); }
-.svc-list:hover .svc:not(:hover) .svc-name { color: #aeaca6; transition: color .4s, transform .7s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .svc summary:hover .svc-name { transform: translateX(12px); }
+  .svc-list:hover .svc:not(:hover) .svc-name { color: #aeaca6; transition: color .4s, transform .7s var(--ease-out); }
+}
+.svc-body, .qa > p { overflow: hidden; }
+@media (hover: hover) and (pointer: fine) { .svc summary:hover .svc-num { color: var(--red); } }
 .svc-tags { color: var(--ink-2); }
 .plus { position: relative; width: 14px; height: 14px; justify-self: end; }
 .plus::before, .plus::after { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: currentColor; transition: transform .6s var(--ease); }
@@ -390,7 +394,7 @@ a.logo-cell::after { content: ''; position: absolute; top: 12px; right: 12px; wi
 .faq-list { border-top: 1px solid var(--ink); }
 .qa { border-bottom: 1px solid var(--line); }
 .qa summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; font-size: clamp(18px, 1.6vw, 24px); font-weight: 400; letter-spacing: -0.025em; cursor: pointer; transition: padding .6s var(--ease-out); }
-.qa summary:hover { padding-left: 10px; }
+@media (hover: hover) and (pointer: fine) { .qa summary:hover { padding-left: 10px; } }
 .qa p { padding: 0 0 26px; max-width: 56ch; color: #3a3a38; }
 @media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; } }
 

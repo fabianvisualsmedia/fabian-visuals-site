@@ -40,7 +40,7 @@
 .ci-media { position: relative; aspect-ratio: var(--r); overflow: hidden; border-radius: 3px; background: #151515; }
 .ci-media video, .ci-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out), filter .8s; filter: grayscale(.35) brightness(.9); }
 .case-item:hover .ci-media video, .case-item:hover .ci-media img { transform: scale(1.035); filter: none; }
-.ci-media::after { content: 'Groß ansehen ↗'; position: absolute; right: 12px; bottom: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: .05em; text-transform: uppercase; padding: 7px 10px; border-radius: 999px; background: rgba(12,12,12,.4); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .5s var(--ease-out); }
+.ci-media::after { content: 'Groß ansehen \2197\FE0E'; position: absolute; right: 12px; bottom: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: .05em; text-transform: uppercase; padding: 7px 10px; border-radius: 999px; background: rgba(12,12,12,.4); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .5s var(--ease-out); }
 .case-item:hover .ci-media::after { opacity: 1; transform: none; }
 .case-item figcaption { display: flex; gap: 12px; padding-top: 12px; color: rgba(255,255,255,.8); }
 
