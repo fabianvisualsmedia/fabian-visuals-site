@@ -57,11 +57,13 @@ def cal_href(slug):
 
 
 def book_block():
-    """Buchungs-Box im Kontaktbereich (index.html). Pop-up kommt aus js/book.js."""
-    btns = ''.join(
-        f'<a class="book-btn{"" if i == 0 else " book-btn--ghost"}" data-cal href="{cal_href(slug)}" target="_blank" rel="noopener">'
-        f'{"<i class=\"dot\"></i>" if i == 0 else ""}<span>{_e(name)}</span><small>{_e(dur)}</small><b aria-hidden="true">→</b></a>'
-        for i, (slug, name, dur) in enumerate(CAL_EVENTS))
-    return (f'<div class="book"><span class="book-label mono">Lieber direkt sprechen?</span>'
-            f'<div class="book-btns">{btns}</div>'
-            f'<span class="book-note mono">Mo–So · 16–23 Uhr · per Google Meet · kostenlos</span></div>')
+    """Buchungs-Karte im Kontaktbereich (index.html). Tage füllt js/book.js, Pop-up ebenso."""
+    days = ''.join(f'<span class="bd"><small>{d}</small><em>·</em></span>' for d in ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'])
+    return (f'<div class="book">'
+            f'<a class="book-card" data-cal href="{cal_href("erstgespraech")}" target="_blank" rel="noopener">'
+            f'<span class="book-top mono"><span><i class="dot"></i>Freie Termine</span><span>15 Min · Google Meet</span></span>'
+            f'<span class="book-title">Erstgespräch buchen<b aria-hidden="true">→</b></span>'
+            f'<span class="book-days" data-book-days>{days}</span>'
+            f'<span class="book-foot mono">Täglich 16–23 Uhr · kostenlos &amp; unverbindlich</span></a>'
+            f'<a class="book-alt mono" data-cal href="{cal_href("projektgespraech")}" target="_blank" rel="noopener">'
+            f'Konkretes Projekt? 30-Min-Projektgespräch <span>→</span></a></div>')

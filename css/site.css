@@ -522,17 +522,28 @@ a.logo-cell::after { content: ''; position: absolute; top: 12px; right: 12px; wi
 @media (max-width: 860px) { .footer-cols { grid-template-columns: 1fr 1fr; } }
 
 /* ---------- Terminbuchung (Cal.com) ---------- */
-.book { margin-top: 34px; width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 12px; }
-.book-label { color: var(--ink-2); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
-.book-btns { display: flex; flex-direction: column; gap: 8px; }
-.book-btn { display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 20px; border-radius: 14px; background: var(--ink); color: #fff; border: 1px solid var(--ink); font-size: 18px; font-weight: 400; letter-spacing: -0.02em; transition: background .35s, color .35s, border-color .35s, transform .5s var(--ease-out); }
-.book-btn .dot { margin: 0; animation: blink 2.4s ease-in-out infinite; }
-.book-btn small { font-family: var(--mono, ui-monospace, monospace); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; opacity: .55; }
-.book-btn b { margin-left: auto; font-weight: 400; transition: transform .5s var(--ease-out); }
-.book-btn--ghost { background: transparent; color: var(--ink); border-color: var(--line); }
-.book-note { color: var(--ink-2); font-size: 11px; letter-spacing: .04em; }
+.book { margin-top: 40px; width: 100%; max-width: 540px; display: flex; flex-direction: column; gap: 14px; }
+.book-card { position: relative; display: flex; flex-direction: column; gap: 22px; padding: clamp(20px, 2.4vw, 28px); border-radius: 20px; background: var(--ink); color: #fff; overflow: hidden; box-shadow: 0 30px 80px -45px rgba(0,0,0,.55); transition: transform .6s var(--ease-out), box-shadow .6s var(--ease-out); }
+.book-card::after { content: ''; position: absolute; inset: auto -20% -60% auto; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255,42,31,.28), transparent 65%); pointer-events: none; transition: transform .8s var(--ease-out); }
+.book-top { display: flex; justify-content: space-between; gap: 12px; color: rgba(255,255,255,.55); }
+.book-top .dot { margin: 0 8px 1px 0; animation: blink 2.4s ease-in-out infinite; }
+.book-top span:first-child { color: #fff; }
+.book-title { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: clamp(30px, 3.4vw, 50px); font-weight: 300; letter-spacing: -0.045em; line-height: 1; }
+.book-title b { display: grid; place-items: center; flex: none; width: 1.3em; height: 1.3em; border-radius: 50%; background: #fff; color: var(--ink); font-size: .62em; font-weight: 400; transition: background .4s, color .4s, transform .6s var(--ease-out); }
+.book-days { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.bd { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 9px; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); transition: background .3s, color .3s, border-color .3s, transform .4s var(--ease-out); }
+.bd small { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.bd em { font-style: normal; font-size: 19px; letter-spacing: -0.03em; line-height: 1; }
+.book-foot { color: rgba(255,255,255,.5); }
+.book-alt { align-self: flex-start; display: inline-flex; gap: 8px; color: var(--ink-2); padding: 4px 0; border-bottom: 1px solid var(--line); transition: color .3s, border-color .3s; }
+.book-alt span { transition: transform .5s var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
-  .book-btn:hover { background: var(--red); border-color: var(--red); color: #fff; transform: translateY(-2px); }
-  .book-btn:hover .dot { background: #fff; }
-  .book-btn:hover b { transform: translateX(6px); }
+  .book-card:hover { transform: translateY(-3px); box-shadow: 0 40px 90px -40px rgba(0,0,0,.6); }
+  .book-card:hover::after { transform: scale(1.25); }
+  .book-card:hover .book-title b { background: var(--red); color: #fff; transform: rotate(-45deg); }
+  .bd:hover { background: #fff; border-color: #fff; color: var(--ink); transform: translateY(-2px); }
+  .bd:hover small { color: var(--ink-2); }
+  .book-alt:hover { color: var(--ink); border-color: var(--ink); }
+  .book-alt:hover span { transform: translateX(5px); }
 }
+@media (max-width: 420px) { .bd em { font-size: 16px; } .book-days { gap: 4px; } .book-top span:last-child { display: none; } }

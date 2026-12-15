@@ -42,12 +42,28 @@
     }).observe(document.body, { childList: true });
   }
 
+  /* Vorschau: die nächsten 7 Tage ab morgen (24 Std. Vorlauf) */
+  var WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  document.querySelectorAll('[data-book-days]').forEach(function (box) {
+    var html = '';
+    for (var i = 1; i <= 7; i++) {
+      var d = new Date(); d.setDate(d.getDate() + i);
+      var iso = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      html += '<span class="bd" data-date="' + iso + '"><small>' + WD[d.getDay()] + '</small><em>' + d.getDate() + '</em></span>';
+    }
+    box.innerHTML = html;
+  });
+
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-cal]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
     var link = a.getAttribute('href').replace(/^https:\/\/cal\.com\//, '');
+    var config = { layout: 'month_view', theme: 'dark' };
+    var day = e.target.closest('[data-date]');
+    if (day) { config.date = day.getAttribute('data-date'); config.month = config.date.slice(0, 7); }
     e.preventDefault();
     load();
-    window.Cal('modal', { calLink: link, config: { layout: 'month_view', theme: 'dark' } });
+    window.Cal('modal', { calLink: link, config: config });
   });
 })();

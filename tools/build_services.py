@@ -422,7 +422,7 @@ def patch_index():
                lambda m: nav_drop('#services'), s, count=1, flags=re.S)
     s = re.sub(r'\s*<div class="menu-svc">.*?</div></div>', '', s, flags=re.S)
     s = s.replace('    </nav>\n    <div class="menu-foot mono">', '    </nav>\n    ' + menu_svc() + '\n    <div class="menu-foot mono">', 1)
-    s = re.sub(r'\s*<div class="book">.*?</span></div>', '', s, flags=re.S)
+    s = re.sub(r'\s*<div class="book">.*?</a></div>', '', s, flags=re.S)
     s = s.replace('class="link-arrow mono">WhatsApp schreiben <span>→</span></a>',
                   'class="link-arrow mono">WhatsApp schreiben <span>→</span></a>\n          ' + book_block(), 1)
     if 'js/book.js' not in s:

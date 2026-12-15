@@ -79,7 +79,7 @@ CASES = {
     },
 }
 
-ASSET_V = '20261216a'  # bei Änderungen an CSS/JS hochzählen (Cache)
+ASSET_V = '20261216b'  # bei Änderungen an CSS/JS hochzählen (Cache)
 
 ATTR = re.compile(r'([\w-]+)="([^"]*)"')
 
